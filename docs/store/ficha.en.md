@@ -29,7 +29,9 @@ The materials list is calculated in three modes: exact count, in stacks and in s
 
 Edit mode lets you change a single block, or replace every block of one type with a similar one, or with its whole family. Each change is saved as .litematic over the library copy and keeps a history of 20 versions, so you can undo, redo, restore and export.
 
-Privacy: the app sends no data anywhere, has no accounts and no telemetry, and works offline. It only reads the files you point it at, the .minecraft folder (to find the installed versions) and the Minecraft jar (for textures). Its library is stored in the data folder Windows reserves for the app, which is removed when you uninstall it, and deleting a schematic sends it to the Windows Recycle Bin.
+The interface is available in 14 languages: Spanish, English, French, German, Italian, Brazilian Portuguese, Dutch, Polish, Russian, Ukrainian, Turkish, Simplified Chinese, Japanese and Korean. By default it follows the Windows language. Block names are shown in the chosen language, read from your own Minecraft installation; if they are missing, in English.
+
+Privacy: the app sends no data anywhere, has no accounts and no telemetry, and works offline. It only reads the files you point it at, the .minecraft folder (to find the installed versions and the block names in your language) and the Minecraft jar (for textures). Its library is stored in the data folder Windows reserves for the app, which is removed when you uninstall it, and deleting a schematic sends it to the Windows Recycle Bin.
 
 Requirements: Windows 10 (version 2004 or later) or Windows 11, 64-bit (x64). Textures need Minecraft Java Edition installed; without it the app works with flat colours.
 
@@ -45,7 +47,8 @@ Not an official Minecraft product. Not approved by or associated with Mojang or 
 6. Edit mode: single-block changes and replacing a block or its whole family.
 7. History of 20 versions per schematic, with restore and export.
 8. Real textures if Minecraft is installed; otherwise an average colour per block.
-9. Offline, no accounts, no telemetry.
+9. Available in 14 languages, with block names in the chosen language.
+10. Offline, no accounts, no telemetry.
 
 ## Search terms (at most 7, 40 characters each)
 
@@ -85,5 +88,6 @@ Text in [politica-privacidad.en.md](politica-privacidad.en.md).
 
 - Copyright and trademark info (limit 200): © 2026 Ángel Serrano Domínguez. All rights reserved.
 - What's new in the first version (limit 1,500): First release on the Microsoft Store.
+- What's new in version 0.2.0 (limit 1,500): Schematic Lab is now available in 14 languages: Spanish, English, French, German, Italian, Brazilian Portuguese, Dutch, Polish, Russian, Ukrainian, Turkish, Simplified Chinese, Japanese and Korean. By default it uses the Windows language, and you can change it from the title bar or from Settings. Block names are also shown in the chosen language, read from your Minecraft installation. Settings also has a button to rate the app on the Microsoft Store.
 - App website: https://www.aserrano.dev/proyecto/schematic-lab
 - Contact: angelsd7704@gmail.com

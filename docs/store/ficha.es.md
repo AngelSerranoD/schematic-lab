@@ -30,7 +30,9 @@ La lista de materiales se calcula en tres modos: recuento exacto, en stacks y en
 
 El modo Modificar permite cambiar un bloque concreto o sustituir todos los de un tipo por otro parecido, o por toda su familia. Cada cambio se guarda como .litematic sobre la copia de la biblioteca y conserva un historial de 20 versiones para deshacer, rehacer, restaurar y exportar.
 
-Privacidad: la app no envía datos a ningún sitio, no tiene cuentas ni telemetría y funciona sin conexión. Solo lee los archivos que le indicas, la carpeta .minecraft (para localizar las versiones instaladas) y el jar de Minecraft (para las texturas). Su biblioteca se guarda en la carpeta de datos que Windows reserva para la app, que se borra al desinstalarla, y eliminar un schematic lo manda a la Papelera de Windows.
+La interfaz está disponible en 14 idiomas: español, inglés, francés, alemán, italiano, portugués de Brasil, neerlandés, polaco, ruso, ucraniano, turco, chino simplificado, japonés y coreano. Por defecto sigue el idioma de Windows. Los nombres de los bloques salen en el idioma elegido, leídos de tu propia instalación de Minecraft; si no están, en inglés.
+
+Privacidad: la app no envía datos a ningún sitio, no tiene cuentas ni telemetría y funciona sin conexión. Solo lee los archivos que le indicas, la carpeta .minecraft (para localizar las versiones instaladas y los nombres de los bloques en tu idioma) y el jar de Minecraft (para las texturas). Su biblioteca se guarda en la carpeta de datos que Windows reserva para la app, que se borra al desinstalarla, y eliminar un schematic lo manda a la Papelera de Windows.
 
 Requisitos: Windows 10 (versión 2004 o posterior) o Windows 11, de 64 bits (x64). Las texturas necesitan Minecraft Java instalado; sin él, la app funciona con colores planos.
 
@@ -46,7 +48,8 @@ No es un producto oficial de Minecraft. No está aprobado por Mojang ni Microsof
 6. Modo Modificar: cambios puntuales y reemplazo de un bloque o de su familia entera.
 7. Historial de 20 versiones por schematic, con restauración y exportación.
 8. Texturas reales si hay Minecraft instalado; si no, colores medios por bloque.
-9. Sin conexión, sin cuentas y sin telemetría.
+9. Disponible en 14 idiomas, con los nombres de los bloques en el idioma elegido.
+10. Sin conexión, sin cuentas y sin telemetría.
 
 ## Términos de búsqueda (máximo 7, 40 caracteres cada uno)
 
@@ -87,5 +90,6 @@ Texto en [politica-privacidad.es.md](politica-privacidad.es.md).
 
 - Copyright y marca (límite 200): © 2026 Ángel Serrano Domínguez. Todos los derechos reservados.
 - Novedades de la primera versión (límite 1500): Primera versión en la Microsoft Store.
+- Novedades de la versión 0.2.0 (límite 1500): Schematic Lab ya está disponible en 14 idiomas: español, inglés, francés, alemán, italiano, portugués de Brasil, neerlandés, polaco, ruso, ucraniano, turco, chino simplificado, japonés y coreano. Por defecto usa el idioma de Windows y se puede cambiar desde la barra de título o desde Ajustes. Los nombres de los bloques también salen en el idioma elegido, leídos de tu instalación de Minecraft. Además, en Ajustes hay un botón para valorar la app en la Microsoft Store.
 - Sitio web de la app: https://www.aserrano.dev/proyecto/schematic-lab
 - Contacto: angelsd7704@gmail.com

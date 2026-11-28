@@ -5,6 +5,12 @@ Aplicación de escritorio para Windows que importa schematics de Minecraft
 local, los muestra en un visor 3D y calcula los materiales necesarios en tres
 modos: exacto, en stacks y en shulkers. Funciona sin conexión.
 
+Disponible en 14 idiomas (español, inglés, francés, alemán, italiano,
+portugués de Brasil, neerlandés, polaco, ruso, ucraniano, turco, chino
+simplificado, japonés y coreano); por defecto sigue el de Windows. Los nombres
+de los bloques salen en el idioma elegido, leídos del `.minecraft` del usuario.
+Cómo funciona: [docs/idiomas.md](docs/idiomas.md).
+
 Se puede probar sin instalar en la [demo web](https://www.aserrano.dev/demo/schematic-lab).
 
 ## Instalar

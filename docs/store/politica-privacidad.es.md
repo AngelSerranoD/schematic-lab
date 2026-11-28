@@ -22,8 +22,10 @@ ningún servidor mío detrás de ella.
   modifica.
 - La carpeta .minecraft (por defecto %APPDATA%\.minecraft, o la que elijas en
   Ajustes) para localizar las versiones de Minecraft instaladas, y el jar de la
-  versión elegida para leer sus texturas y los nombres de los ítems. Las
-  texturas no salen de tu equipo ni se redistribuyen.
+  versión elegida para leer sus texturas y los nombres de los ítems. Si eliges
+  un idioma distinto del inglés, también los archivos de idioma de Minecraft
+  de su carpeta assets. Las texturas y los nombres no salen de tu equipo ni se
+  redistribuyen.
 - Su biblioteca y sus ajustes: copias de los schematics, el historial de
   versiones, las miniaturas, un índice SQLite y las preferencias (tema, carpeta
   de Minecraft, versión de texturas, lo ya reunido en las listas de materiales).

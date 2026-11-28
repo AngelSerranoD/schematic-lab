@@ -21,8 +21,9 @@ mine behind it.
   import. They are copied into the app's library; the original is not modified.
 - The .minecraft folder (by default %APPDATA%\.minecraft, or the one you pick in
   Settings) to find the installed Minecraft versions, and the jar of the chosen
-  version to read its textures and item names. Textures never leave your
-  computer and are not redistributed.
+  version to read its textures and item names. If you choose a language other
+  than English, also Minecraft's language files from its assets folder.
+  Textures and names never leave your computer and are not redistributed.
 - Its library and settings: copies of the schematics, the version history,
   thumbnails, a SQLite index and the preferences (theme, Minecraft folder,
   texture version, what you have ticked off in materials lists). In the
