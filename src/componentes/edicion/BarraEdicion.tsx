@@ -5,11 +5,12 @@ import { m } from "motion/react";
 import { useBiblioteca } from "../../estado/biblioteca";
 import { useEdicion, type ModoVisor } from "../../estado/edicion";
 import { muelle } from "../../estilos/movimiento";
+import { useT, type Clave } from "../../i18n";
 import "./Edicion.css";
 
-const MODOS: { valor: ModoVisor; etiqueta: string }[] = [
-  { valor: "visualizar", etiqueta: "Visualizar" },
-  { valor: "modificar", etiqueta: "Modificar" },
+const MODOS: { valor: ModoVisor; etiqueta: Clave }[] = [
+  { valor: "visualizar", etiqueta: "modo.visualizar" },
+  { valor: "modificar", etiqueta: "modo.modificar" },
 ];
 
 /**
@@ -20,9 +21,10 @@ const MODOS: { valor: ModoVisor; etiqueta: string }[] = [
 export function ConmutadorModo() {
   const modo = useEdicion((s) => s.modo);
   const fijarModo = useEdicion((s) => s.fijarModo);
+  const { t } = useT();
 
   return (
-    <div className="modo" role="radiogroup" aria-label="Modo del visor (M)">
+    <div className="modo" role="radiogroup" aria-label={t("modo.titulo")}>
       {MODOS.map((opcion) => (
         <label key={opcion.valor} className="modo__opcion">
           <input
@@ -42,7 +44,7 @@ export function ConmutadorModo() {
               aria-hidden="true"
             />
           )}
-          <span className="modo__texto">{opcion.etiqueta}</span>
+          <span className="modo__texto">{t(opcion.etiqueta)}</span>
         </label>
       ))}
       <kbd className="modo__tecla" aria-hidden="true">
@@ -55,19 +57,20 @@ export function ConmutadorModo() {
 /** Exporta la copia de la biblioteca como .litematic (diálogo de guardado). */
 export function BotonExportar({ id }: { id: string }) {
   const ocupado = useEdicion((s) => s.ocupado);
+  const { t } = useT();
   return (
     <button
       type="button"
       className="boton-plano"
       disabled={ocupado !== null}
       aria-busy={ocupado === "exportar"}
-      title="Guardar la copia actual como .litematic (los pendientes no van incluidos)"
+      title={t("exportar.titulo")}
       onClick={() => {
         const entrada = useBiblioteca.getState().entradas.find((x) => x.id === id);
-        void useEdicion.getState().exportar(entrada?.nombre ?? "schematic");
+        void useEdicion.getState().exportar(entrada?.nombre ?? t("schematic.generico"));
       }}
     >
-      {ocupado === "exportar" ? "Exportando…" : "Exportar…"}
+      {ocupado === "exportar" ? t("exportar.enCurso") : t("exportar.boton")}
     </button>
   );
 }

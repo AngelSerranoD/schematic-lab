@@ -7,6 +7,7 @@ import { AnimatePresence } from "motion/react";
 import type { Entrada } from "../../api/biblioteca";
 import type { AccionesElemento, InfoEntrada } from "../../logica/elementoBiblioteca";
 import { Lamina } from "../../componentes/Lamina";
+import { useT } from "../../i18n";
 
 /** Lo común a la rejilla y la lista de la biblioteca. */
 export interface PropsColeccion {
@@ -30,11 +31,12 @@ export function RejillaBiblioteca({
   acciones,
   idAyuda,
 }: PropsColeccion) {
+  const { t } = useT();
   return (
     <ul
       ref={refContenedor}
       className="rejilla"
-      aria-label={`Schematics: ${visibles.length}`}
+      aria-label={t("biblioteca.coleccion", { n: visibles.length })}
       aria-describedby={idAyuda}
     >
       <AnimatePresence mode="popLayout">

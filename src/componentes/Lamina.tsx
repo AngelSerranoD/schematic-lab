@@ -16,6 +16,7 @@ import {
 } from "../logica/elementoBiblioteca";
 import { dimensionesHabladas, formatoCorto, formatoDimensiones, nombreFormato } from "../logica/formato";
 import { IconoPapelera } from "./Iconos";
+import { useT } from "../i18n";
 import { Miniatura } from "./Miniatura";
 import { NombreEditable } from "./NombreEditable";
 
@@ -50,6 +51,7 @@ export const Lamina = memo(function Lamina({
   const { id, nombre, dimensiones, formato, totalBloques } = entrada;
   const idMeta = useId();
   const boton = useRef<HTMLButtonElement>(null);
+  const { t, trn } = useT();
 
   return (
     <m.li
@@ -104,8 +106,8 @@ export const Lamina = memo(function Lamina({
         type="button"
         className="lamina__eliminar boton-icono"
         tabIndex={-1}
-        aria-label={`Eliminar ${nombre}`}
-        title="Eliminar (Supr)"
+        aria-label={t("elemento.eliminar", { nombre })}
+        title={t("elemento.eliminar.titulo")}
         onClick={(e) => {
           e.stopPropagation();
           acciones.eliminar(id);
@@ -124,7 +126,7 @@ export const Lamina = memo(function Lamina({
         ) : (
           <p
             className="lamina__nombre"
-            title={`${nombre}\nDoble clic o F2 para renombrar`}
+            title={`${nombre}\n${t("elemento.renombrar.ayuda")}`}
             onClick={() => boton.current?.focus()}
             onDoubleClick={() => acciones.empezarRenombrado(id)}
           >
@@ -132,12 +134,12 @@ export const Lamina = memo(function Lamina({
           </p>
         )}
         <p className="lamina__meta" id={idMeta}>
-          <span className="cifras" aria-hidden="true" title="Ancho × alto × largo, en bloques">
+          <span className="cifras" aria-hidden="true" title={t("elemento.medidas.titulo")}>
             {formatoDimensiones(dimensiones, true)}
           </span>
           <span className="solo-lectores">{dimensionesHabladas(dimensiones)}, </span>
           <span className="lamina__bloques">
-            <Cifra valor={totalBloques} /> {totalBloques === 1 ? "bloque" : "bloques"}
+            {trn("elemento.bloques", totalBloques, { n: <Cifra valor={totalBloques} /> })}
           </span>
           <span className="solo-lectores">, {formatoCorto(formato)}</span>
         </p>

@@ -5,6 +5,7 @@
 import { destinosConservando, parecidos as pedirParecidos } from "../../api/parecidos";
 import { useVisor } from "../visor";
 import { mensajeDe, olvidarFamilia, peticiones } from "./peticiones";
+import { t } from "../../i18n";
 import type { EstadoEdicion, Pinchado, Trozo } from "./tipos";
 
 type TrozoParecidos = Pick<
@@ -39,7 +40,7 @@ export const trozoParecidos: Trozo<TrozoParecidos> = (set, get) => ({
           origen,
           estado: "error",
           parecidos: [],
-          mensaje: "Este bloque no está dentro de ninguna región: no se puede cambiar.",
+          mensaje: t("parecidos.fueraDeRegion"),
         },
       });
       return;

@@ -14,15 +14,16 @@ import {
   type VersionMinecraft,
 } from "../api/atlas";
 import { normalizarError } from "../api/llamar";
+import { aplicarIdioma } from "../i18n";
 import type { DatosAtlas } from "../api/visor";
 import { texturasCambiadas } from "./texturas";
 
 /**
- * Ajustes de la app: tema, carpeta `.minecraft`, versión de las texturas e
+ * Ajustes de la app: idioma, tema, carpeta `.minecraft`, versión de las texturas e
  * incluir fluidos en los materiales. Viven en `ajustes.json` (lo gestiona
  * Rust, docs/visor.md 11.1); aquí está la copia del frontend.
  *
- * Cada cambio se guarda al momento (no hay botón «Guardar»): el tema y los
+ * Cada cambio se guarda al momento (no hay botón «Guardar»): el idioma, el tema y los
  * fluidos se aplican antes de que vuelva Rust y, si Rust lo rechaza, se
  * deshacen. Los guardados van en cola, uno detrás de otro.
  */
@@ -157,6 +158,7 @@ export const useAjustes = create<EstadoAjustesStore>()((set, get) => {
         const guardados = { ...AJUSTES_POR_DEFECTO, ...(await leerAjustes()) };
         set({ guardados });
         aplicarTema(guardados.tema);
+        void aplicarIdioma(guardados.idioma);
       } catch (e) {
         // Sin ajustes se sigue con los de por defecto (y el tema recordado).
         console.warn("No se pudieron leer los ajustes:", e);
@@ -182,6 +184,7 @@ export const useAjustes = create<EstadoAjustesStore>()((set, get) => {
         if ("rutaMinecraft" in cambios && !cambios.rutaMinecraft) delete nuevos.rutaMinecraft;
         set({ guardados: nuevos, guardando: true, error: null });
         if (nuevos.tema !== anteriores.tema) aplicarTema(nuevos.tema);
+        if (nuevos.idioma !== anteriores.idioma) void aplicarIdioma(nuevos.idioma);
         try {
           const cambianTexturas = await guardarAjustes(nuevos);
           set({ guardando: false });
@@ -193,6 +196,7 @@ export const useAjustes = create<EstadoAjustesStore>()((set, get) => {
         } catch (e) {
           set({ guardados: anteriores, guardando: false, error: normalizarError(e).mensaje });
           if (nuevos.tema !== anteriores.tema) aplicarTema(anteriores.tema);
+          if (nuevos.idioma !== anteriores.idioma) void aplicarIdioma(anteriores.idioma);
         }
       });
       cola = trabajo;

@@ -73,9 +73,12 @@
   --rejilla-paso-mayor: 40px;
 
   /* ── Tipografía ── */
-  --fuente-texto: "Instrument Sans", system-ui, sans-serif;
-  --fuente-cifras: "JetBrains Mono", ui-monospace, monospace;
-  --fuente-rotulo: "Silkscreen", "JetBrains Mono", monospace;
+  /* Respaldo de Windows para lo que las fuentes empaquetadas no traen
+   * (cirílico, chino, japonés, coreano); base.css afina por idioma. */
+  --fuentes-sistema: "Segoe UI", "Microsoft YaHei UI", "Yu Gothic UI", "Malgun Gothic";
+  --fuente-texto: "Instrument Sans", var(--fuentes-sistema), system-ui, sans-serif;
+  --fuente-cifras: "JetBrains Mono", "Cascadia Mono", var(--fuentes-sistema), ui-monospace, monospace;
+  --fuente-rotulo: "Silkscreen", "JetBrains Mono", var(--fuentes-sistema), monospace;
 
   /* Escala de texto (Instrument Sans y JetBrains Mono) */
   --t-1: 11px;

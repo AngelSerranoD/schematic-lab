@@ -6,6 +6,7 @@
 // (src/api/biblioteca.ts).
 
 import { llamar } from "./llamar";
+import { t } from "../i18n";
 
 /** IDs de ítem (`minecraft:…`) marcados como reunidos en este schematic. */
 export const comprobacion = (id: string) => llamar<string[]>("comprobacion", { id });
@@ -25,4 +26,9 @@ export const nombresItems = () => llamar<Record<string, string>>("nombres_items"
  * el usuario cancela.
  */
 export const guardarCsv = (nombre: string, contenido: string) =>
-  llamar<boolean>("guardar_csv", { nombre, contenido });
+  llamar<boolean>("guardar_csv", {
+    nombre,
+    contenido,
+    titulo: t("dialogo.csv.titulo"),
+    filtro: t("dialogo.csv.filtro"),
+  });

@@ -7,6 +7,7 @@ import { type AtlasIconos, type IconoItem } from "../../estado/materiales";
 import { formatoNumero } from "../../logica/formato";
 import { type Fila } from "../../logica/materiales";
 import { CifraAnimada } from "../CifraAnimada";
+import { useT } from "../../i18n";
 
 /** Alto fijo de cada fila de la lista (px): la virtualización cuenta con él. */
 const ALTO_FILA = 32;
@@ -28,6 +29,7 @@ interface PropsLista {
 /** Lista virtualizada: solo existen en el DOM las filas que se ven (y unas pocas más). */
 export function Lista({ filas, reunidos, iconos, atlas, alternar, vacia }: PropsLista) {
   const contenedor = useRef<HTMLDivElement>(null);
+  const { t } = useT();
   const virtualizador = useVirtualizer({
     count: filas.length,
     getScrollElement: () => contenedor.current,
@@ -91,17 +93,17 @@ export function Lista({ filas, reunidos, iconos, atlas, alternar, vacia }: Props
       <div className="materiales__cabecera rotulo" aria-hidden="true">
         <span className="materiales__col-check">✓</span>
         <span />
-        <span>Material</span>
-        <span className="materiales__num">Cantidad</span>
-        <span className="materiales__num">Stacks</span>
-        <span className="materiales__num">Shulk.</span>
+        <span>{t("materiales.col.material")}</span>
+        <span className="materiales__num">{t("materiales.cantidad")}</span>
+        <span className="materiales__num">{t("materiales.total.stacks")}</span>
+        <span className="materiales__num">{t("materiales.col.shulkers")}</span>
       </div>
       <div
         ref={contenedor}
         className="materiales__lista"
         style={estiloAtlas}
         role="list"
-        aria-label="Materiales"
+        aria-label={t("ajustes.materiales")}
         onKeyDown={alPulsar}
       >
         {vacia !== null && filas.length === 0 && <p className="materiales__vacia">{vacia}</p>}
@@ -150,11 +152,14 @@ const FilaMaterial = memo(function FilaMaterial({
   alternar,
 }: PropsFila) {
   const resto = f.stacksEnShulker > 0 || f.sueltosEnShulker > 0;
-  const textoShulkers = `${formatoNumero(f.shulkers)} shulkers${
-    resto
-      ? ` + ${formatoNumero(f.stacksEnShulker)} stacks y ${formatoNumero(f.sueltosEnShulker)} sueltos`
-      : ""
-  }`;
+  const { t } = useT();
+  const textoShulkers = resto
+    ? t("materiales.fila.shulkersResto", {
+        shulkers: formatoNumero(f.shulkers),
+        stacks: formatoNumero(f.stacksEnShulker),
+        sueltos: formatoNumero(f.sueltosEnShulker),
+      })
+    : t("materiales.fila.shulkers", { shulkers: formatoNumero(f.shulkers) });
   return (
     <label
       className={reunido ? "materiales__fila materiales__fila--reunido" : "materiales__fila"}
@@ -168,7 +173,7 @@ const FilaMaterial = memo(function FilaMaterial({
         className="casilla-verificacion"
         checked={reunido}
         data-indice={indice}
-        aria-label={`${f.nombre}: ${formatoNumero(f.cantidad)}. Reunido`}
+        aria-label={t("materiales.fila.reunido", { nombre: f.nombre, cantidad: formatoNumero(f.cantidad) })}
         onChange={(e) => alternar(f.item, f.nombre, e.target.checked)}
       />
       <Icono icono={icono} conAtlas={conAtlas} />
@@ -178,7 +183,11 @@ const FilaMaterial = memo(function FilaMaterial({
       <CifraAnimada valor={f.cantidad} className="materiales__num" />
       <span
         className="materiales__num"
-        title={`${formatoNumero(f.stacks)} stacks de ${f.tamanoStack} + ${formatoNumero(f.sueltos)} sueltos`}
+        title={t("materiales.fila.stacks", {
+          stacks: formatoNumero(f.stacks),
+          tamano: f.tamanoStack,
+          sueltos: formatoNumero(f.sueltos),
+        })}
       >
         <CifraAnimada valor={f.stacks} />
         {f.sueltos > 0 && (

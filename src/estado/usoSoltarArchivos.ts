@@ -6,6 +6,7 @@ import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { EXTENSIONES_ADMITIDAS } from "../api/dialogo";
 import { useBiblioteca } from "./biblioteca";
+import { t } from "../i18n";
 
 const EXTENSIONES = EXTENSIONES_ADMITIDAS.map((ext) => `.${ext}`);
 
@@ -41,7 +42,7 @@ export function usoSoltarArchivos(): boolean {
           const otras = carga.paths.filter((p) => !admitido(p));
           const { avisar, importar } = useBiblioteca.getState();
           if (otras.length) {
-            avisar(`Formato no admitido: ${otras.map(nombreDe).join(", ")}`);
+            avisar(t("soltar.formatoNoAdmitido", { archivos: otras.map(nombreDe).join(", ") }));
           }
           if (validas.length) void importar(validas);
         }

@@ -590,10 +590,11 @@ fn guardar_ajustes_dice_si_cambian_las_texturas() {
     g.guardar_ajustes(base.clone()).unwrap();
     g.preparar().unwrap().expect("atlas");
 
-    // Tema y fluidos no tocan las texturas: el atlas activo sigue.
+    // Tema, fluidos e idioma no tocan las texturas: el atlas activo sigue.
     let estetico = Ajustes {
         tema: Tema::Oscuro,
         incluir_fluidos: true,
+        idioma: "pt-BR".into(),
         ..base.clone()
     };
     assert!(!g.guardar_ajustes(estetico.clone()).unwrap());
@@ -631,6 +632,7 @@ fn guardar_ajustes_dice_si_cambian_las_texturas() {
     let json = std::fs::read_to_string(datos.path().join("config/ajustes.json")).unwrap();
     assert!(json.contains("\"tema\": \"oscuro\""), "{json}");
     assert!(json.contains("\"incluirFluidos\": true"), "{json}");
+    assert!(json.contains("\"idioma\": \"pt-BR\""), "{json}");
 }
 
 #[test]
@@ -639,6 +641,7 @@ fn ajustes_de_una_version_anterior_se_leen_con_valores_por_defecto() {
     assert_eq!(a.version_minecraft.as_deref(), Some("1.21.8"));
     assert_eq!(a.tema, Tema::Sistema);
     assert!(!a.incluir_fluidos);
+    assert_eq!(a.idioma, "sistema");
     let a: Ajustes =
         serde_json::from_str(r#"{ "tema": "claro", "incluirFluidos": true }"#).unwrap();
     assert_eq!(a.tema, Tema::Claro);

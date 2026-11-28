@@ -23,6 +23,7 @@ import {
   nombreFormato,
 } from "../logica/formato";
 import { IconoPapelera } from "./Iconos";
+import { useT } from "../i18n";
 import { Miniatura } from "./Miniatura";
 import { NombreEditable } from "./NombreEditable";
 
@@ -55,6 +56,8 @@ export const FilaLista = memo(function FilaLista({
 }: Props) {
   const { id, nombre, dimensiones, formato, totalBloques, fechaImportacion } = entrada;
   const boton = useRef<HTMLButtonElement>(null);
+  // Fechas, formato y medidas habladas dependen del idioma.
+  const { t } = useT();
 
   return (
     <m.tr
@@ -112,7 +115,7 @@ export const FilaLista = memo(function FilaLista({
         ) : (
           <span
             className="fila__nombre-texto"
-            title={`${nombre}\nDoble clic o F2 para renombrar`}
+            title={`${nombre}\n${t("elemento.renombrar.ayuda")}`}
             onClick={() => boton.current?.focus()}
             onDoubleClick={() => acciones.empezarRenombrado(id)}
           >
@@ -140,8 +143,8 @@ export const FilaLista = memo(function FilaLista({
           type="button"
           className="fila__eliminar boton-icono"
           tabIndex={-1}
-          aria-label={`Eliminar ${nombre}`}
-          title="Eliminar (Supr)"
+          aria-label={t("elemento.eliminar", { nombre })}
+          title={t("elemento.eliminar.titulo")}
           onClick={(e) => {
             e.stopPropagation();
             acciones.eliminar(id);

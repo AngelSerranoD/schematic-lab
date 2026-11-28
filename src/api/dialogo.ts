@@ -2,6 +2,7 @@
 // Ver LICENSE y NOTICE.
 
 import { open } from "@tauri-apps/plugin-dialog";
+import { t } from "../i18n";
 
 /**
  * Extensiones que admite el núcleo (sin punto). `.mcstructure` no está
@@ -16,8 +17,8 @@ export async function elegirArchivos(): Promise<string[]> {
   const elegidos = await open({
     multiple: true,
     directory: false,
-    title: "Importar schematics",
-    filters: [{ name: "Schematics de Minecraft", extensions: EXTENSIONES_ADMITIDAS }],
+    title: t("dialogo.importar.titulo"),
+    filters: [{ name: t("dialogo.importar.filtro"), extensions: EXTENSIONES_ADMITIDAS }],
   });
   if (!elegidos) return [];
   return Array.isArray(elegidos) ? elegidos : [elegidos];
@@ -28,7 +29,7 @@ export async function elegirCarpetaMinecraft(desde?: string): Promise<string | n
   const ruta = await open({
     directory: true,
     multiple: false,
-    title: "Carpeta de Minecraft (.minecraft)",
+    title: t("dialogo.carpeta.titulo"),
     defaultPath: desde,
   });
   return typeof ruta === "string" ? ruta : null;

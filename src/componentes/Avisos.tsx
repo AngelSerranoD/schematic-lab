@@ -6,10 +6,12 @@ import { AnimatePresence, m } from "motion/react";
 import { useBiblioteca } from "../estado/biblioteca";
 import { muelle } from "../estilos/movimiento";
 import { Pendientes } from "./Pendientes";
+import { useT } from "../i18n";
 import "./Avisos.css";
 
 /** Superposición de «soltar archivos»: filete discontinuo y un texto. */
 export function ZonaSoltar({ visible }: { visible: boolean }) {
+  const { t } = useT();
   return (
     <AnimatePresence>
       {visible && (
@@ -20,7 +22,7 @@ export function ZonaSoltar({ visible }: { visible: boolean }) {
           exit={{ opacity: 0 }}
           transition={muelle("pulsacion")}
         >
-          <p className="zona-soltar__texto rotulo">Suelta para importar</p>
+          <p className="zona-soltar__texto rotulo">{t("soltar.soltarParaImportar")}</p>
         </m.div>
       )}
     </AnimatePresence>
@@ -31,13 +33,14 @@ export function ZonaSoltar({ visible }: { visible: boolean }) {
 export function Avisos() {
   const avisos = useBiblioteca((s) => s.avisos);
   const descartar = useBiblioteca((s) => s.descartarAviso);
+  const { t } = useT();
 
   // Un temporizador por aviso, ajustado a su fecha de caducidad.
   useEffect(() => {
     const temporizadores = avisos.map((a) =>
       window.setTimeout(() => descartar(a.id), Math.max(0, a.caduca - Date.now())),
     );
-    return () => temporizadores.forEach((t) => window.clearTimeout(t));
+    return () => temporizadores.forEach((id) => window.clearTimeout(id));
   }, [avisos, descartar]);
 
   return (
@@ -68,7 +71,7 @@ export function Avisos() {
                 </button>
               )}
               <button type="button" className="boton-plano" onClick={() => descartar(a.id)}>
-                Cerrar
+                {t("comun.cerrar")}
               </button>
             </m.div>
           ))}

@@ -5,6 +5,7 @@
 // docs/visor.md) a typed arrays que apuntan al mismo ArrayBuffer, sin copiar.
 
 import { llamar } from "./llamar";
+import { t } from "../i18n";
 
 /** Versión del formato binario que entiende este decodificador. */
 const VERSION_MALLA = 1;
@@ -149,10 +150,10 @@ export function decodificarMalla(buffer: ArrayBuffer): Malla {
     dv.getUint8(2),
     dv.getUint8(3),
   );
-  if (magia !== MAGIA) throw new Error("La malla recibida no tiene un formato válido.");
+  if (magia !== MAGIA) throw new Error(t("visor.error.mallaInvalida"));
   const version = dv.getUint32(4, true);
   if (version !== VERSION_MALLA) {
-    throw new Error(`Versión de malla ${version} no soportada (se esperaba ${VERSION_MALLA}).`);
+    throw new Error(t("visor.error.versionMalla", { version, esperada: VERSION_MALLA }));
   }
   const tamCabecera = dv.getUint32(8, true);
   const nChunks = dv.getUint32(12, true);

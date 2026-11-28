@@ -3,7 +3,6 @@
 
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { m } from "motion/react";
-import { formatoNumero } from "../../logica/formato";
 import {
   bloquesAfectados,
   numPendientes,
@@ -12,18 +11,25 @@ import {
   type MotivoDescarte,
 } from "../../estado/edicion";
 import { muelle } from "../../estilos/movimiento";
+import { t, tn, useT, type Clave } from "../../i18n";
 import "./Edicion.css";
 import "./Confirmacion.css";
 
-const PREGUNTA_DESCARTE: Record<MotivoDescarte, string> = {
-  salirModo: "¿Descartarlos y volver a Visualizar?",
-  salirSchematic: "¿Descartarlos y salir del schematic?",
-  cerrarVentana: "¿Descartarlos y cerrar Schematic Lab?",
-  restaurar: "Para restaurar otra versión hay que descartarlos. ¿Descartarlos y restaurar?",
-  todo: "¿Descartar todos los cambios pendientes?",
+const PREGUNTA_DESCARTE: Record<MotivoDescarte, Clave> = {
+  salirModo: "confirmacion.pregunta.salirModo",
+  salirSchematic: "confirmacion.pregunta.salirSchematic",
+  cerrarVentana: "confirmacion.pregunta.cerrarVentana",
+  restaurar: "confirmacion.pregunta.restaurar",
+  todo: "confirmacion.pregunta.todo",
 };
 
-const plural = (n: number, uno: string, varios: string) => (n === 1 ? uno : varios);
+/** «Se aplicarán 3 cambios que afectan a al menos 12 bloques. …» */
+function textoAplicar(n: number, total: number, exacto: boolean): string {
+  return t("confirmacion.aplicar.texto", {
+    cambios: tn("confirmacion.aplicar.cambios", n),
+    bloques: tn(exacto ? "confirmacion.bloques" : "confirmacion.bloquesAlMenos", total),
+  });
+}
 
 /**
  * Pregunta de la edición en un <dialog> modal nativo (atrapa el foco y
@@ -86,15 +92,12 @@ function Contenido({
   const confirmar = useEdicion((s) => s.confirmar);
   const { total, exacto } = bloquesAfectados(cambios, reemplazos);
   const aplicar = confirmacion.tipo === "aplicar";
+  useT();
 
-  const titulo = aplicar ? "Aplicar cambios" : "Cambios sin aplicar";
+  const titulo = aplicar ? t("confirmacion.aplicar.titulo") : t("confirmacion.descartar.titulo");
   const texto = aplicar
-    ? `Se ${plural(n, "aplicará 1 cambio", `aplicarán ${formatoNumero(n)} cambios`)} que ` +
-      `${plural(total, "afecta", "afectan")} a ${exacto ? "" : "al menos "}` +
-      `${formatoNumero(total)} ${plural(total, "bloque", "bloques")}. La versión actual queda en ` +
-      "el historial para poder deshacerlo."
-    : `Hay ${plural(n, "1 cambio pendiente", `${formatoNumero(n)} cambios pendientes`)}. ` +
-      PREGUNTA_DESCARTE[confirmacion.motivo];
+    ? textoAplicar(n, total, exacto)
+    : `${tn("confirmacion.hayPendientes", n)} ${t(PREGUNTA_DESCARTE[confirmacion.motivo])}`;
 
   return (
     <m.div
@@ -118,7 +121,7 @@ function Contenido({
           data-foco-inicial={!aplicar || undefined}
           onClick={onCancelar}
         >
-          {aplicar ? "Cancelar" : "Seguir editando"}
+          {aplicar ? t("comun.cancelar") : t("confirmacion.seguir")}
         </button>
         <button
           type="button"
@@ -128,7 +131,7 @@ function Contenido({
           data-foco-inicial={aplicar || undefined}
           onClick={confirmar}
         >
-          {aplicar ? "Aplicar" : "Descartar"}
+          {aplicar ? t("comun.aplicar") : t("comun.descartar")}
         </button>
       </div>
     </m.div>

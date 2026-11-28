@@ -2,6 +2,7 @@
 // Ver LICENSE y NOTICE.
 
 import { useEffect, useRef } from "react";
+import { useT } from "../i18n";
 
 /** Igual que en el núcleo (MAX_NOMBRE en src-tauri/src/biblioteca.rs). */
 const MAX_NOMBRE = 200;
@@ -20,6 +21,7 @@ interface Props {
 /** Campo de renombrado en el sitio: Intro guarda, Esc cancela, salir guarda. */
 export function NombreEditable({ nombre, className, alTerminar }: Props) {
   const campo = useRef<HTMLInputElement>(null);
+  const { t } = useT();
   // Intro y luego el blur del desmontaje no deben guardar dos veces.
   const terminado = useRef(false);
 
@@ -44,7 +46,7 @@ export function NombreEditable({ nombre, className, alTerminar }: Props) {
       maxLength={MAX_NOMBRE}
       spellCheck={false}
       autoComplete="off"
-      aria-label="Nuevo nombre del schematic"
+      aria-label={t("elemento.renombrar.campo")}
       onKeyDown={(e) => {
         // Las teclas del campo no deben llegar a la navegación de la rejilla.
         e.stopPropagation();

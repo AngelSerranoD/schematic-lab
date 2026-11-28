@@ -22,7 +22,6 @@ import { useTexturas } from "../../estado/texturas";
 import { capaMax, capaMin, useVisor } from "../../estado/visor";
 import { Cifra } from "../Cifra";
 import { CifraAnimada } from "../CifraAnimada";
-import { formatoNumero } from "../../logica/formato";
 import {
   aFilas,
   capasAMateriales,
@@ -33,6 +32,7 @@ import {
   type OrdenMateriales,
 } from "../../logica/materiales";
 import { BarraFiltros } from "./BarraFiltros";
+import { useT } from "../../i18n";
 import { Lista } from "./TablaMateriales";
 import "./PanelMateriales.css";
 
@@ -83,6 +83,7 @@ export function PanelMateriales({ id, titulo, regiones }: Props) {
   const [ocultarReunidos, setOcultarReunidos] = useState(false);
   const [calculo, setCalculo] = useState<Calculo>({ estado: "cargando" });
   const [calculando, setCalculando] = useState(false);
+  const { t, tn, tr } = useT();
 
   // ── Capas del visor ──
   const desde = useVisor(capaMin);
@@ -96,7 +97,10 @@ export function PanelMateriales({ id, titulo, regiones }: Props) {
   /** «Y 5–44» en coordenadas del schematic, como rotula el deslizador. */
   const rotuloCapas =
     modelo && capaDesde !== null && capaHasta !== null
-      ? `Y ${yDeCapa(capaDesde, modelo.origenY)}–${yDeCapa(capaHasta, modelo.origenY)}`
+      ? t("materiales.rotuloCapas", {
+          desde: yDeCapa(capaDesde, modelo.origenY),
+          hasta: yDeCapa(capaHasta, modelo.origenY),
+        })
       : null;
 
   useEffect(() => cargarNombres(), [cargarNombres, generacionTexturas]);
@@ -183,10 +187,12 @@ export function PanelMateriales({ id, titulo, regiones }: Props) {
 
   // ── Exportar ──
   const descripcionFiltro = () => {
-    const partes = [`Región: ${region ?? "todas"}`];
-    partes.push(rotuloCapas ? `Capas ${rotuloCapas}` : "Todas las capas");
-    if (busqueda.trim()) partes.push(`Búsqueda: «${busqueda.trim()}»`);
-    if (ocultarReunidos) partes.push("Sin lo reunido");
+    const partes = [t("materiales.filtro.region", { region: region ?? t("materiales.filtro.todas") })];
+    partes.push(
+      rotuloCapas ? t("materiales.filtro.capas", { capas: rotuloCapas }) : t("materiales.filtro.todasLasCapas"),
+    );
+    if (busqueda.trim()) partes.push(t("materiales.filtro.busqueda", { busqueda: busqueda.trim() }));
+    if (ocultarReunidos) partes.push(t("materiales.filtro.sinReunido"));
     return partes.join(" · ");
   };
 
@@ -201,9 +207,9 @@ export function PanelMateriales({ id, titulo, regiones }: Props) {
     });
     try {
       await navigator.clipboard.writeText(texto);
-      avisar(`Lista copiada al portapapeles (${formatoNumero(filas.length)} materiales).`);
+      avisar(tn("materiales.copiada", filas.length));
     } catch {
-      avisar("No se pudo copiar al portapapeles.");
+      avisar(t("materiales.error.copiar"));
     }
   };
 
@@ -227,32 +233,37 @@ export function PanelMateriales({ id, titulo, regiones }: Props) {
       />
 
       <div className="materiales__totales">
-        <Total etiqueta="Bloques" valor={lista?.totalItems} />
-        <Total etiqueta="Stacks" valor={lista?.totalStacks} />
-        <Total etiqueta="Shulkers" valor={lista?.totalShulkers} />
+        <Total etiqueta={t("lista.bloques")} valor={lista?.totalItems} />
+        <Total etiqueta={t("materiales.total.stacks")} valor={lista?.totalStacks} />
+        <Total etiqueta={t("materiales.total.shulkers")} valor={lista?.totalShulkers} />
       </div>
 
       <p className="materiales__estado" role="status">
         {calculo.estado === "error" ? (
-          <span className="materiales__error">No se pudo calcular: {calculo.mensaje}</span>
+          <span className="materiales__error">
+            {t("materiales.error.calcular", { error: calculo.mensaje })}
+          </span>
         ) : lista ? (
           <>
             <span>
-              <Cifra valor={totalReunidos} /> / <Cifra valor={lista.materiales.length} /> reunidos
+              {tr("materiales.reunidos", {
+                reunidos: <Cifra valor={totalReunidos} />,
+                total: <Cifra valor={lista.materiales.length} />,
+              })}
             </span>
             {lista.desconocidos > 0 && (
               <span className="materiales__desconocidos">
-                <Cifra valor={lista.desconocidos} /> desconocidos
+                {tr("materiales.desconocidosCuenta", { n: <Cifra valor={lista.desconocidos} /> })}
               </span>
             )}
             {arrastrando ? (
-              <span className="materiales__aviso">Se recalcula al soltar</span>
+              <span className="materiales__aviso">{t("materiales.alSoltar")}</span>
             ) : (
-              calculando && <span className="materiales__aviso">Recalculando…</span>
+              calculando && <span className="materiales__aviso">{t("materiales.recalculando")}</span>
             )}
           </>
         ) : (
-          <span>Calculando materiales…</span>
+          <span>{t("materiales.calculando")}</span>
         )}
       </p>
 
@@ -266,8 +277,8 @@ export function PanelMateriales({ id, titulo, regiones }: Props) {
           !lista
             ? null
             : lista.materiales.length === 0
-              ? "No hay materiales en este rango."
-              : "Ningún material coincide con el filtro."
+              ? t("materiales.vacia.rango")
+              : t("materiales.vacia.filtro")
         }
       />
 
@@ -278,7 +289,7 @@ export function PanelMateriales({ id, titulo, regiones }: Props) {
           disabled={!hayLista}
           onClick={() => void copiar()}
         >
-          Copiar lista
+          {t("materiales.copiar")}
         </button>
         <button
           type="button"
@@ -286,7 +297,7 @@ export function PanelMateriales({ id, titulo, regiones }: Props) {
           disabled={!hayLista}
           onClick={() => void exportarCsv(titulo, filas, reunidos)}
         >
-          Guardar CSV
+          {t("materiales.guardarCsv")}
         </button>
       </div>
     </div>

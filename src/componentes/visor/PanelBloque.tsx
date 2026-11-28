@@ -3,6 +3,7 @@
 
 import { Fragment } from "react";
 import { useVisor } from "../../estado/visor";
+import { useT } from "../../i18n";
 
 /** Id con un salto posible tras cada «_»: si no cabe, parte por palabras y no a mitad. */
 const partible = (nombre: string) =>
@@ -20,19 +21,20 @@ const partible = (nombre: string) =>
 /** Ficha del bloque seleccionado con el ratón: nombre, posición y propiedades. */
 export function PanelBloque() {
   const seleccion = useVisor((s) => s.seleccion);
+  const { t } = useT();
   if (!seleccion) return null;
   const { bloque } = seleccion;
   const propiedades = bloque ? Object.entries(bloque.propiedades) : [];
 
   return (
-    <section className="panel-bloque" aria-label="Bloque seleccionado" aria-live="polite">
+    <section className="panel-bloque" aria-label={t("bloque.seleccionado")} aria-live="polite">
       <header className="panel-bloque__cabecera">
         <h2 className="panel-bloque__nombre cifras">{bloque ? partible(bloque.nombre) : "…"}</h2>
         <button
           type="button"
           className="panel-bloque__cerrar"
-          aria-label="Cerrar (Esc)"
-          title="Cerrar (Esc)"
+          aria-label={t("comun.cerrarEsc")}
+          title={t("comun.cerrarEsc")}
           onClick={() => useVisor.getState().limpiarSeleccion()}
         >
           <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">
@@ -44,12 +46,12 @@ export function PanelBloque() {
         <table className="panel-bloque__tabla">
           <tbody>
             <tr>
-              <th scope="row">Posición</th>
+              <th scope="row">{t("bloque.posicion")}</th>
               <td className="cifras">{bloque.posicion.join(", ")}</td>
             </tr>
             {bloque.region && (
               <tr>
-                <th scope="row">Región</th>
+                <th scope="row">{t("bloque.region")}</th>
                 <td>{bloque.region}</td>
               </tr>
             )}

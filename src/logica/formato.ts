@@ -2,6 +2,7 @@
 // Ver LICENSE y NOTICE.
 
 import type { Dimensiones, Formato } from "../api/biblioteca";
+import { memoPorIdioma, t } from "../i18n";
 
 /**
  * «9 × 31 × 9»: ancho × alto × largo. Con `compacta`, sin espacios («9×31×9»),
@@ -14,7 +15,7 @@ export function formatoDimensiones({ ancho, alto, largo }: Dimensiones, compacta
 
 /** «32 por 18 por 40», para lectores de pantalla. */
 export function dimensionesHabladas({ ancho, alto, largo }: Dimensiones): string {
-  return `${ancho} por ${alto} por ${largo}`;
+  return t("formato.dimensionesHabladas", { ancho, alto, largo });
 }
 
 /**
@@ -38,31 +39,38 @@ export function gruposDeMiles(n: number): string[] {
  */
 export const formatoNumero = (n: number): string => gruposDeMiles(n).join(" ");
 
-/** Distancia OKLab con coma decimal y tres cifras: «0,012». */
-export const formatoDistancia = (d: number) => d.toFixed(3).replace(".", ",");
+const formatoDecimales = memoPorIdioma(
+  (etiqueta) => new Intl.NumberFormat(etiqueta, { minimumFractionDigits: 3, maximumFractionDigits: 3 }),
+);
 
-const NOMBRES_FORMATO: Record<Formato, { corto: string; largo: string }> = {
-  litematic: { corto: "Litematica", largo: "Litematica (.litematic)" },
-  sponge: { corto: "Sponge", largo: "Sponge (.schem)" },
-  mcedit: { corto: "MCEdit", largo: "MCEdit (.schematic)" },
-  estructura: { corto: "Estructura", largo: "Estructura (.nbt)" },
+/** Distancia OKLab con tres decimales, con el separador del idioma: «0,012». */
+export const formatoDistancia = (d: number) => formatoDecimales().format(d);
+
+/** Nombres propios de formato (no se traducen) y su extensión; «Estructura» sí se traduce. */
+const NOMBRES_FORMATO: Record<Formato, { corto: () => string; extension: string }> = {
+  litematic: { corto: () => "Litematica", extension: ".litematic" },
+  sponge: { corto: () => "Sponge", extension: ".schem" },
+  mcedit: { corto: () => "MCEdit", extension: ".schematic" },
+  estructura: { corto: () => t("formato.estructura"), extension: ".nbt" },
 };
 
 /** Nombre del formato sin la extensión: «Litematica». */
-export const formatoCorto = (f: Formato): string => NOMBRES_FORMATO[f].corto;
+export const formatoCorto = (f: Formato): string => NOMBRES_FORMATO[f].corto();
 
 /** Nombre del formato con su extensión: «Litematica (.litematic)». */
-export const nombreFormato = (f: Formato): string => NOMBRES_FORMATO[f].largo;
+export const nombreFormato = (f: Formato): string =>
+  `${NOMBRES_FORMATO[f].corto()} (${NOMBRES_FORMATO[f].extension})`;
 
-const dosCifras = (n: number) => String(n).padStart(2, "0");
+const formatoFechaCorta = memoPorIdioma(
+  (etiqueta) => new Intl.DateTimeFormat(etiqueta, { day: "2-digit", month: "2-digit", year: "numeric" }),
+);
 
-/** «12/10/2026». */
-export function fechaCorta(ms: number): string {
-  const d = new Date(ms);
-  return `${dosCifras(d.getDate())}/${dosCifras(d.getMonth() + 1)}/${d.getFullYear()}`;
-}
+/** «12/10/2026» (en inglés, «10/12/2026»). */
+export const fechaCorta = (ms: number): string => formatoFechaCorta().format(ms);
 
-const fechaLarga = new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeStyle: "short" });
+const formatoFechaLarga = memoPorIdioma(
+  (etiqueta) => new Intl.DateTimeFormat(etiqueta, { dateStyle: "long", timeStyle: "short" }),
+);
 
 /** «12 de octubre de 2026, 14:03». */
-export const fechaCompleta = (ms: number): string => fechaLarga.format(ms);
+export const fechaCompleta = (ms: number): string => formatoFechaLarga().format(ms);

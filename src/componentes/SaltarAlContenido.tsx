@@ -1,6 +1,7 @@
 // Schematic Lab — © 2026 Ángel Serrano Domínguez. Todos los derechos reservados.
 // Ver LICENSE y NOTICE.
 
+import { useT } from "../i18n";
 import "./SaltarAlContenido.css";
 
 /**
@@ -11,6 +12,7 @@ import "./SaltarAlContenido.css";
  * hay lienzo).
  */
 export function SaltarAlContenido() {
+  const { t } = useT();
   const saltar = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     const zona = document.getElementById("contenido-principal");
@@ -23,7 +25,7 @@ export function SaltarAlContenido() {
   };
   return (
     <a className="saltar" href="#contenido-principal" onClick={saltar}>
-      Saltar al contenido
+      {t("app.saltarAlContenido")}
     </a>
   );
 }

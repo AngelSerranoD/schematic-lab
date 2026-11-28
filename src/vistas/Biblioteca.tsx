@@ -19,6 +19,7 @@ import { Cifra } from "../componentes/Cifra";
 import type { AccionesElemento, InfoEntrada } from "../logica/elementoBiblioteca";
 import { useBiblioteca, useEntradasVisibles } from "../estado/biblioteca";
 import { useNavegacion } from "../estado/navegacion";
+import { useT } from "../i18n";
 import { ListaBiblioteca } from "./biblioteca/ListaBiblioteca";
 import { RejillaBiblioteca } from "./biblioteca/RejillaBiblioteca";
 import { usoAtajosBiblioteca } from "./biblioteca/usoAtajosBiblioteca";
@@ -56,6 +57,7 @@ export function Biblioteca({ soltando }: { soltando: boolean }) {
   const ultimaImportada = useBiblioteca((s) => s.ultimaImportada);
   const cargar = useBiblioteca((s) => s.cargar);
   const establecerBusqueda = useBiblioteca((s) => s.establecerBusqueda);
+  const { t, tr, trn } = useT();
 
   const cuerpo = useRef<HTMLDivElement>(null);
   const contenedor = useRef<HTMLUListElement & HTMLTableElement>(null);
@@ -145,20 +147,20 @@ export function Biblioteca({ soltando }: { soltando: boolean }) {
   if (error) {
     contenido = (
       <div className="biblioteca__aviso" role="alert">
-        <p>No se pudo leer la biblioteca: {error.mensaje}</p>
+        <p>{t("biblioteca.error.leer", { error: error.mensaje })}</p>
         <button type="button" className="boton-plano" onClick={() => void cargar()}>
-          Reintentar
+          {t("comun.reintentar")}
         </button>
       </div>
     );
   } else if (cargando) {
-    contenido = <p className="biblioteca__aviso">Leyendo la biblioteca…</p>;
+    contenido = <p className="biblioteca__aviso">{t("biblioteca.leyendo")}</p>;
   } else if (total === 0) {
     contenido = <BibliotecaVacia soltando={soltando} />;
   } else if (visibles.length === 0) {
     contenido = (
       <div className="biblioteca__aviso">
-        <p>Ningún schematic coincide con «{busqueda.trim()}».</p>
+        <p>{t("biblioteca.sinCoincidencias", { busqueda: busqueda.trim() })}</p>
         <button
           type="button"
           className="boton-plano"
@@ -167,7 +169,7 @@ export function Biblioteca({ soltando }: { soltando: boolean }) {
             buscar.current?.focus();
           }}
         >
-          Limpiar la búsqueda
+          {t("biblioteca.limpiarBusqueda")}
         </button>
       </div>
     );
@@ -199,18 +201,17 @@ export function Biblioteca({ soltando }: { soltando: boolean }) {
     >
       <m.header className="vista__cabecera" variants={variantePieza} custom={direccion}>
         <h1 id="titulo-biblioteca" className="vista__titulo rotulo">
-          Biblioteca
+          {t("barra.biblioteca")}
         </h1>
         {!cargando && !error && total > 0 && (
           <p className="vista__dato" aria-live="polite">
             {filtrando ? (
-              <>
-                <Cifra valor={visibles.length} /> de <Cifra valor={total} />
-              </>
+              tr("biblioteca.filtrados", {
+                visibles: <Cifra valor={visibles.length} />,
+                total: <Cifra valor={total} />,
+              })
             ) : (
-              <>
-                <Cifra valor={total} /> {total === 1 ? "schematic" : "schematics"}
-              </>
+              trn("biblioteca.total", total, { n: <Cifra valor={total} /> })
             )}
           </p>
         )}
@@ -221,7 +222,7 @@ export function Biblioteca({ soltando }: { soltando: boolean }) {
       </m.div>
 
       <p id={idAyuda} className="solo-lectores">
-        Flechas para moverse, Intro para abrir, F2 para renombrar y Supr para enviar a la Papelera.
+        {t("biblioteca.ayudaTeclado")}
       </p>
 
       {/* Sin layoutScroll: medir el desplazamiento en cada uno de los 500 nodos

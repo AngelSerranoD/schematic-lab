@@ -28,6 +28,7 @@ import {
 } from "three";
 import { bloqueEn, cargarMalla, type Malla } from "../../api/visor";
 import { useEdicion } from "../../estado/edicion";
+import { useT } from "../../i18n";
 import { capaMax, capaMin, useVisor } from "../../estado/visor";
 import { colorToken, hexToken, usoTema } from "./colores";
 import { aplicarCorte, crearGrupo, lanzarRayo, type GrupoVisor } from "./mallaThree";
@@ -93,6 +94,11 @@ export function Escena({ id, malla, atlas, girando, onListo }: Props) {
   const gl = useThree((s) => s.gl);
   const invalidate = useThree((s) => s.invalidate);
   const controles = useRef<Controles>(null);
+  const { t, idioma } = useT();
+  // La etiqueta del lienzo sigue al idioma (el lienzo no es de React).
+  useEffect(() => {
+    gl.domElement.setAttribute("aria-label", t("visor.lienzo"));
+  }, [gl, t, idioma]);
   const tema = usoTema();
   // Sin inercia al girar con «reducir movimiento» del sistema.
   const reducir = useReducedMotion();
@@ -279,10 +285,6 @@ export function Escena({ id, malla, atlas, girando, onListo }: Props) {
     const ctrl = controles.current;
     lienzo.tabIndex = 0;
     lienzo.setAttribute("role", "application");
-    lienzo.setAttribute(
-      "aria-label",
-      "Visor 3D del schematic. Flechas: girar la vista. Más y menos: acercar y alejar. F: encuadrar",
-    );
     if (!ctrl) return;
     const alPulsar = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;

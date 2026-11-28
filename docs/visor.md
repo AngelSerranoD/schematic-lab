@@ -320,6 +320,7 @@ interface Ajustes {
   rutaMinecraft?: string;                 // sin ella, las carpetas habituales
   tema: "claro" | "oscuro" | "sistema";   // solo frontend: data-tema en <html>
   incluirFluidos: boolean;                // opción de la lista de materiales
+  idioma: "sistema" | Idioma;             // idioma de la interfaz (docs/idiomas.md)
 }
 interface DatosAtlas {
   version: string;             // versión de Minecraft del atlas
@@ -354,7 +355,8 @@ atlasInfo(): Promise<DatosAtlas | null>             // invoke("atlas_info")
   (o es `null`), la primera de la lista.
 - **Ajustes**: `ajustes.json` en `app_config_dir` (lo escribe Rust, a un
   temporal y renombrando). Todos los campos tienen valor por defecto: un
-  archivo antiguo sin `tema` ni `incluirFluidos` se sigue leyendo.
+  archivo antiguo sin `tema`, `incluirFluidos` ni `idioma` se sigue leyendo
+  (`idioma` vale entonces `"sistema"`).
   `rutaMinecraft` vacía cuenta como ausente; si no, tiene que ser absoluta,
   existir y tener `versions/`, o `guardar_ajustes` falla con un error
   `carpetaMinecraft` y no guarda nada.

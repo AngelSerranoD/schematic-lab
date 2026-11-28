@@ -6,6 +6,7 @@
 // GPU la crea el visor a partir del ImageBitmap, así este módulo queda en el
 // trozo principal y los ajustes no arrastran a Three.
 
+import type { PreferenciaIdioma } from "../i18n/idiomas";
 import { llamar } from "./llamar";
 import type { DatosAtlas } from "./visor";
 
@@ -27,12 +28,15 @@ export interface Ajustes {
   tema: Tema;
   /** Contar agua y lava en la lista de materiales. */
   incluirFluidos: boolean;
+  /** Idioma de la interfaz; «sistema» sigue el de Windows (docs/idiomas.md). */
+  idioma: PreferenciaIdioma;
 }
 
 export const AJUSTES_POR_DEFECTO: Ajustes = {
   versionMinecraft: null,
   tema: "sistema",
   incluirFluidos: false,
+  idioma: "sistema",
 };
 
 export const versionesMinecraft = () => llamar<VersionMinecraft[]>("versiones_minecraft");

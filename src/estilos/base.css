@@ -126,6 +126,22 @@ body,
   margin: 0;
 }
 
+/* Chino, japonés y coreano comparten caracteres con glifos distintos: cada
+ * idioma pone delante su fuente de Windows (si no, el chino saldría con la
+ * japonesa). `lang` lo pone aplicarIdioma en <html>; va en :root porque ahí
+ * se resuelve --fuente-texto. */
+:root:lang(zh-CN) {
+  --fuentes-sistema: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI";
+}
+
+:root:lang(ja) {
+  --fuentes-sistema: "Yu Gothic UI", "Meiryo UI", "Segoe UI";
+}
+
+:root:lang(ko) {
+  --fuentes-sistema: "Malgun Gothic", "Segoe UI";
+}
+
 body {
   overflow: hidden; /* la ventana no hace scroll; lo hace cada vista */
   background-color: var(--papel);

@@ -4,18 +4,20 @@
 import { useEffect, useRef, useState } from "react";
 import { m } from "motion/react";
 import { openUrl } from "@tauri-apps/plugin-opener";
-import type { Tema } from "../api/atlas";
+import type { Ajustes, Tema } from "../api/atlas";
 import { normalizarError } from "../api/llamar";
 import { elegirCarpetaMinecraft } from "../api/dialogo";
 import { useAjustes, versionEfectiva, type EstadoAtlas } from "../estado/ajustes";
 import { muelle } from "../estilos/movimiento";
-import { AVISO_MARCA } from "../logica/avisoLegal";
+import { avisoMarca } from "../logica/avisoLegal";
+import { t, useT, type Clave } from "../i18n";
+import { opcionesIdioma } from "./SelectorIdioma";
 import "./PanelAjustes.css";
 
-const TEMAS: { valor: Tema; etiqueta: string }[] = [
-  { valor: "claro", etiqueta: "Claro" },
-  { valor: "oscuro", etiqueta: "Oscuro" },
-  { valor: "sistema", etiqueta: "Sistema" },
+const TEMAS: { valor: Tema; etiqueta: Clave }[] = [
+  { valor: "claro", etiqueta: "ajustes.tema.claro" },
+  { valor: "oscuro", etiqueta: "ajustes.tema.oscuro" },
+  { valor: "sistema", etiqueta: "ajustes.tema.sistema" },
 ];
 
 const URL_RESENA = "ms-windows-store://review/?ProductId=9P3WWV65DTR6";
@@ -23,20 +25,24 @@ const URL_STORE = "https://apps.microsoft.com/detail/9P3WWV65DTR6";
 
 /** Texto del estado del atlas para la versión elegida. */
 function describirAtlas(atlas: EstadoAtlas, hayVersiones: boolean): string {
-  if (!hayVersiones || atlas.tipo === "sinJar") return "Sin texturas: se usan colores planos.";
+  if (!hayVersiones || atlas.tipo === "sinJar") return t("ajustes.atlas.sinJar");
   switch (atlas.tipo) {
     case "listo":
-      return `Texturas listas: Minecraft ${atlas.datos.version}, atlas de ${atlas.datos.ancho} × ${atlas.datos.alto} px.`;
+      return t("ajustes.atlas.listo", {
+        version: atlas.datos.version,
+        ancho: atlas.datos.ancho,
+        alto: atlas.datos.alto,
+      });
     case "preparando":
-      return "Preparando las texturas…";
+      return t("ajustes.atlas.preparando");
     default:
-      return "Comprobando las texturas…";
+      return t("ajustes.atlas.comprobando");
   }
 }
 
 /**
  * Ajustes de la app en un diálogo modal (Ctrl+, lo abre; Esc lo cierra):
- * tema, carpeta de Minecraft, versión de las texturas y fluidos en los
+ * idioma, tema, carpeta de Minecraft, versión de las texturas y fluidos en los
  * materiales. Cada cambio se guarda al momento. Usa <dialog> nativo, que ya
  * atrapa el foco e inhabilita el resto de la página.
  */
@@ -44,6 +50,7 @@ export function PanelAjustes() {
   const abierto = useAjustes((s) => s.abierto);
   const cerrar = useAjustes((s) => s.cerrar);
   const dialogo = useRef<HTMLDialogElement>(null);
+  const { t } = useT();
 
   // El estado manda: el <dialog> se abre y se cierra para seguirlo.
   useEffect(() => {
@@ -78,14 +85,15 @@ export function PanelAjustes() {
         >
           <header className="ajustes__cabecera">
             <h2 id="titulo-ajustes" className="ajustes__titulo rotulo">
-              Ajustes
+              {t("ajustes.titulo")}
             </h2>
             <button type="button" className="boton-plano" onClick={cerrar} aria-keyshortcuts="Escape">
-              Cerrar <kbd className="ajustes__tecla">Esc</kbd>
+              {t("comun.cerrar")} <kbd className="ajustes__tecla">Esc</kbd>
             </button>
           </header>
 
           <div className="ajustes__filas">
+            <FilaIdioma />
             <FilaTema />
             <FilaCarpeta />
             <FilaVersion />
@@ -99,28 +107,63 @@ export function PanelAjustes() {
   );
 }
 
+/** Idioma: el mismo selector que el de la barra de título, como <select> nativo. */
+function FilaIdioma() {
+  const idioma = useAjustes((s) => s.guardados.idioma);
+  const guardando = useAjustes((s) => s.guardando);
+  const cambiar = useAjustes((s) => s.cambiar);
+  const { t } = useT();
+  return (
+    <div className="ajustes__fila">
+      <label htmlFor="ajustes-idioma" className="ajustes__etiqueta">
+        {t("idioma.titulo")}
+      </label>
+      <div className="ajustes__control">
+        <select
+          id="ajustes-idioma"
+          className="ajustes__selector"
+          value={idioma}
+          disabled={guardando}
+          aria-describedby="ajustes-idioma-ayuda"
+          onChange={(e) => void cambiar({ idioma: e.target.value as Ajustes["idioma"] })}
+        >
+          {opcionesIdioma(t).map((o) => (
+            <option key={o.valor} value={o.valor} lang={o.lang}>
+              {o.texto}
+            </option>
+          ))}
+        </select>
+        <p id="ajustes-idioma-ayuda" className="ajustes__ayuda">
+          {t("ajustes.idioma.ayuda")}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 /** Tema: tres botones de radio en una tira; la marca del elegido se desliza. */
 function FilaTema() {
   const tema = useAjustes((s) => s.guardados.tema);
   const cambiar = useAjustes((s) => s.cambiar);
+  const { t } = useT();
   return (
     <div className="ajustes__fila">
       <span id="ajustes-tema" className="ajustes__etiqueta">
-        Tema
+        {t("ajustes.tema")}
       </span>
       <div className="ajustes__control">
         <div className="segmentos" role="radiogroup" aria-labelledby="ajustes-tema">
-          {TEMAS.map((t) => (
-            <label key={t.valor} className="segmentos__opcion">
+          {TEMAS.map((o) => (
+            <label key={o.valor} className="segmentos__opcion">
               <input
                 type="radio"
                 name="ajustes-tema"
                 className="segmentos__entrada"
-                value={t.valor}
-                checked={tema === t.valor}
-                onChange={() => void cambiar({ tema: t.valor })}
+                value={o.valor}
+                checked={tema === o.valor}
+                onChange={() => void cambiar({ tema: o.valor })}
               />
-              {tema === t.valor && (
+              {tema === o.valor && (
                 <m.span
                   layoutId="ajustes-tema-marca"
                   className="segmentos__marca"
@@ -128,11 +171,11 @@ function FilaTema() {
                   aria-hidden="true"
                 />
               )}
-              <span className="segmentos__texto">{t.etiqueta}</span>
+              <span className="segmentos__texto">{t(o.etiqueta)}</span>
             </label>
           ))}
         </div>
-        <p className="ajustes__ayuda">«Sistema» sigue el modo claro u oscuro de Windows.</p>
+        <p className="ajustes__ayuda">{t("ajustes.tema.ayuda")}</p>
       </div>
     </div>
   );
@@ -144,6 +187,7 @@ function FilaCarpeta() {
   const porDefecto = useAjustes((s) => s.carpetaPorDefecto);
   const guardando = useAjustes((s) => s.guardando);
   const cambiar = useAjustes((s) => s.cambiar);
+  const { t } = useT();
 
   const elegir = async () => {
     try {
@@ -158,19 +202,19 @@ function FilaCarpeta() {
   return (
     <div className="ajustes__fila" role="group" aria-labelledby="ajustes-carpeta">
       <span id="ajustes-carpeta" className="ajustes__etiqueta">
-        Carpeta de Minecraft
+        {t("ajustes.carpeta")}
       </span>
       <div className="ajustes__control">
         <p className="ajustes__ruta cifras" title={mostrada ?? undefined}>
-          {mostrada ?? "No se encuentra .minecraft en las carpetas habituales."}
+          {mostrada ?? t("ajustes.carpeta.noEncontrada")}
         </p>
         <p className="ajustes__ayuda">
-          {ruta ? "Elegida a mano." : "La habitual (%APPDATA%\\.minecraft)."} Tiene que tener la
-          carpeta «versions».
+          {ruta ? t("ajustes.carpeta.aMano") : t("ajustes.carpeta.habitual")}{" "}
+          {t("ajustes.carpeta.requisito")}
         </p>
         <div className="ajustes__botones">
           <button type="button" className="boton-plano" disabled={guardando} onClick={() => void elegir()}>
-            Elegir carpeta…
+            {t("ajustes.carpeta.elegir")}
           </button>
           {ruta && (
             <button
@@ -179,7 +223,7 @@ function FilaCarpeta() {
               disabled={guardando}
               onClick={() => void cambiar({ rutaMinecraft: undefined })}
             >
-              Usar la habitual
+              {t("ajustes.carpeta.usarHabitual")}
             </button>
           )}
         </div>
@@ -203,11 +247,12 @@ function FilaVersion() {
   const sinVersiones = !cargando && versiones.length === 0;
   const automatica = versionEfectiva(versiones, null);
   const noInstalada = guardada !== null && !cargando && !versiones.some((v) => v.id === guardada);
+  const { t } = useT();
 
   return (
     <div className="ajustes__fila">
       <label htmlFor="ajustes-version" className="ajustes__etiqueta">
-        Versión de las texturas
+        {t("ajustes.version")}
       </label>
       <div className="ajustes__control">
         <select
@@ -219,16 +264,16 @@ function FilaVersion() {
         >
           <option value="">
             {cargando
-              ? "Buscando versiones…"
+              ? t("ajustes.version.buscando")
               : sinVersiones
-                ? "Ninguna versión instalada"
-                : `Automática (${automatica})`}
+                ? t("ajustes.version.ninguna")
+                : t("ajustes.version.automatica", { version: automatica ?? "" })}
           </option>
           {noInstalada && (
-            <option value={guardada}>{guardada} (no está en esta carpeta: se usa la automática)</option>
+            <option value={guardada}>{t("ajustes.version.noInstalada", { version: guardada })}</option>
           )}
           {releases.length > 0 && (
-            <optgroup label="Versiones oficiales">
+            <optgroup label={t("ajustes.version.oficiales")}>
               {releases.map((v) => (
                 <option key={v.id} value={v.id}>
                   {v.id}
@@ -237,10 +282,10 @@ function FilaVersion() {
             </optgroup>
           )}
           {otras.length > 0 && (
-            <optgroup label="Otras (snapshots, Fabric, Forge…)">
+            <optgroup label={t("ajustes.version.otras")}>
               {otras.map((v) => (
                 <option key={v.id} value={v.id}>
-                  {v.id} (no es release)
+                  {t("ajustes.version.noRelease", { version: v.id })}
                 </option>
               ))}
             </optgroup>
@@ -250,8 +295,7 @@ function FilaVersion() {
           {describirAtlas(atlas, versiones.length > 0)}
         </p>
         <p className="ajustes__ayuda">
-          Las texturas y los nombres de los ítems se leen del jar de tu Minecraft; la app no los
-          redistribuye.
+          {t("ajustes.version.ayuda")}
         </p>
       </div>
     </div>
@@ -262,9 +306,10 @@ function FilaVersion() {
 function FilaFluidos() {
   const incluir = useAjustes((s) => s.guardados.incluirFluidos);
   const cambiar = useAjustes((s) => s.cambiar);
+  const { t } = useT();
   return (
     <div className="ajustes__fila">
-      <span className="ajustes__etiqueta">Materiales</span>
+      <span className="ajustes__etiqueta">{t("ajustes.materiales")}</span>
       <div className="ajustes__control">
         <label className="interruptor">
           <input
@@ -283,10 +328,10 @@ function FilaFluidos() {
               transition={muelle("pulsacion")}
             />
           </span>
-          <span>Contar agua y lava</span>
+          <span>{t("ajustes.fluidos")}</span>
         </label>
         <p id="ajustes-fluidos-ayuda" className="ajustes__ayuda">
-          Solo las fuentes, como cubos de agua o de lava.
+          {t("ajustes.fluidos.ayuda")}
         </p>
       </div>
     </div>
@@ -298,6 +343,7 @@ function Pie() {
   const error = useAjustes((s) => s.error);
   const guardando = useAjustes((s) => s.guardando);
   const [estadoResena, setEstadoResena] = useState<"alternativa" | "error" | null>(null);
+  const { t, tr } = useT();
 
   const abrirResena = async () => {
     setEstadoResena(null);
@@ -316,16 +362,16 @@ function Pie() {
   return (
     <footer className="ajustes__pie">
       <button type="button" className="boton-plano" onClick={() => void abrirResena()}>
-        Valorar en Microsoft Store
+        {t("ajustes.resena")}
       </button>
       {estadoResena === "alternativa" && (
         <p className="ajustes__ayuda" role="status">
-          No se pudo abrir el formulario de reseña; hemos abierto la ficha de la app.
+          {t("ajustes.resena.alternativa")}
         </p>
       )}
       {estadoResena === "error" && (
         <p className="ajustes__error" role="alert">
-          No se pudo abrir Microsoft Store. Comprueba que esté disponible en Windows.
+          {t("ajustes.resena.error")}
         </p>
       )}
       {error ? (
@@ -334,14 +380,16 @@ function Pie() {
         </p>
       ) : (
         <p className="ajustes__guardado" aria-live="polite">
-          {guardando ? "Guardando…" : "Los cambios se guardan al momento."}
+          {guardando ? t("ajustes.guardando") : t("ajustes.guardadoAlMomento")}
         </p>
       )}
       <p className="ajustes__atajos cifras" aria-hidden="true">
-        <kbd className="ajustes__tecla">Ctrl+,</kbd> abre · <kbd className="ajustes__tecla">Esc</kbd>{" "}
-        cierra
+        {tr("ajustes.atajos", {
+          abrir: <kbd className="ajustes__tecla">{t("teclas.ctrl")}+,</kbd>,
+          cerrar: <kbd className="ajustes__tecla">Esc</kbd>,
+        })}
       </p>
-      <p className="ajustes__aviso">{AVISO_MARCA}</p>
+      <p className="ajustes__aviso">{avisoMarca()}</p>
     </footer>
   );
 }

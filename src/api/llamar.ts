@@ -3,6 +3,7 @@
 
 import { invoke, type InvokeArgs, type InvokeOptions } from "@tauri-apps/api/core";
 import type { ErrorApp } from "./biblioteca";
+import { t } from "../i18n";
 
 /** Convierte lo que rechace `invoke` en un ErrorApp (tipo «interno» si no lo es). */
 export function normalizarError(e: unknown): ErrorApp {
@@ -17,7 +18,7 @@ export function normalizarError(e: unknown): ErrorApp {
     return e as ErrorApp;
   }
   const mensaje =
-    typeof e === "string" ? e : e instanceof Error ? e.message : "Error inesperado.";
+    typeof e === "string" ? e : e instanceof Error ? e.message : t("error.inesperado");
   return { tipo: "interno", mensaje };
 }
 

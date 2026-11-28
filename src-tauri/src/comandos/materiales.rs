@@ -90,19 +90,22 @@ pub fn escribir_texto(ruta: &Path, contenido: &str) -> Result<(), ErrorApp> {
 }
 
 /// Pide dónde guardar la lista de materiales y escribe el CSV. `false` si el
-/// usuario cancela.
+/// usuario cancela. `titulo` y `filtro` son los textos del diálogo, ya en el
+/// idioma de la interfaz (los traduce el frontend).
 #[tauri::command]
 pub async fn guardar_csv(
     ventana: WebviewWindow,
     nombre: String,
     contenido: String,
+    titulo: String,
+    filtro: String,
 ) -> Result<bool, ErrorApp> {
     en_segundo_plano(move || {
         let Some(ruta) = pedir_destino(
             &ventana,
-            "Guardar lista de materiales",
+            &titulo,
             &nombre,
-            "CSV (Excel, separado por punto y coma)",
+            &filtro,
             "csv",
         ) else {
             return Ok(false);

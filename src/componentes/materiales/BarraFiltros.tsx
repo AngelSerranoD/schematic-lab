@@ -3,10 +3,11 @@
 
 import type { Region } from "../../api/biblioteca";
 import type { CampoOrdenMateriales, OrdenMateriales } from "../../logica/materiales";
+import { useT, type Clave } from "../../i18n";
 
-const ORDENES: { campo: CampoOrdenMateriales; etiqueta: string }[] = [
-  { campo: "cantidad", etiqueta: "Cantidad" },
-  { campo: "nombre", etiqueta: "Nombre" },
+const ORDENES: { campo: CampoOrdenMateriales; etiqueta: Clave; ordenarPor: Clave }[] = [
+  { campo: "cantidad", etiqueta: "materiales.cantidad", ordenarPor: "materiales.orden.porCantidad" },
+  { campo: "nombre", etiqueta: "biblioteca.orden.nombre", ordenarPor: "biblioteca.orden.porNombre" },
 ];
 
 interface Props {
@@ -40,14 +41,15 @@ export function BarraFiltros({
   setSoloVisibles,
   rotuloCapas,
 }: Props) {
+  const { t } = useT();
   return (
     <div className="materiales__filtros">
       <label className="materiales__buscar">
-        <span className="solo-lectores">Buscar material</span>
+        <span className="solo-lectores">{t("materiales.buscar")}</span>
         <input
           type="search"
           value={busqueda}
-          placeholder="Buscar por nombre o ID"
+          placeholder={t("materiales.buscar.placeholder")}
           spellCheck={false}
           autoComplete="off"
           onChange={(e) => setBusqueda(e.target.value)}
@@ -62,13 +64,15 @@ export function BarraFiltros({
       </label>
 
       <div className="materiales__fila-filtros">
-        <div className="materiales__grupo" role="group" aria-label="Ordenar">
+        <div className="materiales__grupo" role="group" aria-label={t("biblioteca.ordenar")}>
           <span className="materiales__etiqueta rotulo" aria-hidden="true">
-            Orden
+            {t("materiales.orden")}
           </span>
-          {ORDENES.map(({ campo, etiqueta }) => {
+          {ORDENES.map(({ campo, etiqueta, ordenarPor }) => {
             const activo = orden.campo === campo;
-            const sentido = orden.ascendente ? "ascendente" : "descendente";
+            const sentido = orden.ascendente
+              ? t("materiales.orden.ascendente")
+              : t("materiales.orden.descendente");
             return (
               <button
                 key={campo}
@@ -77,12 +81,12 @@ export function BarraFiltros({
                 aria-pressed={activo}
                 aria-label={
                   activo
-                    ? `${etiqueta}: orden ${sentido}. Pulsa para invertir`
-                    : `Ordenar por ${etiqueta.toLowerCase()}`
+                    ? t("materiales.orden.activo", { campo: t(etiqueta), sentido })
+                    : t(ordenarPor)
                 }
                 onClick={() => alternarOrden(campo)}
               >
-                {etiqueta}
+                {t(etiqueta)}
                 <span className="materiales__sentido" aria-hidden="true">
                   {activo && (orden.ascendente ? "↑" : "↓")}
                 </span>
@@ -97,19 +101,19 @@ export function BarraFiltros({
             checked={ocultarReunidos}
             onChange={(e) => setOcultarReunidos(e.target.checked)}
           />
-          Ocultar reunidos
+          {t("materiales.ocultarReunidos")}
         </label>
       </div>
 
       <div className="materiales__fila-filtros">
         {regiones.length > 1 && (
           <label className="materiales__region">
-            <span className="materiales__etiqueta rotulo">Región</span>
+            <span className="materiales__etiqueta rotulo">{t("bloque.region")}</span>
             <select
               value={region ?? ""}
               onChange={(e) => setRegion(e.target.value === "" ? null : e.target.value)}
             >
-              <option value="">Todas</option>
+              <option value="">{t("materiales.region.todas")}</option>
               {regiones.map((r) => (
                 <option key={r.nombre} value={r.nombre}>
                   {r.nombre}
@@ -125,9 +129,9 @@ export function BarraFiltros({
             checked={soloVisibles}
             onChange={(e) => setSoloVisibles(e.target.checked)}
           />
-          Solo capas visibles
+          {t("materiales.soloVisibles")}
           <span className="materiales__capas cifras" aria-live="polite">
-            {rotuloCapas ?? (soloVisibles ? "…" : "todas")}
+            {rotuloCapas ?? (soloVisibles ? "…" : t("materiales.filtro.todas"))}
           </span>
         </label>
       </div>

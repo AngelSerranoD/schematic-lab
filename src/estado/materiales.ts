@@ -8,6 +8,7 @@ import { comprobacion, guardarCsv, marcar, nombresItems } from "../api/materiale
 import type { CaraMaterial, DatosAtlas, Malla } from "../api/visor";
 import { csvLista, nombreArchivo, type Fila } from "../logica/materiales";
 import { useBiblioteca } from "./biblioteca";
+import { t } from "../i18n";
 
 /**
  * Lo que la pantalla de materiales necesita y no calcula ella:
@@ -293,7 +294,7 @@ export const useMateriales = create<EstadoMateriales>()((set, get) => ({
       })
       .catch((e) => {
         if (mia === peticionComprobacion)
-          avisar(`No se pudo leer la lista de comprobación: ${normalizarError(e).mensaje}`);
+          avisar(t("materiales.error.comprobacion", { error: normalizarError(e).mensaje }));
       });
     return () => {
       if (mia !== peticionComprobacion) return;
@@ -315,7 +316,7 @@ export const useMateriales = create<EstadoMateriales>()((set, get) => ({
     fijar(reunido);
     marcar(id, item, reunido).catch((e) => {
       fijar(!reunido);
-      avisar(`No se pudo guardar «${nombre}»: ${normalizarError(e).mensaje}`);
+      avisar(t("materiales.error.marcar", { nombre, error: normalizarError(e).mensaje }));
     });
   },
 
@@ -323,9 +324,9 @@ export const useMateriales = create<EstadoMateriales>()((set, get) => ({
     try {
       const guardado = await guardarCsv(nombreArchivo(titulo), csvLista(filas, reunidos));
       if (!guardado) return;
-      avisar("Lista de materiales guardada en CSV.");
+      avisar(t("materiales.csvGuardado"));
     } catch (e) {
-      avisar(`No se pudo guardar el CSV: ${normalizarError(e).mensaje}`);
+      avisar(t("materiales.error.csv", { error: normalizarError(e).mensaje }));
     }
   },
 }));

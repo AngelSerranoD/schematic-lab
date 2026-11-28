@@ -7,6 +7,7 @@ import { FilaLista } from "../../componentes/FilaLista";
 import { IconoSentido } from "../../componentes/Iconos";
 import { useBiblioteca, type CampoOrden, type Orden } from "../../estado/biblioteca";
 import type { PropsColeccion } from "./RejillaBiblioteca";
+import { useT } from "../../i18n";
 
 export function ListaBiblioteca({
   refContenedor,
@@ -19,43 +20,44 @@ export function ListaBiblioteca({
 }: PropsColeccion) {
   const orden = useBiblioteca((s) => s.orden);
   const alternarOrden = useBiblioteca((s) => s.alternarOrden);
+  const { t } = useT();
   return (
     <table
       ref={refContenedor}
       className="lista"
-      aria-label={`Schematics: ${visibles.length}`}
+      aria-label={t("biblioteca.coleccion", { n: visibles.length })}
       aria-describedby={idAyuda}
     >
       <thead>
         <tr>
           <th scope="col" className="lista__miniatura">
-            <span className="solo-lectores">Miniatura</span>
+            <span className="solo-lectores">{t("lista.miniatura")}</span>
           </th>
           <CabeceraOrdenable
             campo="nombre"
-            etiqueta="Nombre"
+            etiqueta={t("biblioteca.orden.nombre")}
             orden={orden}
             alPulsar={alternarOrden}
           />
           <th scope="col" className="lista__num">
-            Medidas
+            {t("lista.medidas")}
           </th>
           <CabeceraOrdenable
             campo="tamano"
-            etiqueta="Bloques"
+            etiqueta={t("lista.bloques")}
             orden={orden}
             alPulsar={alternarOrden}
             numerica
           />
-          <th scope="col">Formato</th>
+          <th scope="col">{t("lista.formato")}</th>
           <CabeceraOrdenable
             campo="fecha"
-            etiqueta="Importado"
+            etiqueta={t("lista.importado")}
             orden={orden}
             alPulsar={alternarOrden}
           />
           <th scope="col" className="lista__acciones">
-            <span className="solo-lectores">Eliminar</span>
+            <span className="solo-lectores">{t("comun.eliminar")}</span>
           </th>
         </tr>
       </thead>

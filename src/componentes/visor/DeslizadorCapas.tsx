@@ -3,6 +3,7 @@
 
 import { useRef, type KeyboardEvent, type PointerEvent } from "react";
 import { capaMax, capaMin, useVisor, type Pulgar } from "../../estado/visor";
+import { useT } from "../../i18n";
 
 /** Capas que salta RePág / AvPág. */
 const SALTO_PAGINA = 10;
@@ -23,6 +24,7 @@ export function DeslizadorCapas({ origenY }: Props) {
   const hasta = useVisor(capaMax);
   const soloCapa = useVisor((s) => s.soloCapa);
   const pista = useRef<HTMLDivElement>(null);
+  const { t } = useT();
   const arrastre = useRef<Pulgar | "capa" | null>(null);
 
   const max = alto - 1;
@@ -106,7 +108,7 @@ export function DeslizadorCapas({ origenY }: Props) {
       aria-valuemin={rotulo(tipo === "hasta" ? desde : 0)}
       aria-valuemax={rotulo(tipo === "desde" ? hasta : max)}
       aria-valuenow={rotulo(valor)}
-      aria-valuetext={`Y ${rotulo(valor)}`}
+      aria-valuetext={t("capas.valor", { y: rotulo(valor) })}
       style={{ bottom: `${pct(valor)}%` }}
       onKeyDown={teclas(tipo, valor)}
     >
@@ -117,7 +119,7 @@ export function DeslizadorCapas({ origenY }: Props) {
   );
 
   return (
-    <div className="capas" role="group" aria-label="Corte por capas">
+    <div className="capas" role="group" aria-label={t("capas.titulo")}>
       <span className="capas__titulo rotulo" aria-hidden="true">
         Y
       </span>
@@ -137,8 +139,8 @@ export function DeslizadorCapas({ origenY }: Props) {
           />
         </div>
         {soloCapa
-          ? pulgar("capa", desde, "Capa")
-          : [pulgar("desde", desde, "Primera capa"), pulgar("hasta", hasta, "Última capa")]}
+          ? pulgar("capa", desde, t("capas.capa"))
+          : [pulgar("desde", desde, t("capas.primera")), pulgar("hasta", hasta, t("capas.ultima"))]}
       </div>
       <button
         type="button"
@@ -147,7 +149,7 @@ export function DeslizadorCapas({ origenY }: Props) {
         onClick={() => useVisor.getState().alternarSoloCapa()}
         disabled={max <= 0}
       >
-        Solo esta capa
+        {t("capas.soloEsta")}
       </button>
     </div>
   );

@@ -4,15 +4,16 @@
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { useEdicion, type PanelEdicion as Panel } from "../../estado/edicion";
 import { useMateriales } from "../../estado/materiales";
+import { useT, type Clave } from "../../i18n";
 import { ListaParecidos } from "./ListaParecidos";
 import { SeccionFamilia } from "./SeccionFamilia";
 import { SeccionHistorial } from "./SeccionHistorial";
 import { SeccionPendientes } from "./SeccionPendientes";
 import "./Edicion.css";
 
-const PANELES: { valor: Panel; etiqueta: string }[] = [
-  { valor: "cambiar", etiqueta: "Cambiar" },
-  { valor: "historial", etiqueta: "Historial" },
+const PANELES: { valor: Panel; etiqueta: Clave }[] = [
+  { valor: "cambiar", etiqueta: "edicion.pestana.cambiar" },
+  { valor: "historial", etiqueta: "edicion.pestana.historial" },
 ];
 
 /**
@@ -27,6 +28,7 @@ export function PanelEdicion() {
     historial: null,
   });
   const cargarNombres = useMateriales((s) => s.cargarNombres);
+  const { t } = useT();
   useEffect(() => cargarNombres(), [cargarNombres]);
 
   const alPulsarPestanas = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -49,7 +51,7 @@ export function PanelEdicion() {
       <div
         className="schematic__pestanas"
         role="tablist"
-        aria-label="Edición"
+        aria-label={t("edicion.titulo")}
         onKeyDown={alPulsarPestanas}
       >
         {PANELES.map(({ valor, etiqueta }) => (
@@ -67,7 +69,7 @@ export function PanelEdicion() {
             tabIndex={panel === valor ? 0 : -1}
             onClick={() => verPanel(valor)}
           >
-            {etiqueta}
+            {t(etiqueta)}
           </button>
         ))}
       </div>
@@ -92,15 +94,15 @@ function SeccionCambiar() {
   const lista = useEdicion((s) => s.lista);
   const pinchado = useEdicion((s) => s.pinchado);
   const familia = useEdicion((s) => s.familia);
+  const { t, tr } = useT();
 
   if (familia) return <SeccionFamilia familia={familia} />;
   if (!lista && !pinchado)
     return (
       <p className="edicion__ayuda">
-        Pincha un bloque del modelo para ver los más parecidos de la misma forma. Lo que elijas
-        queda pendiente hasta que pulses <strong>Aplicar</strong>.
+        {tr("edicion.ayuda", { aplicar: <strong>{t("comun.aplicar")}</strong> })}
       </p>
     );
-  if (!lista) return <p className="edicion__ayuda">Leyendo el bloque…</p>;
+  if (!lista) return <p className="edicion__ayuda">{t("edicion.leyendoBloque")}</p>;
   return <ListaParecidos lista={lista} />;
 }

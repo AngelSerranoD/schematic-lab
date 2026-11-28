@@ -1,0 +1,113 @@
+<!--
+Schematic Lab — © 2026 Ángel Serrano Domínguez. Todos los derechos reservados.
+Ver LICENSE y NOTICE.
+-->
+
+# Idiomas
+
+Schematic Lab está traducido dentro de la propia app: no hay traductor en línea
+ni descarga de nada (offline-first). Hay 14 idiomas previstos: español, inglés,
+francés, alemán, italiano, portugués de Brasil, neerlandés, polaco, ruso,
+ucraniano, turco, chino simplificado, japonés y coreano. De momento tienen
+catálogo el español y el inglés; los demás usan el inglés hasta que tengan el
+suyo.
+
+## Cómo funciona
+
+Un **catálogo** es un objeto plano de TypeScript que asocia cada **clave**
+(un nombre fijo, como `ajustes.titulo`) con su texto en un idioma. Los
+componentes nunca escriben textos: piden la clave y reciben el texto del idioma
+activo.
+
+- `src/i18n/idiomas.ts`: la lista `IDIOMAS` (código, nombre en su idioma,
+  etiqueta `Intl` y código de Minecraft) y cómo se resuelve la preferencia
+  «Sistema»: el primer idioma de Windows que la app tiene, exacto («pt-BR») o
+  por prefijo («pt-PT» → pt-BR, «es-MX» → es); si ninguno, inglés.
+- `src/i18n/es.ts`: el **catálogo fuente**. Manda sobre los demás: de él salen
+  los tipos `Clave` y `Catalogo`.
+- `src/i18n/catalogos/<código>.ts`: un catálogo por idioma (`en.ts`…), con el
+  tipo `Catalogo`, así que TypeScript no deja compilar si falta una clave.
+  Cada uno va en su propio trozo de JavaScript y solo se descarga al elegirlo.
+- `src/i18n/index.ts`: el almacén `useIdioma` y las funciones:
+  - `t(clave, vars?)` → texto con `{var}` sustituidas. Si el catálogo activo
+    no tiene la clave, usa el español.
+  - `tn(base, n, vars?)` → texto con plural (ver abajo). `{n}` sale ya con los
+    grupos de miles de la app («12 345»).
+  - `tr(clave, piezas)` y `trn(base, n, piezas)` → como `t`/`tn`, pero las
+    piezas pueden ser elementos de React («Antes de cambiar `<Cifra/>`
+    bloques»). Devuelven una lista de nodos.
+  - `useT()` → hook para los componentes: devuelve las funciones y el idioma y
+    hace que el componente se vuelva a pintar al cambiar de idioma. **Todo
+    componente que pinte texto, fechas o números con formato del idioma tiene
+    que llamarlo**, aunque no use lo que devuelve. Fuera de React (almacenes,
+    `logica/`) se usan `t`/`tn` sueltas.
+  - `memoPorIdioma(crear)` → un `Intl.*` por idioma, creado una sola vez
+    (fechas, decimales, orden alfabético).
+  - `aplicarIdioma(preferencia)` → carga el catálogo, pone `lang` en `<html>` y
+    guarda una copia en `localStorage` (`schematiclab.idioma`).
+  - `iniciarIdiomaRecordado()` → en `main.tsx`, antes del primer render: el
+    idioma de la última sesión, sin parpadeo.
+
+La preferencia de verdad se guarda en `ajustes.json` (campo `idioma`, con
+`"sistema"` por defecto; lo escribe Rust, ver docs/visor.md 11.1). Al arrancar,
+`useAjustes.iniciar` la lee y aplica; al cambiarla (botón con el código en la
+barra de título o fila «Idioma» de Ajustes) se aplica al momento y, si Rust no
+la guarda, se vuelve a la anterior.
+
+Las fuentes empaquetadas no traen cirílico ni CJK: `tokens.css` añade las de
+Windows detrás (`--fuentes-sistema`) y `base.css` pone delante la propia de
+chino, japonés o coreano según `lang`, para que el chino no salga con glifos
+japoneses.
+
+## Reglas de claves
+
+- Claves por zona de la interfaz, en camelCase y separadas por puntos:
+  `zona.parte.detalle` (`biblioteca.orden.nombreAsc`, `ajustes.carpeta.elegir`).
+  Lo que se repite en varias zonas va en `comun.` (`comun.cerrar`).
+- Una clave por frase entera, con `{variables}` para lo que cambia. Nunca se
+  pegan trozos traducidos por separado («Cambiado» + n + «bloques»): el orden
+  de las palabras cambia entre idiomas.
+- Todos los catálogos tienen que tener las mismas `{variables}` que el español
+  en cada clave (lo comprueba `src/i18n/i18n.test.ts`).
+- No se traducen: «Schematic Lab», los nombres propios de formato
+  («Litematica», «Sponge», «MCEdit»; «Estructura» sí), los ids `minecraft:…`
+  ni el detalle técnico de los errores del núcleo (tarea 21).
+
+## Plurales
+
+Cada idioma tiene sus formas de plural (el español tiene dos; el ruso, cuatro;
+el japonés, una). `tn` pregunta a `Intl.PluralRules` qué forma toca para `n` y
+busca `base.<forma>`; si el catálogo no la tiene, usa `base.other`.
+
+- En `es.ts` se escriben siempre `x.one` y `x.other`.
+- Los demás catálogos tienen que traer esas dos (lo exige el tipo) y pueden
+  añadir `x.zero`, `x.two`, `x.few` o `x.many` donde su idioma las use (ruso,
+  ucraniano y polaco: `few` y `many`).
+
+```ts
+"elemento.bloques.one": "{n} bloque",
+"elemento.bloques.other": "{n} bloques",
+// ru.ts
+"elemento.bloques.one": "{n} блок",
+"elemento.bloques.few": "{n} блока",
+"elemento.bloques.many": "{n} блоков",
+"elemento.bloques.other": "{n} блока",
+```
+
+## Añadir un idioma (o su catálogo)
+
+1. Si es nuevo, una fila en `IDIOMAS` (`src/i18n/idiomas.ts`) y en la prueba
+   que lista los idiomas acordados.
+2. Copiar `src/i18n/catalogos/en.ts` a `catalogos/<código>.ts`, cambiar el
+   nombre de la constante y traducir cada texto (con sus formas de plural).
+3. Añadirlo a `CARGADORES` en `src/i18n/index.ts` y a `CATALOGOS` en
+   `src/i18n/i18n.test.ts`.
+4. `npm run build` (comprueba que no falta ninguna clave) y `npm test`
+   (comprueba las `{variables}`).
+
+## Añadir un texto
+
+1. La clave y el texto en `src/i18n/es.ts`, en su zona.
+2. La misma clave en cada catálogo de `src/i18n/catalogos/` (si falta, no
+   compila).
+3. En el componente, `const { t } = useT();` y `t("zona.clave")`.

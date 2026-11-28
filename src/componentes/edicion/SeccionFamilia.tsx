@@ -8,7 +8,8 @@ import type { FamiliaParecida } from "../../api/parecidos";
 import { useEdicion, type SeleccionFamilia } from "../../estado/edicion";
 import { agruparMiembros } from "../../estado/edicionPura";
 import { muelle } from "../../estilos/movimiento";
-import { formatoDistancia, formatoNumero } from "../../logica/formato";
+import { formatoDistancia } from "../../logica/formato";
+import { useT } from "../../i18n";
 import { IconoBloque } from "./BloqueEdicion";
 import { tomarFocoFamilia } from "./ListaParecidos";
 import { TablaFamilia } from "./TablaFamilia";
@@ -42,6 +43,7 @@ export function SeccionFamilia({ familia }: { familia: SeleccionFamilia }) {
   const elegir = useEdicion((s) => s.elegirFamiliaDestino);
   const raiz = useRef<HTMLElement>(null);
   const focoDentro = useRef(false);
+  const { t, tn } = useT();
   // Variantes = filas de la tabla (bloques distintos), no estados con otra orientación.
   const variantes = useMemo(() => agruparMiembros(familia.miembros).length, [familia.miembros]);
   const total = familia.miembros.reduce((t, m) => t + m.cantidad, 0);
@@ -81,19 +83,19 @@ export function SeccionFamilia({ familia }: { familia: SeleccionFamilia }) {
         <IconoBloque estado={familia.origen} />
         <div className="parecidos__origen">
           <h2 id="titulo-familia" className="parecidos__nombre">
-            {nombre ? `Familia ${nombre}` : "Familia"}
+            {nombre ? t("familia.titulo.nombre", { nombre }) : t("familia.titulo")}
           </h2>
           <p className="parecidos__estado cifras">
             {familia.estado === "lista"
-              ? `${formatoNumero(variantes)} ${variantes === 1 ? "variante" : "variantes"} · ${formatoNumero(total)} ${total === 1 ? "bloque" : "bloques"}`
+              ? `${tn("familia.variantes", variantes)} · ${tn("elemento.bloques", total)}`
               : familia.origen}
           </p>
         </div>
         <button
           type="button"
           className="parecidos__cerrar"
-          aria-label="Cerrar la familia (Esc)"
-          title="Cerrar (Esc)"
+          aria-label={t("familia.cerrar")}
+          title={t("comun.cerrarEsc")}
           aria-keyshortcuts="Escape"
           onClick={cerrar}
         >
@@ -105,7 +107,7 @@ export function SeccionFamilia({ familia }: { familia: SeleccionFamilia }) {
 
       <div role="status">
         {familia.estado === "cargando" && (
-          <p className="edicion__ayuda">Buscando la familia y sus bloques en el schematic…</p>
+          <p className="edicion__ayuda">{t("familia.buscando")}</p>
         )}
       </div>
       {familia.estado === "error" && (
@@ -117,18 +119,18 @@ export function SeccionFamilia({ familia }: { familia: SeleccionFamilia }) {
         <>
           <p className="edicion__ayuda">
             {familia.destino
-              ? "El modelo ya muestra el cambio. Puedes ajustar cada bloque en la tabla."
-              : "Sus bloques van con contorno en el modelo. Elige la familia por la que cambiarlos:"}
+              ? t("familia.ayuda.elegida")
+              : t("familia.ayuda.elegir")}
           </p>
           {familia.destinos && familia.destinos.length > 0 && (
             <>
               <p className="parecidos__titulo">
-                <span className="rotulo">Cambiar por</span>
-                <span className="parecidos__leyenda">distancia de color</span>
+                <span className="rotulo">{t("parecidos.cambiarPor")}</span>
+                <span className="parecidos__leyenda">{t("parecidos.distanciaColor")}</span>
               </p>
               <ul
                 className="parecidos__lista"
-                aria-label={`Familias por las que cambiar ${nombre}`}
+                aria-label={t("familia.destinos", { nombre })}
                 onKeyDown={recorrerLista}
               >
                 {familia.destinos.map((d, i) => (
@@ -172,7 +174,8 @@ function FilaFamiliaDestino({
 }) {
   const [r, g, b] = destino.color;
   const nombre = nombreFamilia(destino.familia);
-  const formas = `${destino.formasComunes} ${destino.formasComunes === 1 ? "forma común" : "formas comunes"}`;
+  const { t, tn } = useT();
+  const formas = tn("familia.formasComunes", destino.formasComunes);
   return (
     <m.li
       initial={{ opacity: 0 }}
@@ -188,7 +191,7 @@ function FilaFamiliaDestino({
         onClick={() => {
           if (!ocupada) onElegir(destino.familia);
         }}
-        title={elegida ? "Pulsa otra vez para quitar este cambio" : undefined}
+        title={elegida ? t("familia.quitar") : undefined}
       >
         <span
           className="icono-bloque"
@@ -197,10 +200,10 @@ function FilaFamiliaDestino({
         />
         <span className="parecido__nombre">
           {nombre}
-          <span className="parecido__detalle">{preparando ? "Preparando…" : formas}</span>
+          <span className="parecido__detalle">{preparando ? t("familia.preparando") : formas}</span>
         </span>
         <span className="parecido__distancia cifras">
-          <span className="edicion__solo-lectores">distancia </span>
+          <span className="edicion__solo-lectores">{t("parecidos.distancia")} </span>
           {formatoDistancia(destino.distancia)}
         </span>
       </button>

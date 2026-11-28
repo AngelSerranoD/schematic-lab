@@ -7,6 +7,7 @@
 
 import type { Entrada, Formato } from "./biblioteca";
 import { llamar } from "./llamar";
+import { t } from "../i18n";
 
 /**
  * Cambia el bloque de una posición. Los block states van como texto canónico
@@ -79,4 +80,4 @@ export const restaurarVersion = (id: string, version: number) =>
  * ruta elegida, o `null` si el usuario cancela.
  */
 export const exportarSchematic = (id: string, nombre: string) =>
-  llamar<string | null>("exportar_schematic", { id, nombre });
+  llamar<string | null>("exportar_schematic", { id, nombre, titulo: t("dialogo.exportar.titulo") });

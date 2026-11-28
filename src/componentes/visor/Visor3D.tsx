@@ -13,6 +13,7 @@ import { useVisor } from "../../estado/visor";
 import { datosDeFoco, espacioBloqueadoPor } from "../../logica/atajos";
 import { dormir } from "../../logica/tiempo";
 import { muelle } from "../../estilos/movimiento";
+import { useT } from "../../i18n";
 import { BotonExportar, ConmutadorModo } from "../edicion/BarraEdicion";
 import { DeslizadorCapas } from "./DeslizadorCapas";
 import { PanelBloque } from "./PanelBloque";
@@ -63,6 +64,7 @@ interface Props {
 export function Visor3D({ id, marcador }: Props) {
   const [carga, setCarga] = useState<Carga>({ tipo: "cargando" });
   const [lista, setLista] = useState(false);
+  const { t } = useT();
   // Al cambiar de texturas (Ajustes) se vuelven a pedir la malla y el atlas
   // del mismo schematic, sin pasar por «cargando» ni reiniciar las capas.
   const generacionTexturas = useTexturas((s) => s.generacion);
@@ -189,21 +191,19 @@ export function Visor3D({ id, marcador }: Props) {
   const transicion = muelle("vista");
 
   let nota: ReactNode;
-  if (carga.tipo === "cargando") nota = <p className="visor3d__nota">Cargando el modelo…</p>;
+  if (carga.tipo === "cargando") nota = <p className="visor3d__nota">{t("visor.cargando")}</p>;
   else if (carga.tipo === "error")
     nota = (
       <p className="visor3d__nota visor3d__nota--error" role="alert">
-        No se pudo cargar el modelo en 3D: {carga.mensaje}
+        {t("visor.error.cargar", { error: carga.mensaje })}
       </p>
     );
-  else if (vacia) nota = <p className="visor3d__nota">Este schematic no tiene bloques visibles.</p>;
+  else if (vacia) nota = <p className="visor3d__nota">{t("visor.vacio")}</p>;
   else
     nota = (
       <p className="visor3d__nota">
-        Arrastrar: girar · Botón derecho: desplazar · Rueda: acercar · Con el foco en el visor: flechas giran, +/− acercan · Espacio: girar ·{" "}
-        {modo === "modificar"
-          ? "Clic: elegir bloque · Mayús+clic: su familia"
-          : "Clic: inspeccionar"}
+        {t("visor.ayuda")}{" "}
+        {modo === "modificar" ? t("visor.ayuda.modificar") : t("visor.ayuda.inspeccionar")}
       </p>
     );
 
@@ -248,7 +248,7 @@ export function Visor3D({ id, marcador }: Props) {
               className="boton-plano"
               onClick={() => useVisor.getState().pedirEncuadre()}
             >
-              Encuadrar
+              {t("visor.encuadrar")}
               <kbd>F</kbd>
             </button>
           </div>

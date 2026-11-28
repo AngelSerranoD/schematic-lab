@@ -7,6 +7,7 @@
 import { type Material } from "../api/biblioteca";
 import { formatoNumero } from "./formato";
 import { normalizarTexto } from "../estado/biblioteca";
+import { memoPorIdioma, t, tn } from "../i18n";
 
 /** ID con el que el núcleo agrupa los bloques antiguos sin traducción. */
 const ID_DESCONOCIDO = "schematiclab:desconocido";
@@ -21,7 +22,7 @@ function humanizarId(id: string): string {
 
 /** Nombre en inglés si el juego lo trae; si no, el ID humanizado. */
 export function nombreItem(id: string, nombres: Record<string, string> | null): string {
-  if (id === ID_DESCONOCIDO) return "Bloques desconocidos";
+  if (id === ID_DESCONOCIDO) return t("materiales.desconocidos");
   return nombres?.[id] ?? humanizarId(id);
 }
 
@@ -57,7 +58,7 @@ export function aFilas(materiales: Material[], nombres: Record<string, string> |
   });
 }
 
-const cotejo = new Intl.Collator("es", { sensitivity: "base", numeric: true });
+const cotejo = memoPorIdioma((etiqueta) => new Intl.Collator(etiqueta, { sensitivity: "base", numeric: true }));
 
 /** Filtra por texto (nombre o ID) y por reunidos, y ordena. No modifica `filas`. */
 export function filtrarYOrdenar(
@@ -74,7 +75,7 @@ export function filtrarYOrdenar(
   );
   const signo = orden.ascendente ? 1 : -1;
   return visibles.sort((a, b) => {
-    const porNombre = cotejo.compare(a.nombre, b.nombre);
+    const porNombre = cotejo().compare(a.nombre, b.nombre);
     if (orden.campo === "nombre") return signo * porNombre || a.item.localeCompare(b.item);
     return signo * (a.cantidad - b.cantidad) || porNombre;
   });
@@ -83,12 +84,10 @@ export function filtrarYOrdenar(
 /** «19 stacks + 18», «1 stack», «5» (ítems que no se apilan van sueltos). */
 function desglose(f: Material): string {
   const partes: string[] = [];
-  if (f.stacks > 0)
-    partes.push(`${formatoNumero(f.stacks)} ${f.stacks === 1 ? "stack" : "stacks"}`);
+  if (f.stacks > 0) partes.push(tn("materiales.texto.stacks", f.stacks));
   if (f.sueltos > 0 || partes.length === 0) partes.push(formatoNumero(f.sueltos));
   let texto = partes.join(" + ");
-  if (f.shulkers > 0)
-    texto += ` · ${formatoNumero(f.shulkers)} shulker${f.shulkers === 1 ? "" : "s"}`;
+  if (f.shulkers > 0) texto += ` · ${tn("materiales.texto.shulkers", f.shulkers)}`;
   return texto;
 }
 
@@ -109,12 +108,16 @@ export function textoLista(filas: Fila[], reunidos: ReadonlySet<string>, r: Resu
       `[${reunidos.has(f.item) ? "x" : " "}] ${formatoNumero(f.cantidad).padStart(ancho)}  ${f.nombre}  (${desglose(f)})`,
   );
   return [
-    `Materiales: ${r.titulo}`,
+    t("materiales.texto.titulo", { titulo: r.titulo }),
     r.filtro,
     "",
     ...lineas,
     "",
-    `Total: ${formatoNumero(r.totalItems)} bloques · ${formatoNumero(r.totalStacks)} stacks · ${formatoNumero(r.totalShulkers)} shulkers`,
+    t("materiales.texto.total", {
+      bloques: tn("materiales.texto.bloques", r.totalItems),
+      stacks: tn("materiales.texto.stacks", r.totalStacks),
+      shulkers: tn("materiales.texto.shulkers", r.totalShulkers),
+    }),
   ].join("\n");
 }
 
@@ -135,7 +138,15 @@ function campoCsv(valor: string | number): string {
  * (sin él, Excel abre el archivo como ANSI y rompe las tildes).
  */
 export function csvLista(filas: Fila[], reunidos: ReadonlySet<string>): string {
-  const cabecera = ["nombre", "id", "cantidad", "stacks", "sueltos", "shulkers", "reunido"];
+  const cabecera = [
+    t("materiales.csv.nombre"),
+    t("materiales.csv.id"),
+    t("materiales.csv.cantidad"),
+    t("materiales.csv.stacks"),
+    t("materiales.csv.sueltos"),
+    t("materiales.csv.shulkers"),
+    t("materiales.csv.reunido"),
+  ];
   const lineas = filas.map((f) =>
     [
       f.nombre,
@@ -144,7 +155,7 @@ export function csvLista(filas: Fila[], reunidos: ReadonlySet<string>): string {
       f.stacks,
       f.sueltos,
       f.shulkers,
-      reunidos.has(f.item) ? "sí" : "no",
+      reunidos.has(f.item) ? t("materiales.csv.si") : t("materiales.csv.no"),
     ]
       .map(campoCsv)
       .join(";"),
@@ -160,5 +171,5 @@ export function nombreArchivo(titulo: string): string {
     .replace(/[<>:"/\\|?*\u0000-\u001f]+/g, " ")
     .replace(/\s+/g, " ")
     .trim();
-  return `${limpio || "schematic"} - materiales.csv`;
+  return t("materiales.csv.archivo", { nombre: limpio || "schematic" });
 }

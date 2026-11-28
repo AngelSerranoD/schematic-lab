@@ -9,6 +9,7 @@ import {
   planFamilia,
 } from "../../api/parecidos";
 import { mensajeDe, olvidarFamilia, peticiones } from "./peticiones";
+import { t } from "../../i18n";
 import type { EstadoEdicion, SeleccionFamilia, Trozo } from "./tipos";
 
 type TrozoFamilia = Pick<
@@ -63,11 +64,7 @@ export const trozoFamilia: Trozo<TrozoFamilia> = (set, get) => {
         const fam = await familiaDe(estado);
         if (n !== peticiones.familia) return;
         if (!fam.sugerible) {
-          fallo(
-            "Este bloque no se puede cambiar en grupo: es aire, un fluido, un bloque técnico o " +
-              "un bloque con datos (cofres, hornos, carteles…), y cambiarlo por familia podría " +
-              "perder su contenido. Si hace falta, cámbialo suelto con su lista de parecidos.",
-          );
+          fallo(t("familia.noSugerible"));
           return;
         }
         set((s) => (s.familia ? { familia: { ...s.familia, familia: fam.familia } } : {}));
@@ -91,7 +88,7 @@ export const trozoFamilia: Trozo<TrozoFamilia> = (set, get) => {
                   destino,
                   mensaje: destinos.length
                     ? null
-                    : "No hay otra familia de material con las mismas formas por la que cambiarla.",
+                    : t("familia.sinDestinos"),
                 },
               }
             : {},
@@ -131,7 +128,7 @@ export const trozoFamilia: Trozo<TrozoFamilia> = (set, get) => {
             pidiendoPlan: null,
             mensaje: plan.length
               ? null
-              : "Con esa familia no cambiaría ningún bloque: no queda nada pendiente.",
+              : t("familia.planVacio"),
           });
           get().pedirCeldas(plan.map((r) => r.estadoDestino));
         })
@@ -139,7 +136,7 @@ export const trozoFamilia: Trozo<TrozoFamilia> = (set, get) => {
           if (n !== peticiones.plan) return;
           fijarSiSigue(origen, {
             pidiendoPlan: null,
-            mensaje: `No se pudo preparar el cambio: ${mensajeDe(e)}`,
+            mensaje: t("familia.error.plan", { error: mensajeDe(e) }),
           });
         });
     },

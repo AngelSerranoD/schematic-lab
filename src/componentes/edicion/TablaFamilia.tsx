@@ -6,6 +6,7 @@ import { useMemo } from "react";
 import { useEdicion, type ListaParecidos as Lista, type SeleccionFamilia } from "../../estado/edicion";
 import { agruparMiembros, type GrupoFamilia } from "../../estado/edicionPura";
 import { formatoNumero } from "../../logica/formato";
+import { useT } from "../../i18n";
 import { Bloque, useNombre } from "./BloqueEdicion";
 import { ListaParecidos } from "./ListaParecidos";
 import "./Parecidos.css";
@@ -24,16 +25,20 @@ export function TablaFamilia({ familia }: { familia: SeleccionFamilia }) {
   const destinoGrupo = (g: GrupoFamilia) =>
     g.estados.map((e) => destinoDe.get(e)).find((d) => d !== undefined) ?? null;
   const cambian = grupos.filter((g) => destinoGrupo(g) !== null).length;
+  const { t } = useT();
 
   return (
     <>
       <p className="parecidos__titulo">
-        <span className="rotulo">Origen → destino</span>
+        <span className="rotulo">{t("tablaFamilia.titulo")}</span>
         <span className="parecidos__leyenda cifras">
-          {formatoNumero(cambian)} de {formatoNumero(grupos.length)} cambian
+          {t("tablaFamilia.cambian", {
+            cambian: formatoNumero(cambian),
+            total: formatoNumero(grupos.length),
+          })}
         </span>
       </p>
-      <ul className="tabla-familia" aria-label="Bloques de la familia y por qué se cambian">
+      <ul className="tabla-familia" aria-label={t("tablaFamilia.lista")}>
         {grupos.map((g) => (
           <FilaFamilia
             key={g.id}
@@ -64,6 +69,7 @@ function FilaFamilia({
   const estado = estados[0];
   const nombre = useNombre(estado);
   const nombreDestino = useNombre(destino ?? estado);
+  const { t } = useT();
   const idLista = `lista-familia-${estado.replace(/[^a-z0-9]+/gi, "-")}`;
   const alternar = () => {
     const e = useEdicion.getState();
@@ -80,11 +86,11 @@ function FilaFamilia({
           </span>
           {destino ? (
             <>
-              <span className="edicion__solo-lectores">por</span>
+              <span className="edicion__solo-lectores">{t("pendientes.por")}</span>
               <Bloque estado={destino} />
             </>
           ) : (
-            <span className="fila-familia__igual">se queda igual</span>
+            <span className="fila-familia__igual">{t("tablaFamilia.igual")}</span>
           )}
         </span>
         <span className="pendiente-edicion__donde cifras">{formatoNumero(cantidad)}</span>
@@ -93,17 +99,17 @@ function FilaFamilia({
           className="boton-plano boton-plano--mini"
           aria-expanded={lista !== null}
           aria-controls={lista ? idLista : undefined}
-          aria-label={`Elegir por qué cambiar ${nombre}`}
+          aria-label={t("tablaFamilia.elegir", { nombre })}
           onClick={alternar}
         >
-          Cambiar…
+          {t("tablaFamilia.cambiar")}
         </button>
         {destino && (
           <button
             type="button"
             className="pendiente-edicion__quitar"
-            aria-label={`Dejar ${nombre} como está (no cambiarlo por ${nombreDestino})`}
-            title="Dejar como está"
+            aria-label={t("tablaFamilia.dejar.etiqueta", { nombre, destino: nombreDestino })}
+            title={t("tablaFamilia.dejar")}
             onClick={() => estados.forEach((e) => useEdicion.getState().quitarReemplazo(e))}
           >
             <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">

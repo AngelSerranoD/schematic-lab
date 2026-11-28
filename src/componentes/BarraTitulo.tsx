@@ -6,6 +6,8 @@ import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { useBiblioteca } from "../estado/biblioteca";
 import { useNavegacion } from "../estado/navegacion";
+import { useT } from "../i18n";
+import { SelectorIdioma } from "./SelectorIdioma";
 import icono from "../assets/icono-64.png";
 import "./BarraTitulo.css";
 
@@ -20,6 +22,7 @@ const EN_TAURI = isTauri();
 export function BarraTitulo() {
   const ruta = useNavegacion((s) => s.ruta);
   const maximizada = useMaximizada();
+  const { t } = useT();
   const nombre = useBiblioteca((s) =>
     ruta.vista === "schematic" ? s.entradas.find((e) => e.id === ruta.id)?.nombre : undefined,
   );
@@ -33,7 +36,7 @@ export function BarraTitulo() {
         <span className="barra-titulo__nombre rotulo">Schematic Lab</span>
       </div>
       <p className="barra-titulo__lugar" data-tauri-drag-region>
-        <span>Biblioteca</span>
+        <span>{t("barra.biblioteca")}</span>
         {lugar && (
           <>
             <span className="barra-titulo__separador" aria-hidden="true">/</span>
@@ -41,6 +44,7 @@ export function BarraTitulo() {
           </>
         )}
       </p>
+      <SelectorIdioma />
       {EN_TAURI && <BotonesVentana maximizada={maximizada} />}
     </header>
   );
@@ -71,13 +75,14 @@ function useMaximizada(): boolean {
 
 function BotonesVentana({ maximizada }: { maximizada: boolean }) {
   const ventana = getCurrentWindow();
+  const { t } = useT();
   return (
     <div className="barra-titulo__botones">
       <button
         type="button"
         className="boton-ventana"
-        aria-label="Minimizar"
-        title="Minimizar"
+        aria-label={t("ventana.minimizar")}
+        title={t("ventana.minimizar")}
         onClick={() => ventana.minimize()}
       >
         <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">
@@ -87,8 +92,8 @@ function BotonesVentana({ maximizada }: { maximizada: boolean }) {
       <button
         type="button"
         className="boton-ventana"
-        aria-label={maximizada ? "Restaurar" : "Maximizar"}
-        title={maximizada ? "Restaurar" : "Maximizar"}
+        aria-label={maximizada ? t("ventana.restaurar") : t("ventana.maximizar")}
+        title={maximizada ? t("ventana.restaurar") : t("ventana.maximizar")}
         onClick={() => ventana.toggleMaximize()}
       >
         <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">
@@ -105,8 +110,8 @@ function BotonesVentana({ maximizada }: { maximizada: boolean }) {
       <button
         type="button"
         className="boton-ventana boton-ventana--cerrar"
-        aria-label="Cerrar"
-        title="Cerrar"
+        aria-label={t("comun.cerrar")}
+        title={t("comun.cerrar")}
         onClick={() => ventana.close()}
       >
         <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">

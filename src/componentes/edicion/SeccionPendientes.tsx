@@ -13,6 +13,7 @@ import {
 import { muelle } from "../../estilos/movimiento";
 import { CifraAnimada } from "../CifraAnimada";
 import { formatoNumero } from "../../logica/formato";
+import { useT } from "../../i18n";
 import { Bloque, useNombre } from "./BloqueEdicion";
 import "./Parecidos.css";
 import "./Pendientes.css";
@@ -24,20 +25,21 @@ export function SeccionPendientes() {
   const ocupado = useEdicion((s) => s.ocupado);
   const error = useEdicion((s) => s.error);
   const { total, exacto } = bloquesAfectados(cambios, reemplazos);
+  const { t, trn } = useT();
 
   return (
     <section className="pendientes-edicion" aria-labelledby="titulo-pendientes-edicion">
       <header className="pendientes-edicion__cabecera">
         <h2 id="titulo-pendientes-edicion" className="rotulo pendientes-edicion__titulo">
-          Pendientes
+          {t("pendientes.titulo")}
         </h2>
         <CifraAnimada valor={n} className="pendientes-edicion__cuenta" />
       </header>
 
       {n === 0 ? (
-        <p className="edicion__ayuda">Nada pendiente.</p>
+        <p className="edicion__ayuda">{t("pendientes.nada")}</p>
       ) : (
-        <ul className="pendientes-edicion__lista" aria-label="Cambios pendientes">
+        <ul className="pendientes-edicion__lista" aria-label={t("pendientes.lista")}>
           <AnimatePresence initial={false}>
             {reemplazos.map((r) => (
               <FilaReemplazo key={`r:${r.estadoOrigen}`} reemplazo={r} />
@@ -60,8 +62,9 @@ export function SeccionPendientes() {
           {n > 0 && (
             <>
               {exacto ? "" : "≥ "}
-              <span className="cifras">{formatoNumero(total)}</span>{" "}
-              {total === 1 ? "bloque" : "bloques"}
+              {trn("elemento.bloques", total, {
+                n: <span className="cifras">{formatoNumero(total)}</span>,
+              })}
             </>
           )}
         </span>
@@ -71,7 +74,7 @@ export function SeccionPendientes() {
           disabled={n === 0 || ocupado !== null}
           onClick={() => useEdicion.getState().pedirDescartar("todo", () => {})}
         >
-          Descartar todo
+          {t("pendientes.descartarTodo")}
         </button>
         <button
           type="button"
@@ -80,7 +83,7 @@ export function SeccionPendientes() {
           aria-busy={ocupado === "aplicar"}
           onClick={() => useEdicion.getState().pedirAplicar()}
         >
-          {ocupado === "aplicar" ? "Aplicando…" : "Aplicar…"}
+          {ocupado === "aplicar" ? t("pendientes.aplicando") : t("pendientes.aplicar")}
         </button>
       </div>
     </section>
@@ -101,6 +104,7 @@ function FilaPendiente({
 }) {
   const nombreOrigen = useNombre(origen);
   const nombreDestino = useNombre(destino);
+  const { t } = useT();
   return (
     <m.li
       className="pendiente-edicion"
@@ -114,15 +118,19 @@ function FilaPendiente({
         <span className="pendiente-edicion__flecha" aria-hidden="true">
           →
         </span>
-        <span className="edicion__solo-lectores">por</span>
+        <span className="edicion__solo-lectores">{t("pendientes.por")}</span>
         <Bloque estado={destino} />
       </span>
       <span className="pendiente-edicion__donde cifras">{donde}</span>
       <button
         type="button"
         className="pendiente-edicion__quitar"
-        aria-label={`Quitar: ${nombreOrigen} por ${nombreDestino}, ${donde}`}
-        title="Quitar"
+        aria-label={t("pendientes.quitar.etiqueta", {
+          origen: nombreOrigen,
+          destino: nombreDestino,
+          donde,
+        })}
+        title={t("pendientes.quitar")}
         onClick={onQuitar}
       >
         <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">
@@ -147,10 +155,11 @@ function FilaCambio({ cambio }: { cambio: CambioPendiente }) {
 
 function FilaReemplazo({ reemplazo }: { reemplazo: ReemplazoPendiente }) {
   const quitar = useEdicion((s) => s.quitarReemplazo);
+  const { t, tn } = useT();
   const donde =
     reemplazo.cantidad === null
-      ? "todos"
-      : `${formatoNumero(reemplazo.cantidad)} ${reemplazo.cantidad === 1 ? "bloque" : "bloques"}`;
+      ? t("pendientes.todos")
+      : tn("elemento.bloques", reemplazo.cantidad);
   return (
     <FilaPendiente
       origen={reemplazo.estadoOrigen}

@@ -8,6 +8,7 @@ import { nombreFormato } from "../logica/formato";
 import type { Entrada, ErrorApp, ResultadoImportacion } from "../api/biblioteca";
 import { elegirArchivos } from "../api/dialogo";
 import { normalizarError } from "../api/llamar";
+import { intl, t, tn } from "../i18n";
 
 /** Tiempo que dura un aviso en pantalla. */
 const DURACION_AVISO_MS = 5000;
@@ -96,7 +97,7 @@ function calcularVisibles(
   const comparar = (a: Entrada, b: Entrada): number => {
     switch (orden.campo) {
       case "nombre":
-        return a.nombre.localeCompare(b.nombre, "es", { sensitivity: "base", numeric: true });
+        return a.nombre.localeCompare(b.nombre, intl(), { sensitivity: "base", numeric: true });
       case "tamano":
         return a.totalBloques - b.totalBloques;
       default:
@@ -152,11 +153,13 @@ function resumenImportacion(resultados: ResultadoImportacion[]): string {
   const duplicados = resultados.filter((r) => r.estado === "duplicado").length;
   const errores = resultados.flatMap((r) => (r.estado === "error" ? [r.error.mensaje] : []));
   const partes: string[] = [];
-  if (nuevos) partes.push(`${nuevos} ${nuevos === 1 ? "importado" : "importados"}`);
-  if (duplicados) partes.push(`${duplicados} ${duplicados === 1 ? "duplicado" : "duplicados"}`);
+  if (nuevos) partes.push(tn("biblioteca.importados", nuevos));
+  if (duplicados) partes.push(tn("biblioteca.duplicados", duplicados));
   if (errores.length) {
     partes.push(
-      `${errores.length} con error: ${errores[0]}${errores.length > 1 ? " (y otros)" : ""}`,
+      tn(errores.length > 1 ? "biblioteca.conErrorYOtros" : "biblioteca.conError", errores.length, {
+        error: errores[0],
+      }),
     );
   }
   return partes.join(" · ");
@@ -211,7 +214,7 @@ export const useBiblioteca = create<EstadoBiblioteca>()((set, get) => ({
     try {
       rutas = await elegirArchivos();
     } catch (e) {
-      get().avisar(`No se pudo abrir el selector de archivos: ${normalizarError(e).mensaje}`);
+      get().avisar(t("biblioteca.error.selector", { error: normalizarError(e).mensaje }));
       return [];
     }
     if (!rutas.length) return [];
@@ -231,7 +234,7 @@ export const useBiblioteca = create<EstadoBiblioteca>()((set, get) => ({
       set((s) => ({
         entradas: s.entradas.map((x) => (x.id === id ? { ...x, nombre: previa.nombre } : x)),
       }));
-      get().avisar(`No se pudo renombrar: ${normalizarError(e).mensaje}`);
+      get().avisar(t("biblioteca.error.renombrar", { error: normalizarError(e).mensaje }));
       return null;
     }
   },
@@ -335,7 +338,10 @@ async function ejecutarBorrado(id: string) {
     useBiblioteca
       .getState()
       .avisar(
-        `No se pudo eliminar «${pendiente.entrada.nombre}»: ${normalizarError(e).mensaje}`,
+        t("biblioteca.error.eliminar", {
+          nombre: pendiente.entrada.nombre,
+          error: normalizarError(e).mensaje,
+        }),
       );
   }
 }

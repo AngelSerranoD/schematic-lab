@@ -7,6 +7,7 @@ import type { Rgb } from "../../api/parecidos";
 import { celdaIcono, useEdicion } from "../../estado/edicion";
 import { useMateriales } from "../../estado/materiales";
 import { nombreItem } from "../../logica/materiales";
+import { useT } from "../../i18n";
 
 /** `minecraft:oak_stairs[facing=north]` → `minecraft:oak_stairs`. */
 const idDe = (estado: string) => estado.split("[", 1)[0];
@@ -14,6 +15,7 @@ const idDe = (estado: string) => estado.split("[", 1)[0];
 /** Nombre en inglés del bloque de un block state (como en los materiales). */
 export function useNombre(estado: string): string {
   const nombres = useMateriales((s) => s.nombres);
+  useT(); // «Bloques desconocidos» va en el idioma activo
   return nombreItem(idDe(estado), nombres);
 }
 

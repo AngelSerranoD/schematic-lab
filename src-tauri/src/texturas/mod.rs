@@ -64,8 +64,8 @@ pub enum Tema {
 
 /// `ajustes.json` (en `app_config_dir`). Todos los campos tienen valor por
 /// defecto: un archivo de una versión anterior (sin `tema` ni
-/// `incluirFluidos`) se sigue leyendo.
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+/// `incluirFluidos` ni `idioma`) se sigue leyendo.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Ajustes {
     /// Versión de Minecraft de la que salen las texturas; `None` = la
@@ -81,6 +81,27 @@ pub struct Ajustes {
     /// Contar agua y lava en la lista de materiales (`Opciones::incluir_fluidos`).
     #[serde(default)]
     pub incluir_fluidos: bool,
+    /// Idioma de la interfaz: «sistema» o un código de `src/i18n/idiomas.ts`
+    /// («es», «pt-BR»…). Se guarda tal cual; lo usa el frontend (y los
+    /// nombres de los bloques, docs/idiomas.md).
+    #[serde(default = "idioma_sistema")]
+    pub idioma: String,
+}
+
+fn idioma_sistema() -> String {
+    "sistema".into()
+}
+
+impl Default for Ajustes {
+    fn default() -> Self {
+        Self {
+            version_minecraft: None,
+            ruta_minecraft: None,
+            tema: Tema::default(),
+            incluir_fluidos: false,
+            idioma: idioma_sistema(),
+        }
+    }
 }
 
 impl Ajustes {

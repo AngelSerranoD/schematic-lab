@@ -10,7 +10,8 @@ import {
   type Edicion,
 } from "../../api/edicion";
 import { useBiblioteca } from "../biblioteca";
-import { inversaDe } from "../edicionPura";
+import { inversaDe, type EtiquetaInversa } from "../edicionPura";
+import { t, tn } from "../../i18n";
 import { useVisor } from "../visor";
 import { mensajeDe, olvidarFamilia, peticiones } from "./peticiones";
 import type { EstadoEdicion, Trozo } from "./tipos";
@@ -31,6 +32,10 @@ type TrozoHistorial = Pick<
 
 /** Cuánto se ve el aviso con Deshacer tras aplicar o restaurar. */
 const DURACION_AVISO_EDICION_MS = 10000;
+
+/** Texto del botón del aviso: «Deshacer» / «Rehacer» en el idioma activo. */
+const etiquetaAccion = (e: EtiquetaInversa) =>
+  t(e === "Deshacer" ? "comun.deshacer" : "comun.rehacer");
 
 export const trozoHistorial: Trozo<TrozoHistorial> = (set, get) => {
   /** Lo que hay que hacer tras aplicar o restaurar con éxito. */
@@ -86,19 +91,20 @@ export const trozoHistorial: Trozo<TrozoHistorial> = (set, get) => {
         const avisar = useBiblioteca.getState().avisar;
         const version = ed.version;
         if (version === null) {
-          avisar("No había nada que cambiar: el schematic ya tenía esos bloques.");
+          avisar(t("edicion.nadaQueCambiar"));
         } else {
-          avisar(ed.cambios === 1 ? "Cambiado 1 bloque." : `Cambiados ${ed.cambios} bloques.`, {
+          avisar(tn("edicion.cambiados", ed.cambios), {
             accion: {
-              etiqueta: "Deshacer",
+              etiqueta: etiquetaAccion("Deshacer"),
               ejecutar: () => void get().restaurar(version, id),
             },
             duracionMs: DURACION_AVISO_EDICION_MS,
           });
         }
       } catch (e) {
-        if (get().id === id) set({ error: `No se pudo aplicar: ${mensajeDe(e)}` });
-        else useBiblioteca.getState().avisar(`No se pudo aplicar: ${mensajeDe(e)}`);
+        const mensaje = t("edicion.error.aplicar", { error: mensajeDe(e) });
+        if (get().id === id) set({ error: mensaje });
+        else useBiblioteca.getState().avisar(mensaje);
       } finally {
         if (get().id === id) set({ ocupado: null });
       }
@@ -118,19 +124,19 @@ export const trozoHistorial: Trozo<TrozoHistorial> = (set, get) => {
         despues(ed);
         const rehacer = ed.version;
         useBiblioteca.getState().avisar(
-          "Versión restaurada.",
+          t("edicion.restaurada"),
           rehacer === null
             ? undefined
             : {
                 accion: {
-                  etiqueta: inversaDe(hecha),
+                  etiqueta: etiquetaAccion(inversaDe(hecha)),
                   ejecutar: () => void get().restaurar(rehacer, id, inversaDe(hecha)),
                 },
                 duracionMs: DURACION_AVISO_EDICION_MS,
               },
         );
       } catch (e) {
-        const mensaje = `No se pudo restaurar: ${mensajeDe(e)}`;
+        const mensaje = t("edicion.error.restaurar", { error: mensajeDe(e) });
         if (get().id === id) set({ error: mensaje });
         else useBiblioteca.getState().avisar(mensaje);
       } finally {
@@ -159,9 +165,9 @@ export const trozoHistorial: Trozo<TrozoHistorial> = (set, get) => {
       try {
         const ruta = await exportarSchematic(id, nombre);
         if (!ruta) return;
-        useBiblioteca.getState().avisar(`Exportado a ${ruta}`);
+        useBiblioteca.getState().avisar(t("edicion.exportado", { ruta }));
       } catch (e) {
-        const mensaje = `No se pudo exportar: ${mensajeDe(e)}`;
+        const mensaje = t("edicion.error.exportar", { error: mensajeDe(e) });
         if (get().id === id) set({ error: mensaje });
         else useBiblioteca.getState().avisar(mensaje);
       } finally {

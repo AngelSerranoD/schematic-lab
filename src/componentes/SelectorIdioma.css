@@ -1,0 +1,78 @@
+/*
+ * Schematic Lab — © 2026 Ángel Serrano Domínguez. Todos los derechos reservados.
+ * Ver LICENSE y NOTICE.
+ */
+
+/* Selector de idioma de la barra de título: botón con el código y una lista
+ * plana debajo. Filetes de 1 px, sin sombra ni redondeos. */
+
+.selector-idioma {
+  position: relative;
+  display: flex;
+  border-left: var(--grosor-filete) solid var(--filete);
+}
+
+.selector-idioma__boton {
+  min-width: var(--ancho-boton-ventana);
+  padding: 0 var(--esp-3);
+  font-size: var(--t-2);
+  color: var(--tinta-2);
+  transition:
+    background-color var(--dur-instante) linear,
+    color var(--dur-instante) linear;
+}
+
+.selector-idioma__boton:hover,
+.selector-idioma__boton[aria-expanded="true"] {
+  background-color: var(--superficie-2);
+  color: var(--tinta);
+}
+
+.selector-idioma__lista {
+  position: absolute;
+  top: calc(100% + var(--grosor-filete));
+  right: 0;
+  z-index: 20;
+  min-width: 13rem;
+  max-height: min(70vh, 30rem);
+  margin: 0;
+  padding: var(--esp-1) 0;
+  overflow-y: auto;
+  list-style: none;
+  background-color: var(--superficie);
+  border: var(--grosor-filete) solid var(--filete-fuerte);
+  border-radius: var(--radio-0);
+  font-size: var(--t-3);
+  color: var(--tinta);
+}
+
+.selector-idioma__lista:focus-visible {
+  outline: var(--grosor-foco) solid var(--foco);
+  outline-offset: -2px;
+}
+
+.selector-idioma__opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-1) var(--esp-3);
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* El primero («Sistema») va separado de los 14 idiomas. */
+.selector-idioma__opcion:first-child {
+  padding-bottom: var(--esp-2);
+  margin-bottom: var(--esp-1);
+  border-bottom: var(--grosor-filete) solid var(--filete);
+}
+
+.selector-idioma__opcion[data-activa] {
+  background-color: var(--superficie-2);
+}
+
+.selector-idioma__marca {
+  width: 1ch;
+  font-size: var(--t-1);
+  color: var(--acento-2);
+}

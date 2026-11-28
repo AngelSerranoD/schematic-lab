@@ -4,13 +4,14 @@
 import { memo, type Ref } from "react";
 import { useBiblioteca, type CampoOrden, type Orden } from "../estado/biblioteca";
 import { useAjustes } from "../estado/ajustes";
+import { t, useT, type Clave } from "../i18n";
 import { IconoAjustes, IconoBuscar, IconoLista, IconoRejilla, IconoSentido } from "./Iconos";
 import "./BarraBiblioteca.css";
 
-const CAMPOS: { campo: CampoOrden; etiqueta: string }[] = [
-  { campo: "fecha", etiqueta: "Fecha" },
-  { campo: "nombre", etiqueta: "Nombre" },
-  { campo: "tamano", etiqueta: "Tamaño" },
+const CAMPOS: { campo: CampoOrden; etiqueta: Clave; ordenarPor: Clave }[] = [
+  { campo: "fecha", etiqueta: "biblioteca.orden.fecha", ordenarPor: "biblioteca.orden.porFecha" },
+  { campo: "nombre", etiqueta: "biblioteca.orden.nombre", ordenarPor: "biblioteca.orden.porNombre" },
+  { campo: "tamano", etiqueta: "biblioteca.orden.tamano", ordenarPor: "biblioteca.orden.porTamano" },
 ];
 
 /** «Ordenado por fecha, recientes primero»: lo que se lee y lo que se ve. */
@@ -18,11 +19,11 @@ function describirOrden({ campo, direccion }: Orden): string {
   const asc = direccion === "asc";
   switch (campo) {
     case "nombre":
-      return `por nombre, ${asc ? "de la A a la Z" : "de la Z a la A"}`;
+      return t(asc ? "biblioteca.orden.nombreAsc" : "biblioteca.orden.nombreDesc");
     case "tamano":
-      return `por tamaño, ${asc ? "pequeños primero" : "grandes primero"}`;
+      return t(asc ? "biblioteca.orden.tamanoAsc" : "biblioteca.orden.tamanoDesc");
     default:
-      return `por fecha de importación, ${asc ? "antiguos primero" : "recientes primero"}`;
+      return t(asc ? "biblioteca.orden.fechaAsc" : "biblioteca.orden.fechaDesc");
   }
 }
 
@@ -49,6 +50,7 @@ export const BarraBiblioteca = memo(function BarraBiblioteca({
   const establecerModoVista = useBiblioteca((s) => s.establecerModoVista);
   const elegirEImportar = useBiblioteca((s) => s.elegirEImportar);
   const abrirAjustes = useAjustes((s) => s.abrir);
+  const { t } = useT();
 
   return (
     // Sin role="toolbar": ese patrón pide mover el foco con las flechas, que
@@ -56,12 +58,12 @@ export const BarraBiblioteca = memo(function BarraBiblioteca({
     <div className="barra-biblioteca">
       <label className="barra-biblioteca__buscar">
         <IconoBuscar />
-        <span className="solo-lectores">Buscar</span>
+        <span className="solo-lectores">{t("biblioteca.buscar")}</span>
         <input
           ref={refBuscar}
           type="search"
           value={busqueda}
-          placeholder="Buscar por nombre, autor o formato"
+          placeholder={t("biblioteca.buscar.placeholder")}
           spellCheck={false}
           autoComplete="off"
           aria-keyshortcuts="/"
@@ -83,11 +85,11 @@ export const BarraBiblioteca = memo(function BarraBiblioteca({
         )}
       </label>
 
-      <div className="barra-biblioteca__grupo" role="group" aria-label="Ordenar">
+      <div className="barra-biblioteca__grupo" role="group" aria-label={t("biblioteca.ordenar")}>
         <span className="barra-biblioteca__etiqueta" aria-hidden="true">
-          Ordenar
+          {t("biblioteca.ordenar")}
         </span>
-        {CAMPOS.map(({ campo, etiqueta }) => {
+        {CAMPOS.map(({ campo, etiqueta, ordenarPor }) => {
           const activo = orden.campo === campo;
           return (
             <button
@@ -97,13 +99,13 @@ export const BarraBiblioteca = memo(function BarraBiblioteca({
               aria-pressed={activo}
               aria-label={
                 activo
-                  ? `${etiqueta}: ordenado ${describirOrden(orden)}. Pulsa para invertir`
-                  : `Ordenar por ${etiqueta.toLowerCase()}`
+                  ? t("biblioteca.orden.activo", { campo: t(etiqueta), orden: describirOrden(orden) })
+                  : t(ordenarPor)
               }
-              title={activo ? `Ordenado ${describirOrden(orden)}` : undefined}
+              title={activo ? t("biblioteca.orden.titulo", { orden: describirOrden(orden) }) : undefined}
               onClick={() => alternarOrden(campo)}
             >
-              {etiqueta}
+              {t(etiqueta)}
               <span className="casilla__sentido">
                 {activo && <IconoSentido ascendente={orden.direccion === "asc"} />}
               </span>
@@ -112,13 +114,13 @@ export const BarraBiblioteca = memo(function BarraBiblioteca({
         })}
       </div>
 
-      <div className="barra-biblioteca__grupo" role="group" aria-label="Vista">
+      <div className="barra-biblioteca__grupo" role="group" aria-label={t("biblioteca.vista")}>
         <button
           type="button"
           className="casilla casilla--icono"
           aria-pressed={modoVista === "rejilla"}
-          aria-label="Ver como rejilla"
-          title="Rejilla"
+          aria-label={t("biblioteca.vista.rejilla.etiqueta")}
+          title={t("biblioteca.vista.rejilla")}
           onClick={() => establecerModoVista("rejilla")}
         >
           <IconoRejilla />
@@ -127,8 +129,8 @@ export const BarraBiblioteca = memo(function BarraBiblioteca({
           type="button"
           className="casilla casilla--icono"
           aria-pressed={modoVista === "lista"}
-          aria-label="Ver como lista"
-          title="Lista"
+          aria-label={t("biblioteca.vista.lista.etiqueta")}
+          title={t("biblioteca.vista.lista")}
           onClick={() => establecerModoVista("lista")}
         >
           <IconoLista />
@@ -138,10 +140,10 @@ export const BarraBiblioteca = memo(function BarraBiblioteca({
       <button
         type="button"
         className="casilla casilla--icono"
-        aria-label="Ajustes"
+        aria-label={t("ajustes.titulo")}
         aria-haspopup="dialog"
         aria-keyshortcuts="Control+,"
-        title="Ajustes (Ctrl+,)"
+        title={t("biblioteca.ajustes.titulo")}
         onClick={() => void abrirAjustes()}
       >
         <IconoAjustes />
@@ -153,8 +155,8 @@ export const BarraBiblioteca = memo(function BarraBiblioteca({
         aria-keyshortcuts="Control+O"
         onClick={() => void elegirEImportar()}
       >
-        Importar
-        <kbd>Ctrl O</kbd>
+        {t("biblioteca.importar")}
+        <kbd>{t("teclas.ctrl")} O</kbd>
       </button>
     </div>
   );

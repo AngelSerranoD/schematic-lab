@@ -64,19 +64,21 @@ pub async fn restaurar_version(
 }
 
 /// Pide dónde exportar y escribe la copia actual como .litematic. Devuelve la
-/// ruta elegida, o `None` si el usuario cancela.
+/// ruta elegida, o `None` si el usuario cancela. `titulo` es el del diálogo,
+/// ya en el idioma de la interfaz (lo traduce el frontend).
 #[tauri::command]
 pub async fn exportar_schematic(
     ventana: WebviewWindow,
     biblioteca: State<'_, Arc<Biblioteca>>,
     id: String,
     nombre: String,
+    titulo: String,
 ) -> Result<Option<String>, ErrorApp> {
     let b = biblioteca.inner().clone();
     en_segundo_plano(move || {
         let Some(ruta) = pedir_destino(
             &ventana,
-            "Exportar schematic",
+            &titulo,
             &nombre,
             "Litematica (.litematic)",
             "litematic",

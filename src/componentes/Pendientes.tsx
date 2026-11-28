@@ -6,6 +6,7 @@ import { AnimatePresence, m } from "motion/react";
 import { ESPERA_BORRADO_MS, useBiblioteca, type PendienteDeBorrar } from "../estado/biblioteca";
 import { useFoco } from "../estado/foco";
 import { muelle } from "../estilos/movimiento";
+import { useT } from "../i18n";
 import "./Pendientes.css";
 
 /** El borrado pendiente más reciente: el que deshace Ctrl+Z. */
@@ -53,6 +54,7 @@ function FilaPendiente({
   const pedirFoco = useFoco((s) => s.pedir);
   const { entrada, vence } = pendiente;
   const segundos = useSegundosHasta(vence);
+  const { t, tr } = useT();
 
   // La barra arranca donde toque (si la vista se monta con el borrado ya en
   // marcha) y llega a cero justo en `vence`. Se calcula una sola vez.
@@ -74,10 +76,12 @@ function FilaPendiente({
     >
       <span className="pendiente__cuenta" style={estiloBarra} aria-hidden="true" />
       <p className="pendiente__texto">
-        «<span className="pendiente__nombre">{entrada.nombre}</span>» irá a la Papelera
+        {tr("pendiente.texto", {
+          nombre: <span className="pendiente__nombre">{entrada.nombre}</span>,
+        })}
       </p>
       <span className="pendiente__segundos cifras" aria-hidden="true">
-        {segundos} s
+        {t("pendiente.segundos", { n: segundos })}
       </span>
       <button
         type="button"
@@ -88,8 +92,8 @@ function FilaPendiente({
           pedirFoco(entrada.id);
         }}
       >
-        Deshacer
-        {conAtajo && <kbd>Ctrl Z</kbd>}
+        {t("comun.deshacer")}
+        {conAtajo && <kbd>{t("teclas.ctrl")} Z</kbd>}
       </button>
     </m.div>
   );
@@ -101,13 +105,13 @@ const segundosHasta = (vence: number) => Math.max(0, Math.ceil((vence - Date.now
 function useSegundosHasta(vence: number): number {
   const [segundos, setSegundos] = useState(() => segundosHasta(vence));
   useEffect(() => {
-    const t = window.setInterval(() => {
+    const reloj = window.setInterval(() => {
       const quedan = segundosHasta(vence);
       setSegundos(quedan);
       // A cero ya no cambia: no hace falta seguir mirando el reloj.
-      if (quedan === 0) window.clearInterval(t);
+      if (quedan === 0) window.clearInterval(reloj);
     }, 200);
-    return () => window.clearInterval(t);
+    return () => window.clearInterval(reloj);
   }, [vence]);
   return segundos;
 }

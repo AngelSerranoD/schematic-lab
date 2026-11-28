@@ -8,6 +8,7 @@ import type { Parecido } from "../../api/parecidos";
 import { useEdicion, type ListaParecidos as Lista } from "../../estado/edicion";
 import { muelle } from "../../estilos/movimiento";
 import { formatoDistancia } from "../../logica/formato";
+import { useT } from "../../i18n";
 import { IconoBloque, useNombre } from "./BloqueEdicion";
 import "./Parecidos.css";
 
@@ -34,6 +35,7 @@ export function ListaParecidos({ lista }: { lista: Lista }) {
   const raiz = useRef<HTMLElement>(null);
   const apertura = useRef<HTMLElement | null>(null);
   const focoDentro = useRef(false);
+  const { t, tr } = useT();
 
   // Destino que ya está pendiente para este objetivo (se marca en la lista).
   // El selector devuelve solo referencias del almacén (barato en cada cambio
@@ -105,8 +107,8 @@ export function ListaParecidos({ lista }: { lista: Lista }) {
         <button
           type="button"
           className="parecidos__cerrar"
-          aria-label="Cerrar la lista (Esc)"
-          title="Cerrar (Esc)"
+          aria-label={t("parecidos.cerrar")}
+          title={t("comun.cerrarEsc")}
           aria-keyshortcuts="Escape"
           onClick={cerrar}
         >
@@ -126,10 +128,10 @@ export function ListaParecidos({ lista }: { lista: Lista }) {
               useEdicion.getState().seleccionarFamilia(lista.origen);
             }}
           >
-            Seleccionar familia
+            {t("parecidos.seleccionarFamilia")}
           </button>
           <span className="parecidos__pista">
-            o <kbd>Mayús</kbd>+clic en el modelo: todas sus variantes a la vez
+            {tr("parecidos.pistaFamilia", { tecla: <kbd>{t("teclas.mayus")}</kbd> })}
           </span>
         </div>
       )}
@@ -137,13 +139,10 @@ export function ListaParecidos({ lista }: { lista: Lista }) {
       {/* Región viva siempre montada: un role="status" que nace con su texto no se anuncia. */}
       <div role="status">
         {lista.estado === "cargando" && (
-          <p className="edicion__ayuda">Buscando bloques parecidos…</p>
+          <p className="edicion__ayuda">{t("parecidos.buscando")}</p>
         )}
         {lista.estado === "lista" && lista.parecidos.length === 0 && (
-          <p className="edicion__ayuda">
-            No hay bloques de la misma forma con los que compararlo (puede ser de un mod o no tener
-            color).
-          </p>
+          <p className="edicion__ayuda">{t("parecidos.ninguno")}</p>
         )}
       </div>
       {lista.estado === "error" && (
@@ -154,13 +153,13 @@ export function ListaParecidos({ lista }: { lista: Lista }) {
       {lista.estado === "lista" && lista.parecidos.length > 0 && (
         <>
           <p className="parecidos__titulo">
-            <span className="rotulo">Parecidos</span>
-            <span className="parecidos__leyenda">distancia de color</span>
+            <span className="rotulo">{t("parecidos.titulo")}</span>
+            <span className="parecidos__leyenda">{t("parecidos.distanciaColor")}</span>
           </p>
           <ul
             ref={ul}
             className="parecidos__lista"
-            aria-label={`Bloques parecidos a ${nombreOrigen}`}
+            aria-label={t("parecidos.lista", { nombre: nombreOrigen })}
             onKeyDown={alPulsar}
           >
             {lista.parecidos.map((p, i) => (
@@ -191,6 +190,7 @@ function FilaParecido({
   onElegir: (p: Parecido) => void;
 }) {
   const nombre = useNombre(parecido.estado);
+  const { t } = useT();
   return (
     <m.li
       initial={{ opacity: 0 }}
@@ -210,7 +210,7 @@ function FilaParecido({
         <IconoBloque estado={parecido.estado} color={parecido.color} />
         <span className="parecido__nombre">{nombre}</span>
         <span className="parecido__distancia cifras">
-          <span className="edicion__solo-lectores">distancia </span>
+          <span className="edicion__solo-lectores">{t("parecidos.distancia")} </span>
           {formatoDistancia(parecido.distancia)}
         </span>
       </button>

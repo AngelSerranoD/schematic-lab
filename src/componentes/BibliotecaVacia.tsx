@@ -2,6 +2,7 @@
 // Ver LICENSE y NOTICE.
 
 import { useBiblioteca } from "../estado/biblioteca";
+import { useT } from "../i18n";
 import icono from "../assets/icono-64.png";
 import "./BibliotecaVacia.css";
 
@@ -12,16 +13,16 @@ import "./BibliotecaVacia.css";
  */
 export function BibliotecaVacia({ soltando }: { soltando: boolean }) {
   const elegirEImportar = useBiblioteca((s) => s.elegirEImportar);
+  const { t } = useT();
 
   return (
     <div className="vacia" data-soltando={soltando || undefined}>
       <img className="vacia__icono" src={icono} alt="" width={64} height={64} />
       <h2 className="vacia__titulo rotulo" aria-live="polite">
-        {soltando ? "Suelta para importar" : "Suelta aquí tus schematics"}
+        {soltando ? t("soltar.soltarParaImportar") : t("vacia.titulo")}
       </h2>
       <p className="vacia__texto">
-        Arrastra a la ventana archivos .litematic, .schem, .schematic o .nbt, varios a la vez si
-        quieres, o elígelos desde el disco.
+        {t("vacia.texto")}
       </p>
       <button
         type="button"
@@ -29,8 +30,8 @@ export function BibliotecaVacia({ soltando }: { soltando: boolean }) {
         aria-keyshortcuts="Control+O"
         onClick={() => void elegirEImportar()}
       >
-        Elegir archivos
-        <kbd>Ctrl O</kbd>
+        {t("vacia.elegir")}
+        <kbd>{t("teclas.ctrl")} O</kbd>
       </button>
     </div>
   );
