@@ -71,7 +71,28 @@ japoneses.
   en cada clave (lo comprueba `src/i18n/i18n.test.ts`).
 - No se traducen: «Schematic Lab», los nombres propios de formato
   («Litematica», «Sponge», «MCEdit»; «Estructura» sí), los ids `minecraft:…`
-  ni el detalle técnico de los errores del núcleo (tarea 21).
+  ni el detalle técnico de los errores del núcleo (ver abajo).
+
+## Errores del núcleo (Rust)
+
+Los errores de los comandos llegan como `{ tipo, mensaje, clave, args }`
+(`src-tauri/src/error.rs`). `mensaje` es el texto en español, de respaldo;
+`clave` y `args` son lo que se traduce, en `normalizarError`
+(`src/api/llamar.ts`):
+
+- Si la clave no está en el catálogo, se enseña `mensaje` tal cual.
+- Los args que acaban en `Clave` son claves: `accionClave` se traduce (con
+  todos los args, por si lleva `{nombre}`) y entra como `{accion}`. Así se
+  montan `error.io` («No se ha podido {accion}: {motivo}.»),
+  `error.miniaturaInvalida` y `error.edicionInvalida.estado`.
+- `detalle` es texto técnico del parser, solo en español: con el idioma en
+  español se usa `<clave>.conDetalle`; en los demás, la clave sin detalle.
+- Familias de claves: `error.<tipo>` (o `error.<tipo>.<caso>` para los de
+  texto libre, construidos con `Mensaje::new(clave, texto).arg(…)`),
+  `accion.*` (qué se intentaba hacer), `io.*` (motivo de E/S),
+  `motivoEstado.*` y `motivoMiniatura.*`.
+- `src/api/llamar.test.ts` comprueba que toda clave de esas familias escrita
+  en el código de Rust está en el catálogo.
 
 ## Plurales
 

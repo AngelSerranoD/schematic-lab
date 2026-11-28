@@ -10,7 +10,7 @@ use std::path::Path;
 use std::time::Duration;
 
 use super::MAX_BYTES_IMPORTAR;
-use crate::error::ErrorApp;
+use crate::error::{ErrorApp, Mensaje};
 
 /// Lee el archivo que se va a importar sin pasar de [`MAX_BYTES_IMPORTAR`]:
 /// mira el tamaño antes de leer y, por si crece mientras tanto, no lee más
@@ -18,7 +18,10 @@ use crate::error::ErrorApp;
 pub(super) fn leer_acotado(ruta: &Path, nombre_archivo: &str) -> Result<Vec<u8>, ErrorApp> {
     use std::io::Read;
 
-    let accion = || format!("leer «{nombre_archivo}»");
+    let accion = || {
+        Mensaje::new("accion.leerArchivo", format!("leer «{nombre_archivo}»"))
+            .arg("nombre", nombre_archivo)
+    };
     let demasiado_grande = || ErrorApp::DemasiadoGrande {
         archivo: nombre_archivo.to_string(),
         detalle: format!(
@@ -26,10 +29,10 @@ pub(super) fn leer_acotado(ruta: &Path, nombre_archivo: &str) -> Result<Vec<u8>,
             MAX_BYTES_IMPORTAR / (1024 * 1024)
         ),
     };
-    let archivo = fs::File::open(ruta).map_err(|e| ErrorApp::io(accion(), e))?;
+    let archivo = fs::File::open(ruta).map_err(|e| ErrorApp::io_con(accion(), e))?;
     let tamano = archivo
         .metadata()
-        .map_err(|e| ErrorApp::io(accion(), e))?
+        .map_err(|e| ErrorApp::io_con(accion(), e))?
         .len();
     if tamano > MAX_BYTES_IMPORTAR {
         return Err(demasiado_grande());
@@ -38,7 +41,7 @@ pub(super) fn leer_acotado(ruta: &Path, nombre_archivo: &str) -> Result<Vec<u8>,
     archivo
         .take(MAX_BYTES_IMPORTAR + 1)
         .read_to_end(&mut bytes)
-        .map_err(|e| ErrorApp::io(accion(), e))?;
+        .map_err(|e| ErrorApp::io_con(accion(), e))?;
     if bytes.len() as u64 > MAX_BYTES_IMPORTAR {
         return Err(demasiado_grande());
     }

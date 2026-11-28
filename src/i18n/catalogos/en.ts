@@ -5,6 +5,23 @@ import type { Catalogo } from "../es";
 
 /** Inglés. Tiene que traer todas las claves de `es` (lo exige el tipo). */
 export const en: Catalogo = {
+  // ── accion ──
+  "accion.archivarVersion": "save the previous version to the history",
+  "accion.comprobarArchivos": "check the files of “{nombre}”",
+  "accion.copiarABiblioteca": "copy the file to the library",
+  "accion.crearCacheTexturas": "create the texture cache",
+  "accion.crearCarpetaAjustes": "create the settings folder",
+  "accion.crearCarpetaBiblioteca": "create the library folder",
+  "accion.exportarSchematic": "export the schematic",
+  "accion.guardarAjustes": "save the settings",
+  "accion.guardarArchivo": "save the file",
+  "accion.guardarAtlas": "save the atlas",
+  "accion.guardarEnBiblioteca": "save the file to the library",
+  "accion.guardarMiniatura": "save the thumbnail",
+  "accion.guardarSchematic": "save the schematic",
+  "accion.leerArchivo": "read “{nombre}”",
+  "accion.leerJar": "read the Minecraft jar",
+
   // ── ajustes ──
   "ajustes.atajos": "{abrir} opens · {cerrar} closes",
   "ajustes.atlas.comprobando": "Checking textures…",
@@ -174,7 +191,42 @@ export const en: Catalogo = {
   "elemento.renombrar.campo": "New schematic name",
 
   // ── error ──
+  "error.archivoCorrupto": "The file “{archivo}” is damaged or incomplete.",
+  "error.archivoCorrupto.conDetalle": "The file “{archivo}” is damaged or incomplete: {detalle}.",
+  "error.archivoPerdido": "The file of “{nombre}” is missing from the library; it may have been deleted by hand.",
+  "error.baseDatos": "The library database failed.",
+  "error.carpetaMinecraft.noExiste": "The folder “{ruta}” does not exist.",
+  "error.carpetaMinecraft.relativa": "The Minecraft folder must be a full path (“{ruta}”).",
+  "error.carpetaMinecraft.sinVersions": "There is no “versions” folder in “{ruta}”: it does not look like a Minecraft installation (.minecraft).",
+  "error.demasiadoGrande": "The file “{archivo}” is too large.",
+  "error.demasiadoGrande.conDetalle": "The file “{archivo}” is too large: {detalle}.",
+  "error.edicionInvalida.bloquesLlamada": "At most {max} blocks per call.",
+  "error.edicionInvalida.cambios": "Too many changes at once (the maximum is {max}).",
+  "error.edicionInvalida.estado": "The block “{bloque}” is not a valid block state: {motivo}.",
+  "error.edicionInvalida.familia": "“{familia}” is not a valid family name.",
+  "error.edicionInvalida.familiaNoExiste": "There is no block family called “{familia}”.",
+  "error.edicionInvalida.fueraRegion": "The position ({x}, {y}, {z}) is outside the region “{region}”.",
+  "error.edicionInvalida.litematic": "It cannot be saved as .litematic.",
+  "error.edicionInvalida.litematic.conDetalle": "It cannot be saved as .litematic: {detalle}.",
+  "error.edicionInvalida.origenes": "Too many source states (maximum {max}).",
+  "error.edicionInvalida.reemplazos": "Too many replacements at once (the maximum is {max}).",
+  "error.edicionInvalida.rutas": "Too many files at once (maximum {max}).",
+  "error.formatoDesconocido": "The file “{archivo}” is not a schematic that can be opened (.litematic, .schem, .schematic or .nbt).",
   "error.inesperado": "Unexpected error.",
+  "error.interno": "Internal application error.",
+  "error.io": "Could not {accion}: {motivo}.",
+  "error.miniaturaInvalida": "The thumbnail is not valid: {motivo}.",
+  "error.noEncontrado": "That schematic is not in the library.",
+  "error.nombreInvalido.dentroBiblioteca": "You cannot export into the library folder; choose another folder.",
+  "error.nombreInvalido.destinoLitematic": "You can only export to a .litematic file with its full path.",
+  "error.nombreInvalido.destinoTexto": "You can only save to a .csv or .txt file with its full path.",
+  "error.nombreInvalido.item": "The item must have between 1 and {max} characters.",
+  "error.nombreInvalido.largo": "The name cannot be longer than {max} characters.",
+  "error.nombreInvalido.vacio": "The name cannot be empty.",
+  "error.papelera": "Could not move “{nombre}” to the Recycle Bin.",
+  "error.regionNoEncontrada": "The schematic has no region called “{nombre}”.",
+  "error.versionBiblioteca": "The library was created by a newer version of Schematic Lab; update the app.",
+  "error.versionNoEncontrada": "That version is no longer in the schematic history.",
 
   // ── exportar ──
   "exportar.boton": "Export…",
@@ -226,6 +278,15 @@ export const en: Catalogo = {
   "idioma.cambiar": "Change language",
   "idioma.sistema": "System ({idioma})",
   "idioma.titulo": "Language",
+
+  // ── io ──
+  "io.discoLleno": "the disk is full",
+  "io.esCarpeta": "it is a folder, not a file",
+  "io.noExiste": "it does not exist",
+  "io.nombreNoValido": "the name is not valid",
+  "io.otro": "file system error",
+  "io.sinPermiso": "permission denied",
+  "io.yaExiste": "it already exists",
 
   // ── lista ──
   "lista.bloques": "Blocks",
@@ -302,6 +363,26 @@ export const en: Catalogo = {
   "modo.modificar": "Edit",
   "modo.titulo": "Viewer mode (M)",
   "modo.visualizar": "View",
+
+  // ── motivoEstado ──
+  "motivoEstado.corchetes": "it has extra brackets",
+  "motivoEstado.largo": "it is longer than {max} characters",
+  "motivoEstado.namespace": "the namespace is not valid",
+  "motivoEstado.nombre": "the name is not valid",
+  "motivoEstado.propiedad": "a property is misspelled",
+  "motivoEstado.propiedadesSinCorchetes": "properties go inside brackets",
+  "motivoEstado.repetida": "a property is repeated",
+  "motivoEstado.sinNombre": "the name is missing",
+  "motivoEstado.vacio": "it is empty",
+
+  // ── motivoMiniatura ──
+  "motivoMiniatura.claveTexturas": "the texture key is not valid",
+  "motivoMiniatura.danada": "the PNG is damaged",
+  "motivoMiniatura.lado": "it must be square, 64 to 1024 pixels per side",
+  "motivoMiniatura.noPng": "it is not a PNG",
+  "motivoMiniatura.pesada": "the image is too large",
+  "motivoMiniatura.sinClave": "the texture key is missing",
+  "motivoMiniatura.sinImagen": "the image did not arrive",
 
   // ── parecidos ──
   "parecidos.buscando": "Looking for similar blocks…",

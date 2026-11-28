@@ -12,7 +12,7 @@ use tauri::{AppHandle, Manager, State, WebviewWindow};
 
 use super::{en_segundo_plano, pedir_destino};
 use crate::biblioteca::Biblioteca;
-use crate::error::ErrorApp;
+use crate::error::{ErrorApp, Mensaje};
 use crate::materiales::{self, ListaMateriales, Opciones};
 use crate::texturas::GestorTexturas;
 
@@ -82,11 +82,13 @@ pub fn escribir_texto(ruta: &Path, contenido: &str) -> Result<(), ErrorApp> {
         .and_then(|e| e.to_str())
         .map(str::to_ascii_lowercase);
     if !ruta.is_absolute() || !ext.is_some_and(|e| EXTENSIONES_TEXTO.contains(&e.as_str())) {
-        return Err(ErrorApp::NombreInvalido(
-            "Solo se puede guardar en un archivo .csv o .txt con la ruta completa.".into(),
-        ));
+        return Err(ErrorApp::NombreInvalido(Mensaje::new(
+            "error.nombreInvalido.destinoTexto",
+            "Solo se puede guardar en un archivo .csv o .txt con la ruta completa.",
+        )));
     }
-    fs::write(ruta, contenido).map_err(|e| ErrorApp::io("guardar el archivo", e))
+    fs::write(ruta, contenido)
+        .map_err(|e| ErrorApp::io("accion.guardarArchivo", "guardar el archivo", e))
 }
 
 /// Pide dónde guardar la lista de materiales y escribe el CSV. `false` si el
@@ -101,13 +103,7 @@ pub async fn guardar_csv(
     filtro: String,
 ) -> Result<bool, ErrorApp> {
     en_segundo_plano(move || {
-        let Some(ruta) = pedir_destino(
-            &ventana,
-            &titulo,
-            &nombre,
-            &filtro,
-            "csv",
-        ) else {
+        let Some(ruta) = pedir_destino(&ventana, &titulo, &nombre, &filtro, "csv") else {
             return Ok(false);
         };
         escribir_texto(&ruta, &contenido).map(|()| true)

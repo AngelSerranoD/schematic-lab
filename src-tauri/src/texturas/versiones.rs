@@ -7,6 +7,7 @@ use std::fs;
 use std::io::{Read, Seek};
 use std::path::{Path, PathBuf};
 
+use crate::error::Mensaje;
 use serde::Serialize;
 use serde_json::Value;
 
@@ -50,20 +51,28 @@ pub fn carpetas_por_defecto() -> Vec<PathBuf> {
 }
 
 /// Comprueba que `ruta` sirve como carpeta `.minecraft`: absoluta, que
-/// existe y que tiene `versions/`. El error va en español, listo para enseñar.
-pub fn validar_carpeta(ruta: &Path) -> Result<(), String> {
+/// existe y que tiene `versions/`. El error va listo para enseñar (con clave).
+pub fn validar_carpeta(ruta: &Path) -> Result<(), Mensaje> {
     let r = ruta.display();
+    let error = |clave, texto: String| Mensaje::new(clave, texto).arg("ruta", &r);
     if !ruta.is_absolute() {
-        return Err(format!(
-            "La carpeta de Minecraft tiene que ser una ruta completa («{r}»)."
+        return Err(error(
+            "error.carpetaMinecraft.relativa",
+            format!("La carpeta de Minecraft tiene que ser una ruta completa («{r}»)."),
         ));
     }
     if !ruta.is_dir() {
-        return Err(format!("La carpeta «{r}» no existe."));
+        return Err(error(
+            "error.carpetaMinecraft.noExiste",
+            format!("La carpeta «{r}» no existe."),
+        ));
     }
     if !ruta.join("versions").is_dir() {
-        return Err(format!(
-            "En «{r}» no hay carpeta «versions»: no parece una instalación de Minecraft (.minecraft)."
+        return Err(error(
+            "error.carpetaMinecraft.sinVersions",
+            format!(
+                "En «{r}» no hay carpeta «versions»: no parece una instalación de Minecraft (.minecraft)."
+            ),
         ));
     }
     Ok(())

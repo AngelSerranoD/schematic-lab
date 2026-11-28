@@ -15,7 +15,7 @@ use super::archivos::{id_valido, reemplazar};
 use super::{
     Biblioteca, Entrada, LADO_MINIATURA, MAX_BYTES_MINIATURA, MAX_CLAVE_TEXTURAS, ahora_ms, existe,
 };
-use crate::error::ErrorApp;
+use crate::error::{ErrorApp, Mensaje};
 
 /// `<dir>/<id>.miniatura.png`. La extensión de las copias nunca lleva puntos,
 /// así que no puede chocar con el archivo del schematic.
@@ -29,9 +29,10 @@ fn validar_clave_texturas(clave: &str) -> Result<(), ErrorApp> {
         || clave.len() > MAX_CLAVE_TEXTURAS
         || !clave.chars().all(|c| c.is_ascii_graphic())
     {
-        return Err(ErrorApp::MiniaturaInvalida(
-            "la clave de texturas no es válida".into(),
-        ));
+        return Err(ErrorApp::MiniaturaInvalida(Mensaje::new(
+            "motivoMiniatura.claveTexturas",
+            "la clave de texturas no es válida",
+        )));
     }
     Ok(())
 }
@@ -39,33 +40,35 @@ fn validar_clave_texturas(clave: &str) -> Result<(), ErrorApp> {
 /// Comprueba que `bytes` sea un PNG entero, cuadrado y de un tamaño razonable.
 pub fn validar_png(bytes: &[u8]) -> Result<(), ErrorApp> {
     const FIRMA: [u8; 8] = [0x89, b'P', b'N', b'G', 0x0d, 0x0a, 0x1a, 0x0a];
-    let invalida = |m: &str| ErrorApp::MiniaturaInvalida(m.into());
+    let invalida =
+        |clave: &'static str, m: &str| ErrorApp::MiniaturaInvalida(Mensaje::new(clave, m));
     if bytes.len() > MAX_BYTES_MINIATURA {
-        return Err(invalida("pasa de 4 MiB"));
+        return Err(invalida("motivoMiniatura.pesada", "pasa de 4 MiB"));
     }
     if !bytes.starts_with(&FIRMA) {
-        return Err(invalida("no es un PNG"));
+        return Err(invalida("motivoMiniatura.noPng", "no es un PNG"));
     }
     let mut lector = png::Decoder::new(io::Cursor::new(bytes))
         .read_info()
-        .map_err(|_| invalida("el PNG está dañado"))?;
+        .map_err(|_| invalida("motivoMiniatura.danada", "el PNG está dañado"))?;
     let (ancho, alto) = {
         let info = lector.info();
         (info.width, info.height)
     };
     if ancho != alto || !LADO_MINIATURA.contains(&ancho) {
         return Err(invalida(
+            "motivoMiniatura.lado",
             "tiene que ser cuadrada, de 64 a 1024 píxeles de lado",
         ));
     }
     // Se decodifica entera: así no pasa un PNG cortado o con datos basura.
     let tamano = lector
         .output_buffer_size()
-        .ok_or_else(|| invalida("el PNG está dañado"))?;
+        .ok_or_else(|| invalida("motivoMiniatura.danada", "el PNG está dañado"))?;
     let mut buf = vec![0; tamano];
     lector
         .next_frame(&mut buf)
-        .map_err(|_| invalida("el PNG está dañado"))?;
+        .map_err(|_| invalida("motivoMiniatura.danada", "el PNG está dañado"))?;
     Ok(())
 }
 
@@ -96,11 +99,19 @@ impl Biblioteca {
         let tmp = self.dir.join(format!("{id}.miniatura.png.tmp"));
         if let Err(e) = fs::write(&tmp, png) {
             let _ = fs::remove_file(&tmp);
-            return Err(ErrorApp::io("guardar la miniatura", e));
+            return Err(ErrorApp::io(
+                "accion.guardarMiniatura",
+                "guardar la miniatura",
+                e,
+            ));
         }
         if let Err(e) = reemplazar(&tmp, &destino) {
             let _ = fs::remove_file(&tmp);
-            return Err(ErrorApp::io("guardar la miniatura", e));
+            return Err(ErrorApp::io(
+                "accion.guardarMiniatura",
+                "guardar la miniatura",
+                e,
+            ));
         }
         let cambiadas = self.conexion().execute(
             "UPDATE schematics SET miniatura_fecha = ?1, miniatura_texturas = ?2 WHERE id = ?3",

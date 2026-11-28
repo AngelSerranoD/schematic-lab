@@ -7,6 +7,23 @@
  * `{var}` se sustituye y los plurales van en `x.one` / `x.other`.
  */
 export const es = {
+  // ── accion ──
+  "accion.archivarVersion": "guardar la versión anterior en el historial",
+  "accion.comprobarArchivos": "comprobar los archivos de «{nombre}»",
+  "accion.copiarABiblioteca": "copiar el archivo a la biblioteca",
+  "accion.crearCacheTexturas": "crear la caché de texturas",
+  "accion.crearCarpetaAjustes": "crear la carpeta de ajustes",
+  "accion.crearCarpetaBiblioteca": "crear la carpeta de la biblioteca",
+  "accion.exportarSchematic": "exportar el schematic",
+  "accion.guardarAjustes": "guardar los ajustes",
+  "accion.guardarArchivo": "guardar el archivo",
+  "accion.guardarAtlas": "guardar el atlas",
+  "accion.guardarEnBiblioteca": "guardar el archivo en la biblioteca",
+  "accion.guardarMiniatura": "guardar la miniatura",
+  "accion.guardarSchematic": "guardar el schematic",
+  "accion.leerArchivo": "leer «{nombre}»",
+  "accion.leerJar": "leer el jar de Minecraft",
+
   // ── ajustes ──
   "ajustes.atajos": "{abrir} abre · {cerrar} cierra",
   "ajustes.atlas.comprobando": "Comprobando las texturas…",
@@ -176,7 +193,42 @@ export const es = {
   "elemento.renombrar.campo": "Nuevo nombre del schematic",
 
   // ── error ──
+  "error.archivoCorrupto": "El archivo «{archivo}» está dañado o incompleto.",
+  "error.archivoCorrupto.conDetalle": "El archivo «{archivo}» está dañado o incompleto: {detalle}.",
+  "error.archivoPerdido": "No se encuentra el archivo de «{nombre}» dentro de la biblioteca; puede que se haya borrado a mano.",
+  "error.baseDatos": "Ha fallado la base de datos de la biblioteca.",
+  "error.carpetaMinecraft.noExiste": "La carpeta «{ruta}» no existe.",
+  "error.carpetaMinecraft.relativa": "La carpeta de Minecraft tiene que ser una ruta completa («{ruta}»).",
+  "error.carpetaMinecraft.sinVersions": "En «{ruta}» no hay carpeta «versions»: no parece una instalación de Minecraft (.minecraft).",
+  "error.demasiadoGrande": "El archivo «{archivo}» es demasiado grande.",
+  "error.demasiadoGrande.conDetalle": "El archivo «{archivo}» es demasiado grande: {detalle}.",
+  "error.edicionInvalida.bloquesLlamada": "Como mucho {max} bloques por llamada.",
+  "error.edicionInvalida.cambios": "Son demasiados cambios de una vez (el máximo es {max}).",
+  "error.edicionInvalida.estado": "El bloque «{bloque}» no es un block state válido: {motivo}.",
+  "error.edicionInvalida.familia": "«{familia}» no es un nombre de familia válido.",
+  "error.edicionInvalida.familiaNoExiste": "No hay ninguna familia de bloques llamada «{familia}».",
+  "error.edicionInvalida.fueraRegion": "La posición ({x}, {y}, {z}) está fuera de la región «{region}».",
+  "error.edicionInvalida.litematic": "No se puede guardar como .litematic.",
+  "error.edicionInvalida.litematic.conDetalle": "No se puede guardar como .litematic: {detalle}.",
+  "error.edicionInvalida.origenes": "Son demasiados estados de origen (máximo {max}).",
+  "error.edicionInvalida.reemplazos": "Son demasiados reemplazos de una vez (el máximo es {max}).",
+  "error.edicionInvalida.rutas": "Son demasiados archivos de golpe (máximo {max}).",
+  "error.formatoDesconocido": "El archivo «{archivo}» no es un schematic que se pueda abrir (.litematic, .schem, .schematic o .nbt).",
   "error.inesperado": "Error inesperado.",
+  "error.interno": "Error interno de la aplicación.",
+  "error.io": "No se ha podido {accion}: {motivo}.",
+  "error.miniaturaInvalida": "La miniatura no es válida: {motivo}.",
+  "error.noEncontrado": "Ese schematic no está en la biblioteca.",
+  "error.nombreInvalido.dentroBiblioteca": "No se puede exportar dentro de la carpeta de la biblioteca; elige otra carpeta.",
+  "error.nombreInvalido.destinoLitematic": "Solo se puede exportar a un archivo .litematic con la ruta completa.",
+  "error.nombreInvalido.destinoTexto": "Solo se puede guardar en un archivo .csv o .txt con la ruta completa.",
+  "error.nombreInvalido.item": "El ítem tiene que tener entre 1 y {max} caracteres.",
+  "error.nombreInvalido.largo": "El nombre no puede pasar de {max} caracteres.",
+  "error.nombreInvalido.vacio": "El nombre no puede estar vacío.",
+  "error.papelera": "No se ha podido mover «{nombre}» a la Papelera.",
+  "error.regionNoEncontrada": "El schematic no tiene ninguna región llamada «{nombre}».",
+  "error.versionBiblioteca": "La biblioteca la creó una versión más nueva de Schematic Lab; actualiza la aplicación.",
+  "error.versionNoEncontrada": "Esa versión ya no está en el historial del schematic.",
 
   // ── exportar ──
   "exportar.boton": "Exportar…",
@@ -228,6 +280,15 @@ export const es = {
   "idioma.cambiar": "Cambiar idioma",
   "idioma.sistema": "Sistema ({idioma})",
   "idioma.titulo": "Idioma",
+
+  // ── io ──
+  "io.discoLleno": "el disco está lleno",
+  "io.esCarpeta": "es una carpeta, no un archivo",
+  "io.noExiste": "no existe",
+  "io.nombreNoValido": "el nombre no es válido",
+  "io.otro": "error del sistema de archivos",
+  "io.sinPermiso": "no hay permiso",
+  "io.yaExiste": "ya existe",
 
   // ── lista ──
   "lista.bloques": "Bloques",
@@ -304,6 +365,26 @@ export const es = {
   "modo.modificar": "Modificar",
   "modo.titulo": "Modo del visor (M)",
   "modo.visualizar": "Visualizar",
+
+  // ── motivoEstado ──
+  "motivoEstado.corchetes": "tiene corchetes de más",
+  "motivoEstado.largo": "pasa de {max} caracteres",
+  "motivoEstado.namespace": "el namespace no es válido",
+  "motivoEstado.nombre": "el nombre no es válido",
+  "motivoEstado.propiedad": "tiene una propiedad mal escrita",
+  "motivoEstado.propiedadesSinCorchetes": "las propiedades van entre corchetes",
+  "motivoEstado.repetida": "repite una propiedad",
+  "motivoEstado.sinNombre": "falta el nombre",
+  "motivoEstado.vacio": "está vacío",
+
+  // ── motivoMiniatura ──
+  "motivoMiniatura.claveTexturas": "la clave de texturas no es válida",
+  "motivoMiniatura.danada": "el PNG está dañado",
+  "motivoMiniatura.lado": "tiene que ser cuadrada, de 64 a 1024 píxeles de lado",
+  "motivoMiniatura.noPng": "no es un PNG",
+  "motivoMiniatura.pesada": "la imagen es demasiado grande",
+  "motivoMiniatura.sinClave": "falta la clave de texturas",
+  "motivoMiniatura.sinImagen": "no ha llegado la imagen",
 
   // ── parecidos ──
   "parecidos.buscando": "Buscando bloques parecidos…",

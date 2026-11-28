@@ -13,7 +13,7 @@ use std::collections::HashMap;
 
 use serde::{Deserialize, Serialize};
 
-use crate::error::ErrorApp;
+use crate::error::{ErrorApp, Mensaje};
 use crate::schematic::{Region, Schematic, normalizar_estado};
 
 /// Máximo de cambios puntuales en una sola llamada.
@@ -52,28 +52,39 @@ pub struct Reemplazo {
 /// namespace y la ruta como los identificadores de Minecraft (minúsculas,
 /// cifras, `_`, `-`, `.` y `/` en la ruta) y propiedades sin repetir.
 pub fn validar_estado(texto: &str) -> Result<String, ErrorApp> {
-    let invalido = |motivo: &str| {
+    // `motivo` va con su clave (`motivoEstado.*`), que el frontend traduce.
+    let invalido = |motivo_clave: &'static str, motivo: &str| {
         let mostrado: String = texto.trim().chars().take(80).collect();
-        ErrorApp::EdicionInvalida(format!(
-            "El bloque «{mostrado}» no es un block state válido: {motivo}."
-        ))
+        ErrorApp::EdicionInvalida(
+            Mensaje::new(
+                "error.edicionInvalida.estado",
+                format!("El bloque «{mostrado}» no es un block state válido: {motivo}."),
+            )
+            .arg("bloque", mostrado)
+            .arg("motivoClave", motivo_clave)
+            .arg("max", MAX_LONGITUD_ESTADO),
+        )
     };
     let texto = texto.trim();
     if texto.is_empty() {
-        return Err(invalido("está vacío"));
+        return Err(invalido("motivoEstado.vacio", "está vacío"));
     }
     if texto.len() > MAX_LONGITUD_ESTADO {
-        return Err(invalido(&format!(
-            "pasa de {MAX_LONGITUD_ESTADO} caracteres"
-        )));
+        return Err(invalido(
+            "motivoEstado.largo",
+            &format!("pasa de {MAX_LONGITUD_ESTADO} caracteres"),
+        ));
     }
     if texto.matches('[').count() > 1 || texto.matches(']').count() > 1 {
-        return Err(invalido("tiene corchetes de más"));
+        return Err(invalido("motivoEstado.corchetes", "tiene corchetes de más"));
     }
     if let Some((_, resto)) = texto.split_once('[')
         && (!resto.ends_with(']') || resto.len() < 2)
     {
-        return Err(invalido("las propiedades van entre corchetes"));
+        return Err(invalido(
+            "motivoEstado.propiedadesSinCorchetes",
+            "las propiedades van entre corchetes",
+        ));
     }
     let estado = normalizar_estado(texto);
     let (nombre, props) = match estado.split_once('[') {
@@ -81,14 +92,17 @@ pub fn validar_estado(texto: &str) -> Result<String, ErrorApp> {
         Some((n, resto)) => (n, Some(resto.strip_suffix(']').unwrap_or(resto))),
     };
     let Some((ns, ruta)) = nombre.split_once(':') else {
-        return Err(invalido("falta el nombre"));
+        return Err(invalido("motivoEstado.sinNombre", "falta el nombre"));
     };
     let ok_ns = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || "_-.".contains(c);
     if ns.is_empty() || !ns.chars().all(ok_ns) {
-        return Err(invalido("el namespace no es válido"));
+        return Err(invalido(
+            "motivoEstado.namespace",
+            "el namespace no es válido",
+        ));
     }
     if ruta.is_empty() || !ruta.chars().all(|c| ok_ns(c) || c == '/') {
-        return Err(invalido("el nombre no es válido"));
+        return Err(invalido("motivoEstado.nombre", "el nombre no es válido"));
     }
     if let Some(props) = props {
         let ok_prop = |s: &str| {
@@ -100,11 +114,14 @@ pub fn validar_estado(texto: &str) -> Result<String, ErrorApp> {
         for par in props.split(',') {
             let (k, v) = par.split_once('=').unwrap_or((par, ""));
             if !ok_prop(k) || !ok_prop(v) {
-                return Err(invalido("tiene una propiedad mal escrita"));
+                return Err(invalido(
+                    "motivoEstado.propiedad",
+                    "tiene una propiedad mal escrita",
+                ));
             }
             // Vienen ordenadas por clave: una repetida queda al lado.
             if anterior == Some(k) {
-                return Err(invalido("repite una propiedad"));
+                return Err(invalido("motivoEstado.repetida", "repite una propiedad"));
             }
             anterior = Some(k);
         }
@@ -135,14 +152,22 @@ pub fn aplicar(
     reemplazos: &[Reemplazo],
 ) -> Result<u64, ErrorApp> {
     if cambios.len() > MAX_CAMBIOS {
-        return Err(ErrorApp::EdicionInvalida(format!(
-            "Son demasiados cambios de una vez (el máximo es {MAX_CAMBIOS})."
-        )));
+        return Err(ErrorApp::EdicionInvalida(
+            Mensaje::new(
+                "error.edicionInvalida.cambios",
+                format!("Son demasiados cambios de una vez (el máximo es {MAX_CAMBIOS})."),
+            )
+            .arg("max", MAX_CAMBIOS),
+        ));
     }
     if reemplazos.len() > MAX_REEMPLAZOS {
-        return Err(ErrorApp::EdicionInvalida(format!(
-            "Son demasiados reemplazos de una vez (el máximo es {MAX_REEMPLAZOS})."
-        )));
+        return Err(ErrorApp::EdicionInvalida(
+            Mensaje::new(
+                "error.edicionInvalida.reemplazos",
+                format!("Son demasiados reemplazos de una vez (el máximo es {MAX_REEMPLAZOS})."),
+            )
+            .arg("max", MAX_REEMPLAZOS),
+        ));
     }
 
     // 1. Validación completa, sin tocar el schematic.
@@ -203,10 +228,19 @@ fn resolver_posicion(s: &Schematic, c: &Cambio) -> Result<(usize, usize), ErrorA
             nombre: c.region.clone(),
         });
     }
-    Err(ErrorApp::EdicionInvalida(format!(
-        "La posición ({}, {}, {}) está fuera de la región «{}».",
-        c.x, c.y, c.z, c.region
-    )))
+    Err(ErrorApp::EdicionInvalida(
+        Mensaje::new(
+            "error.edicionInvalida.fueraRegion",
+            format!(
+                "La posición ({}, {}, {}) está fuera de la región «{}».",
+                c.x, c.y, c.z, c.region
+            ),
+        )
+        .arg("x", c.x)
+        .arg("y", c.y)
+        .arg("z", c.z)
+        .arg("region", &c.region),
+    ))
 }
 
 /// Nombre sin propiedades de un block state.

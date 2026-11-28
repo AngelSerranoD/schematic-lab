@@ -227,13 +227,21 @@ impl GestorTexturas {
             versiones::validar_carpeta(Path::new(r)).map_err(ErrorApp::CarpetaMinecraft)?;
         }
         if let Some(dir) = self.ruta_ajustes.parent() {
-            fs::create_dir_all(dir).map_err(|e| ErrorApp::io("crear la carpeta de ajustes", e))?;
+            fs::create_dir_all(dir).map_err(|e| {
+                ErrorApp::io(
+                    "accion.crearCarpetaAjustes",
+                    "crear la carpeta de ajustes",
+                    e,
+                )
+            })?;
         }
         let json =
             serde_json::to_vec_pretty(&nuevos).map_err(|e| ErrorApp::Interno(e.to_string()))?;
         let tmp = self.ruta_ajustes.with_extension("json.tmp");
-        fs::write(&tmp, json).map_err(|e| ErrorApp::io("guardar los ajustes", e))?;
-        fs::rename(&tmp, &self.ruta_ajustes).map_err(|e| ErrorApp::io("guardar los ajustes", e))?;
+        fs::write(&tmp, json)
+            .map_err(|e| ErrorApp::io("accion.guardarAjustes", "guardar los ajustes", e))?;
+        fs::rename(&tmp, &self.ruta_ajustes)
+            .map_err(|e| ErrorApp::io("accion.guardarAjustes", "guardar los ajustes", e))?;
 
         let mismo_minecraft = self.ajustes().mismo_minecraft(&nuevos);
         if mismo_minecraft {
@@ -380,7 +388,7 @@ pub fn cargar_o_generar(dir_cache: &Path, v: &VersionMinecraft) -> Result<Activo
         detalle: Some(detalle),
     };
     let bytes_jar = fs::metadata(jar)
-        .map_err(|e| ErrorApp::io("leer el jar de Minecraft", e))?
+        .map_err(|e| ErrorApp::io("accion.leerJar", "leer el jar de Minecraft", e))?
         .len();
     let dir = dir_cache.join(carpeta_version(&v.id));
     let (ruta_png, ruta_json) = (dir.join("atlas.png"), dir.join("atlas.json"));
@@ -397,11 +405,14 @@ pub fn cargar_o_generar(dir_cache: &Path, v: &VersionMinecraft) -> Result<Activo
     }
 
     let (activo, _) = generar(jar, &v.id, bytes_jar).map_err(corrupto)?;
-    fs::create_dir_all(&dir).map_err(|e| ErrorApp::io("crear la caché de texturas", e))?;
+    fs::create_dir_all(&dir)
+        .map_err(|e| ErrorApp::io("accion.crearCacheTexturas", "crear la caché de texturas", e))?;
     // Primero el PNG y después el JSON: un JSON válido implica PNG completo.
-    escribir(&ruta_png, &activo.png).map_err(|e| ErrorApp::io("guardar el atlas", e))?;
+    escribir(&ruta_png, &activo.png)
+        .map_err(|e| ErrorApp::io("accion.guardarAtlas", "guardar el atlas", e))?;
     let json = serde_json::to_vec(&activo.meta).map_err(|e| ErrorApp::Interno(e.to_string()))?;
-    escribir(&ruta_json, &json).map_err(|e| ErrorApp::io("guardar el atlas", e))?;
+    escribir(&ruta_json, &json)
+        .map_err(|e| ErrorApp::io("accion.guardarAtlas", "guardar el atlas", e))?;
     Ok(activo)
 }
 

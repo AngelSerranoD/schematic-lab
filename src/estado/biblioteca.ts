@@ -151,7 +151,7 @@ let siguienteAviso = 1;
 function resumenImportacion(resultados: ResultadoImportacion[]): string {
   const nuevos = resultados.filter((r) => r.estado === "importado").length;
   const duplicados = resultados.filter((r) => r.estado === "duplicado").length;
-  const errores = resultados.flatMap((r) => (r.estado === "error" ? [r.error.mensaje] : []));
+  const errores = resultados.flatMap((r) => (r.estado === "error" ? [normalizarError(r.error).mensaje] : []));
   const partes: string[] = [];
   if (nuevos) partes.push(tn("biblioteca.importados", nuevos));
   if (duplicados) partes.push(tn("biblioteca.duplicados", duplicados));

@@ -12,7 +12,7 @@ use tauri::ipc::{InvokeBody, Request, Response};
 use super::en_segundo_plano;
 use super::texturas::preparar_en_fondo;
 use crate::biblioteca::{Biblioteca, Entrada};
-use crate::error::ErrorApp;
+use crate::error::{ErrorApp, Mensaje};
 use crate::malla::{self, BloqueSeleccionado, CacheVisor, FuenteTexturas, Mundo};
 use crate::texturas::GestorTexturas;
 
@@ -110,9 +110,10 @@ pub async fn guardar_miniatura(
     peticion: Request<'_>,
 ) -> Result<Entrada, ErrorApp> {
     let InvokeBody::Raw(png) = peticion.body() else {
-        return Err(ErrorApp::MiniaturaInvalida(
-            "no ha llegado la imagen".into(),
-        ));
+        return Err(ErrorApp::MiniaturaInvalida(Mensaje::new(
+            "motivoMiniatura.sinImagen",
+            "no ha llegado la imagen",
+        )));
     };
     let cabecera = |nombre: &str| {
         peticion
@@ -122,12 +123,17 @@ pub async fn guardar_miniatura(
             .map(str::to_owned)
     };
     let id = cabecera(CABECERA_ID).ok_or(ErrorApp::NoEncontrado)?;
-    let texturas = cabecera(CABECERA_TEXTURAS)
-        .ok_or_else(|| ErrorApp::MiniaturaInvalida("falta la clave de texturas".into()))?;
+    let texturas = cabecera(CABECERA_TEXTURAS).ok_or_else(|| {
+        ErrorApp::MiniaturaInvalida(Mensaje::new(
+            "motivoMiniatura.sinClave",
+            "falta la clave de texturas",
+        ))
+    })?;
     if png.len() > crate::biblioteca::MAX_BYTES_MINIATURA {
-        return Err(ErrorApp::MiniaturaInvalida(
-            "la imagen es demasiado grande".into(),
-        ));
+        return Err(ErrorApp::MiniaturaInvalida(Mensaje::new(
+            "motivoMiniatura.pesada",
+            "la imagen es demasiado grande",
+        )));
     }
     let png = png.clone();
     let b = biblioteca.inner().clone();

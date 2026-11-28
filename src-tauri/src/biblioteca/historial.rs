@@ -20,7 +20,7 @@ use serde::Serialize;
 use super::archivos::{id_valido, reemplazar};
 use super::{Biblioteca, Entrada, ahora_ms, es_violacion_unica, existe, sha256_hex};
 use crate::edicion::{self, Cambio, Reemplazo};
-use crate::error::ErrorApp;
+use crate::error::{ErrorApp, Mensaje};
 use crate::schematic::{
     self, Formato, OpcionesLitematic, Schematic, VERSION_DATOS_POR_DEFECTO, escribir_litematic,
 };
@@ -183,9 +183,10 @@ pub fn validar_destino_litematic(ruta: &Path) -> Result<(), ErrorApp> {
         .and_then(|e| e.to_str())
         .map(str::to_ascii_lowercase);
     if !ruta.is_absolute() || ext.as_deref() != Some("litematic") || ruta.file_name().is_none() {
-        return Err(ErrorApp::NombreInvalido(
-            "Solo se puede exportar a un archivo .litematic con la ruta completa.".into(),
-        ));
+        return Err(ErrorApp::NombreInvalido(Mensaje::new(
+            "error.nombreInvalido.destinoLitematic",
+            "Solo se puede exportar a un archivo .litematic con la ruta completa.",
+        )));
     }
     Ok(())
 }
@@ -312,7 +313,7 @@ impl Biblioteca {
         let mut nombre_tmp = destino.file_name().unwrap_or_default().to_os_string();
         nombre_tmp.push(".tmp");
         let tmp = destino.with_file_name(nombre_tmp);
-        let guardar = |e| ErrorApp::io("exportar el schematic", e);
+        let guardar = |e| ErrorApp::io("accion.exportarSchematic", "exportar el schematic", e);
         escribir_sincronizado(&tmp, &datos).map_err(guardar)?;
         reemplazar(&tmp, destino).map_err(|e| {
             let _ = fs::remove_file(&tmp);
@@ -328,10 +329,10 @@ impl Biblioteca {
             return Ok(());
         };
         if fs::canonicalize(padre).is_ok_and(|p| p.starts_with(&carpeta)) {
-            return Err(ErrorApp::NombreInvalido(
-                "No se puede exportar dentro de la carpeta de la biblioteca; elige otra carpeta."
-                    .into(),
-            ));
+            return Err(ErrorApp::NombreInvalido(Mensaje::new(
+                "error.nombreInvalido.dentroBiblioteca",
+                "No se puede exportar dentro de la carpeta de la biblioteca; elige otra carpeta.",
+            )));
         }
         Ok(())
     }
@@ -373,8 +374,14 @@ impl Biblioteca {
         if !id_valido(id) {
             return Err(ErrorApp::NoEncontrado);
         }
-        let guardar = |e| ErrorApp::io("guardar el schematic", e);
-        let archivar = |e| ErrorApp::io("guardar la versión anterior en el historial", e);
+        let guardar = |e| ErrorApp::io("accion.guardarSchematic", "guardar el schematic", e);
+        let archivar = |e| {
+            ErrorApp::io(
+                "accion.archivarVersion",
+                "guardar la versión anterior en el historial",
+                e,
+            )
+        };
 
         let tmp = self.dir.join(format!("{id}.edicion.tmp"));
         escribir_sincronizado(&tmp, nuevos).map_err(guardar)?;

@@ -11,7 +11,7 @@ use tauri::{AppHandle, Manager, State};
 
 use super::en_segundo_plano;
 use crate::biblioteca::{Biblioteca, Detalle, Entrada, Importacion};
-use crate::error::ErrorApp;
+use crate::error::{ErrorApp, Mensaje};
 use crate::malla::CacheVisor;
 
 /// Resultado de importar un archivo. El fallo de uno no aborta los demás.
@@ -48,9 +48,13 @@ pub const MAX_RUTAS_IMPORTAR: usize = 1000;
 /// Error de entrada si se pasan demasiadas rutas de golpe.
 fn comprobar_rutas(rutas: &[String]) -> Result<(), ErrorApp> {
     if rutas.len() > MAX_RUTAS_IMPORTAR {
-        return Err(ErrorApp::EdicionInvalida(format!(
-            "Son demasiados archivos de golpe (máximo {MAX_RUTAS_IMPORTAR})."
-        )));
+        return Err(ErrorApp::EdicionInvalida(
+            Mensaje::new(
+                "error.edicionInvalida.rutas",
+                format!("Son demasiados archivos de golpe (máximo {MAX_RUTAS_IMPORTAR})."),
+            )
+            .arg("max", MAX_RUTAS_IMPORTAR),
+        ));
     }
     Ok(())
 }
@@ -58,13 +62,12 @@ fn comprobar_rutas(rutas: &[String]) -> Result<(), ErrorApp> {
 /// Importa varios archivos; devuelve un resultado por ruta, en el mismo orden.
 #[tauri::command]
 pub async fn importar(app: AppHandle, rutas: Vec<String>) -> Vec<ResultadoImportacion> {
-    if let Err(e) = comprobar_rutas(&rutas) {
-        let texto = e.to_string();
+    if let Err(ErrorApp::EdicionInvalida(m)) = comprobar_rutas(&rutas) {
         return rutas
             .into_iter()
             .map(|ruta| ResultadoImportacion::Error {
                 ruta,
-                error: ErrorApp::EdicionInvalida(texto.clone()),
+                error: ErrorApp::EdicionInvalida(m.clone()),
             })
             .collect();
     }

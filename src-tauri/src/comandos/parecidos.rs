@@ -10,7 +10,7 @@ use tauri::State;
 use super::en_segundo_plano;
 use crate::biblioteca::Biblioteca;
 use crate::edicion::{Reemplazo, validar_estado};
-use crate::error::ErrorApp;
+use crate::error::{ErrorApp, Mensaje};
 use crate::parecidos::{
     CacheCatalogo, Catalogo, EstadoPresente, FamiliaBloque, FamiliaParecida, Parecido,
     miembros_en_schematic,
@@ -45,9 +45,13 @@ pub fn validar_familia(familia: &str) -> Result<String, ErrorApp> {
     let ok = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || "_-.:/".contains(c);
     if f.is_empty() || f.len() > MAX_LONGITUD_FAMILIA || !f.chars().all(ok) {
         let mostrado: String = f.chars().take(80).collect();
-        return Err(ErrorApp::EdicionInvalida(format!(
-            "«{mostrado}» no es un nombre de familia válido."
-        )));
+        return Err(ErrorApp::EdicionInvalida(
+            Mensaje::new(
+                "error.edicionInvalida.familia",
+                format!("«{mostrado}» no es un nombre de familia válido."),
+            )
+            .arg("familia", mostrado),
+        ));
     }
     Ok(f.to_string())
 }
@@ -139,9 +143,13 @@ pub async fn plan_familia(
         let destino = validar_familia(&familia_destino)?;
         let cat = catalogo(&g, &c);
         if !cat.familias().contains_key(&destino) {
-            return Err(ErrorApp::EdicionInvalida(format!(
-                "No hay ninguna familia de bloques llamada «{destino}»."
-            )));
+            return Err(ErrorApp::EdicionInvalida(
+                Mensaje::new(
+                    "error.edicionInvalida.familiaNoExiste",
+                    format!("No hay ninguna familia de bloques llamada «{destino}»."),
+                )
+                .arg("familia", &destino),
+            ));
         }
         let (_, schem) = b.cargar(&id)?;
         Ok(cat.plan_familia(&schem, &origen, &destino))
@@ -152,9 +160,13 @@ pub async fn plan_familia(
 /// Rechaza listas de estados de origen demasiado largas.
 fn comprobar_origenes(estados: &[String]) -> Result<(), ErrorApp> {
     if estados.len() > MAX_ESTADOS_ORIGEN {
-        return Err(ErrorApp::EdicionInvalida(format!(
-            "Son demasiados estados de origen (máximo {MAX_ESTADOS_ORIGEN})."
-        )));
+        return Err(ErrorApp::EdicionInvalida(
+            Mensaje::new(
+                "error.edicionInvalida.origenes",
+                format!("Son demasiados estados de origen (máximo {MAX_ESTADOS_ORIGEN})."),
+            )
+            .arg("max", MAX_ESTADOS_ORIGEN),
+        ));
     }
     Ok(())
 }

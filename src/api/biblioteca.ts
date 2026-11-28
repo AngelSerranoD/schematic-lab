@@ -73,10 +73,15 @@ type TipoError =
   | "versionNoEncontrada"
   | "interno";
 
-/** Error de los comandos de Rust; `mensaje` viene en español, listo para enseñar. */
+/**
+ * Error de los comandos de Rust. `mensaje` viene en español; `clave` y `args`
+ * permiten traducirlo (`normalizarError` deja en `mensaje` el texto traducido).
+ */
 export interface ErrorApp {
   tipo: TipoError;
   mensaje: string;
+  clave?: string;
+  args?: Record<string, string>;
 }
 
 /** Qué contar en la lista de materiales. */

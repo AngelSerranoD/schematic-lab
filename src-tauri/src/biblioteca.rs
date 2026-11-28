@@ -35,7 +35,7 @@ use rusqlite::{Connection, ErrorCode, OptionalExtension, Row, params};
 use serde::Serialize;
 use sha2::{Digest, Sha256};
 
-use crate::error::ErrorApp;
+use crate::error::{ErrorApp, Mensaje};
 use crate::schematic::{self, Dimensiones, Formato, Schematic};
 
 /// Versión del esquema de la base de datos (`PRAGMA user_version`).
@@ -174,8 +174,13 @@ impl Biblioteca {
         papelera: Box<dyn Papelera>,
     ) -> Result<Self, ErrorApp> {
         let dir = dir_datos.join(CARPETA_COPIAS);
-        fs::create_dir_all(&dir)
-            .map_err(|e| ErrorApp::io("crear la carpeta de la biblioteca", e))?;
+        fs::create_dir_all(&dir).map_err(|e| {
+            ErrorApp::io(
+                "accion.crearCarpetaBiblioteca",
+                "crear la carpeta de la biblioteca",
+                e,
+            )
+        })?;
         let mut conn = Connection::open(dir_datos.join("biblioteca.sqlite3"))?;
         conn.pragma_update(None, "journal_mode", "WAL")?;
         // Las claves ajenas van por conexión y SQLite las trae apagadas. Se
@@ -247,7 +252,11 @@ impl Biblioteca {
 
         if let Err(e) = fs::write(&ruta_tmp, &bytes) {
             let _ = fs::remove_file(&ruta_tmp);
-            return Err(ErrorApp::io("copiar el archivo a la biblioteca", e));
+            return Err(ErrorApp::io(
+                "accion.copiarABiblioteca",
+                "copiar el archivo a la biblioteca",
+                e,
+            ));
         }
 
         if let Err(e) = self.insertar(&entrada, &nombre_final, &hash) {
@@ -266,7 +275,11 @@ impl Biblioteca {
             let _ = self
                 .conexion()
                 .execute("DELETE FROM schematics WHERE id = ?1", [&entrada.id]);
-            return Err(ErrorApp::io("guardar el archivo en la biblioteca", e));
+            return Err(ErrorApp::io(
+                "accion.guardarEnBiblioteca",
+                "guardar el archivo en la biblioteca",
+                e,
+            ));
         }
         Ok(Importacion::Importado(entrada))
     }
@@ -363,7 +376,11 @@ impl Biblioteca {
             Err(e) if e.kind() == io::ErrorKind::NotFound => Err(ErrorApp::ArchivoPerdido {
                 nombre: nombre.to_string(),
             }),
-            Err(e) => Err(ErrorApp::io(format!("leer «{nombre}»"), e)),
+            Err(e) => Err(ErrorApp::io_con(
+                Mensaje::new("accion.leerArchivo", format!("leer «{nombre}»"))
+                    .arg("nombre", nombre),
+                e,
+            )),
         }
     }
 
@@ -371,14 +388,19 @@ impl Biblioteca {
     pub fn renombrar(&self, id: &str, nombre: &str) -> Result<Entrada, ErrorApp> {
         let nombre = nombre.trim();
         if nombre.is_empty() {
-            return Err(ErrorApp::NombreInvalido(
-                "El nombre no puede estar vacío.".into(),
-            ));
+            return Err(ErrorApp::NombreInvalido(Mensaje::new(
+                "error.nombreInvalido.vacio",
+                "El nombre no puede estar vacío.",
+            )));
         }
         if nombre.chars().count() > MAX_NOMBRE {
-            return Err(ErrorApp::NombreInvalido(format!(
-                "El nombre no puede pasar de {MAX_NOMBRE} caracteres."
-            )));
+            return Err(ErrorApp::NombreInvalido(
+                Mensaje::new(
+                    "error.nombreInvalido.largo",
+                    format!("El nombre no puede pasar de {MAX_NOMBRE} caracteres."),
+                )
+                .arg("max", MAX_NOMBRE),
+            ));
         }
         let cambiadas = self.conexion().execute(
             "UPDATE schematics SET nombre = ?1 WHERE id = ?2",
@@ -409,7 +431,14 @@ impl Biblioteca {
         ];
         for archivo in candidatos {
             let existe = archivo.try_exists().map_err(|e| {
-                ErrorApp::io(format!("comprobar los archivos de «{}»", entrada.nombre), e)
+                ErrorApp::io_con(
+                    Mensaje::new(
+                        "accion.comprobarArchivos",
+                        format!("comprobar los archivos de «{}»", entrada.nombre),
+                    )
+                    .arg("nombre", &entrada.nombre),
+                    e,
+                )
             })?;
             if existe {
                 archivos.push(archivo);
@@ -457,9 +486,13 @@ impl Biblioteca {
     pub fn marcar(&self, id: &str, item: &str, reunido: bool) -> Result<(), ErrorApp> {
         let item = item.trim();
         if item.is_empty() || item.chars().count() > MAX_ITEM {
-            return Err(ErrorApp::NombreInvalido(format!(
-                "El ítem tiene que tener entre 1 y {MAX_ITEM} caracteres."
-            )));
+            return Err(ErrorApp::NombreInvalido(
+                Mensaje::new(
+                    "error.nombreInvalido.item",
+                    format!("El ítem tiene que tener entre 1 y {MAX_ITEM} caracteres."),
+                )
+                .arg("max", MAX_ITEM),
+            ));
         }
         let conn = self.conexion();
         existe(&conn, id)?;

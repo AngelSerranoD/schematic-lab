@@ -12,7 +12,7 @@ use tauri::ipc::Response;
 use super::en_segundo_plano;
 use crate::biblioteca::Biblioteca;
 use crate::edicion::validar_estado;
-use crate::error::ErrorApp;
+use crate::error::{ErrorApp, Mensaje};
 use crate::malla::{self, Cara, DatosAtlas, FuenteTexturas};
 use crate::texturas::versiones::{self, VersionMinecraft};
 use crate::texturas::{Ajustes, GestorTexturas};
@@ -112,6 +112,17 @@ pub(crate) const CARAS: [Cara; 7] = [
 /// Como mucho tantos block states por llamada a `celdas_atlas`.
 pub const MAX_CELDAS_ATLAS: usize = 256;
 
+/// Error si se piden más de [`MAX_CELDAS_ATLAS`] bloques de una vez.
+fn demasiados_bloques() -> ErrorApp {
+    ErrorApp::EdicionInvalida(
+        Mensaje::new(
+            "error.edicionInvalida.bloquesLlamada",
+            format!("Como mucho {MAX_CELDAS_ATLAS} bloques por llamada."),
+        )
+        .arg("max", MAX_CELDAS_ATLAS),
+    )
+}
+
 /// Textura de una cara de un block state en el atlas activo.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -146,9 +157,7 @@ pub async fn celdas_atlas(
     estados: Vec<String>,
 ) -> Result<Option<CeldasAtlas>, ErrorApp> {
     if estados.len() > MAX_CELDAS_ATLAS {
-        return Err(ErrorApp::EdicionInvalida(format!(
-            "Como mucho {MAX_CELDAS_ATLAS} bloques por llamada."
-        )));
+        return Err(demasiados_bloques());
     }
     let Some(activo) = texturas.listo() else {
         return Ok(None);
@@ -185,9 +194,7 @@ pub async fn celdas_atlas(
 #[tauri::command]
 pub fn colores_bloques(estados: Vec<String>) -> Result<Vec<Option<[u8; 3]>>, ErrorApp> {
     if estados.len() > MAX_CELDAS_ATLAS {
-        return Err(ErrorApp::EdicionInvalida(format!(
-            "Como mucho {MAX_CELDAS_ATLAS} bloques por llamada."
-        )));
+        return Err(demasiados_bloques());
     }
     Ok(estados
         .iter()

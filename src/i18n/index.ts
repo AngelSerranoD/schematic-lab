@@ -68,6 +68,11 @@ function buscar(clave: string): string {
   return catalogo[clave] ?? (es as Record<string, string | undefined>)[clave] ?? clave;
 }
 
+/** ¿Es `clave` una clave del catálogo? (Para claves que llegan de fuera, como las de Rust.) */
+export function esClave(clave: string): clave is Clave {
+  return Object.prototype.hasOwnProperty.call(es, clave);
+}
+
 /** Texto de `clave` en el idioma activo, con `{var}` sustituidas. */
 export function t(clave: Clave, vars?: Vars): string {
   return sustituir(buscar(clave), vars);
