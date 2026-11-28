@@ -2,7 +2,7 @@
 
 <!-- Schematic Lab — © 2026 Ángel Serrano Domínguez. Todos los derechos reservados. -->
 
-Última actualización: 14 de octubre de 2026. Publicada en
+Última actualización: 28 de noviembre de 2026. Publicada en
 https://www.aserrano.dev/privacidad/schematic-lab (la página del portfolio
 lleva el mismo texto; si se cambia uno, hay que cambiar el otro).
 
@@ -27,8 +27,8 @@ ningún servidor mío detrás de ella.
   de su carpeta assets. Las texturas y los nombres no salen de tu equipo ni se
   redistribuyen.
 - Su biblioteca y sus ajustes: copias de los schematics, el historial de
-  versiones, las miniaturas, un índice SQLite y las preferencias (tema, carpeta
-  de Minecraft, versión de texturas, lo ya reunido en las listas de materiales).
+  versiones, las miniaturas, un índice SQLite y las preferencias (tema, idioma,
+  carpeta de Minecraft, versión de texturas, lo ya reunido en las listas de materiales).
   En la versión de la Microsoft Store se guardan en la carpeta privada que
   Windows reserva para la app (%LOCALAPPDATA%\Packages\…\LocalState, y la caché
   de texturas en …\LocalCache). En la versión del instalador de GitHub, en

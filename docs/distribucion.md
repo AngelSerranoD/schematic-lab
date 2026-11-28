@@ -317,6 +317,7 @@ menudo; si alguno no coincide, se busca el equivalente.
 **Versiones siguientes**: subir la versión en `package.json` (el manifiesto la
 toma de ahí como `x.y.z.0`), regenerar con el script y crear un envío nuevo
 en Partner Center con el paquete nuevo.
+Ejemplo completo, con los textos para pegar: [store/envio-v0.2.0.md](store/envio-v0.2.0.md).
 
 ## 7. Notas para depurar dentro del paquete
 

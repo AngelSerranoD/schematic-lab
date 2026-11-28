@@ -2,7 +2,7 @@
 
 <!-- Schematic Lab — © 2026 Ángel Serrano Domínguez. Todos los derechos reservados. -->
 
-Last updated: 14 October 2026. Published at
+Last updated: 28 November 2026. Published at
 https://www.aserrano.dev/privacidad/schematic-lab (the portfolio page carries
 the same text; if one changes, change the other).
 
@@ -25,7 +25,7 @@ mine behind it.
   than English, also Minecraft's language files from its assets folder.
   Textures and names never leave your computer and are not redistributed.
 - Its library and settings: copies of the schematics, the version history,
-  thumbnails, a SQLite index and the preferences (theme, Minecraft folder,
+  thumbnails, a SQLite index and the preferences (theme, language, Minecraft folder,
   texture version, what you have ticked off in materials lists). In the
   Microsoft Store version they are kept in the private folder Windows reserves
   for the app (%LOCALAPPDATA%\Packages\…\LocalState, with the texture cache in
