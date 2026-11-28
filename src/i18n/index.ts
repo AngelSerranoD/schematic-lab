@@ -37,6 +37,18 @@ export const useIdioma = create<EstadoIdioma>()(() => ({
 /** Catálogos que no van en el trozo de entrada: uno por idioma, se cargan al elegirlo. */
 const CARGADORES: Partial<Record<Idioma, () => Promise<Catalogo>>> = {
   en: () => import("./catalogos/en").then((m) => m.en),
+  fr: () => import("./catalogos/fr").then((m) => m.fr),
+  de: () => import("./catalogos/de").then((m) => m.de),
+  it: () => import("./catalogos/it").then((m) => m.it),
+  "pt-BR": () => import("./catalogos/pt-BR").then((m) => m.ptBR),
+  nl: () => import("./catalogos/nl").then((m) => m.nl),
+  pl: () => import("./catalogos/pl").then((m) => m.pl),
+  ru: () => import("./catalogos/ru").then((m) => m.ru),
+  uk: () => import("./catalogos/uk").then((m) => m.uk),
+  tr: () => import("./catalogos/tr").then((m) => m.tr),
+  "zh-CN": () => import("./catalogos/zh-CN").then((m) => m.zhCN),
+  ja: () => import("./catalogos/ja").then((m) => m.ja),
+  ko: () => import("./catalogos/ko").then((m) => m.ko),
 };
 
 const cargados = new Map<Idioma, Catalogo>([["es", es]]);

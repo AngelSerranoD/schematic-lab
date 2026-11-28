@@ -8,9 +8,8 @@ Ver LICENSE y NOTICE.
 Schematic Lab está traducido dentro de la propia app: no hay traductor en línea
 ni descarga de nada (offline-first). Hay 14 idiomas previstos: español, inglés,
 francés, alemán, italiano, portugués de Brasil, neerlandés, polaco, ruso,
-ucraniano, turco, chino simplificado, japonés y coreano. De momento tienen
-catálogo el español y el inglés; los demás usan el inglés hasta que tengan el
-suyo.
+ucraniano, turco, chino simplificado, japonés y coreano. Todos tienen su
+catálogo.
 
 ## Cómo funciona
 
@@ -68,7 +67,10 @@ japoneses.
   pegan trozos traducidos por separado («Cambiado» + n + «bloques»): el orden
   de las palabras cambia entre idiomas.
 - Todos los catálogos tienen que tener las mismas `{variables}` que el español
-  en cada clave (lo comprueba `src/i18n/i18n.test.ts`).
+  en cada clave, ningún texto vacío y todas las formas de plural de su idioma
+  (lo comprueba `src/i18n/catalogos.test.ts`).
+- Las variables van sueltas, sin sufijos ni partículas pegados (turco,
+  coreano): la forma correcta dependería del valor.
 - No se traducen: «Schematic Lab», los nombres propios de formato
   («Litematica», «Sponge», «MCEdit»; «Estructura» sí), los ids `minecraft:…`
   ni el detalle técnico de los errores del núcleo (ver abajo).
@@ -142,9 +144,9 @@ usuario (no se redistribuye nada).
 2. Copiar `src/i18n/catalogos/en.ts` a `catalogos/<código>.ts`, cambiar el
    nombre de la constante y traducir cada texto (con sus formas de plural).
 3. Añadirlo a `CARGADORES` en `src/i18n/index.ts` y a `CATALOGOS` en
-   `src/i18n/i18n.test.ts`.
+   `src/i18n/catalogos.test.ts`.
 4. `npm run build` (comprueba que no falta ninguna clave) y `npm test`
-   (comprueba las `{variables}`).
+   (comprueba claves, `{variables}` y plurales).
 
 ## Añadir un texto
 
