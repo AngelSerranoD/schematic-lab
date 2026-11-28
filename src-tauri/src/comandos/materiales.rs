@@ -53,11 +53,12 @@ pub async fn marcar(
     en_segundo_plano(move || b.marcar(&id, &item, reunido)).await
 }
 
-/// Id de ítem (`minecraft:stone`) → nombre en inglés (`Stone`), del
-/// `en_us.json` del jar de la versión de Minecraft elegida. Vacío si no lo hay;
-/// nunca es un error.
+/// Id de ítem (`minecraft:stone`) → nombre en el idioma `idioma` de Minecraft
+/// (`de_de` → «Stein»), ya resuelto por el frontend (Rust no conoce el idioma
+/// del sistema). Del jar y los assets de la versión elegida; lo que falte, en
+/// inglés. Vacío si no hay Minecraft; nunca es un error.
 #[tauri::command]
-pub async fn nombres_items(app: AppHandle) -> HashMap<String, String> {
+pub async fn nombres_items(app: AppHandle, idioma: String) -> HashMap<String, String> {
     // Sin `State` (un comando async con referencias tendría que devolver
     // `Result`) para que el contrato sea el mapa a secas.
     let Some(g) = app
@@ -66,7 +67,7 @@ pub async fn nombres_items(app: AppHandle) -> HashMap<String, String> {
     else {
         return HashMap::new();
     };
-    tauri::async_runtime::spawn_blocking(move || g.nombres_items().as_ref().clone())
+    tauri::async_runtime::spawn_blocking(move || g.nombres_items(&idioma).as_ref().clone())
         .await
         .unwrap_or_default()
 }

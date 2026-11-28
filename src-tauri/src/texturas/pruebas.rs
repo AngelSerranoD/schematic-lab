@@ -998,21 +998,144 @@ fn nombres_se_cachean_en_disco_por_version() {
         .into_iter()
         .find(|v| v.id == "1.21.8")
         .unwrap();
-    let primera = nombres_con_cache(cache.path(), &v);
+    let primera = nombres_con_cache(cache.path(), &v, "en_us");
     assert_eq!(primera.len(), 4);
-    let ruta = cache.path().join("1.21.8").join(nombres::ARCHIVO_CACHE);
+    let ruta = cache
+        .path()
+        .join("1.21.8")
+        .join(nombres::archivo_cache("en_us"));
     assert!(ruta.is_file());
     // Aunque desaparezca el jar, sale de la caché.
     std::fs::remove_file(&jar).unwrap();
-    assert_eq!(nombres_con_cache(cache.path(), &v), primera);
+    assert_eq!(nombres_con_cache(cache.path(), &v, "en_us"), primera);
 
     // Sin idioma no se guarda nada (se vuelve a mirar la próxima vez).
     let sin = versiones::listar(&[t.path().to_path_buf()])
         .into_iter()
         .find(|v| v.id == "1.20.1")
         .unwrap();
-    assert!(nombres_con_cache(cache.path(), &sin).is_empty());
+    assert!(nombres_con_cache(cache.path(), &sin, "en_us").is_empty());
     assert!(!cache.path().join("1.20.1").exists());
+}
+
+const LANG_ES: &str = r#"{
+    "block.minecraft.stone": "Piedra",
+    "item.minecraft.oak_sign": "Cartel de roble"
+}"#;
+
+/// Pone en `<mc>` el índice de assets `<indice>` con `minecraft/lang/es_es.json`
+/// (y el objeto, si `con_objeto`).
+fn assets_con_espanol(mc: &Path, indice: &str, con_objeto: bool) {
+    let hash = "ab12cd34ef56ab12cd34ef56ab12cd34ef56ab12";
+    let idx = mc.join("assets").join("indexes");
+    std::fs::create_dir_all(&idx).unwrap();
+    std::fs::write(
+        idx.join(format!("{indice}.json")),
+        format!(r#"{{ "objects": {{ "minecraft/lang/es_es.json": {{ "hash": "{hash}", "size": 1 }} }} }}"#),
+    )
+    .unwrap();
+    if con_objeto {
+        let obj = mc.join("assets").join("objects").join(&hash[..2]);
+        std::fs::create_dir_all(&obj).unwrap();
+        std::fs::write(obj.join(hash), LANG_ES).unwrap();
+    }
+}
+
+#[test]
+fn nombres_en_otro_idioma_desde_los_assets() {
+    let t = tempfile::tempdir().unwrap();
+    version_falsa(
+        t.path(),
+        "1.21.8",
+        r#"{ "type": "release", "assetIndex": { "id": "26" } }"#,
+        None,
+    );
+    let jar = jar_con_idioma(t.path(), "1.21.8", Some(LANG_EN));
+    assets_con_espanol(t.path(), "26", true);
+    let n = nombres::leer_idioma(&jar, "es_es");
+    assert_eq!(n.get("minecraft:stone").map(String::as_str), Some("Piedra"));
+    assert_eq!(
+        n.get("minecraft:oak_sign").map(String::as_str),
+        Some("Cartel de roble")
+    );
+    // Lo que no está traducido queda en inglés.
+    assert_eq!(
+        n.get("minecraft:redstone").map(String::as_str),
+        Some("Redstone Dust")
+    );
+    assert_eq!(n.len(), 4);
+    // El inglés y los códigos raros no miran los assets.
+    assert_eq!(nombres::leer_idioma(&jar, "en_us"), nombres::leer(&jar));
+    assert_eq!(nombres::leer_idioma(&jar, "../es_es"), nombres::leer(&jar));
+
+    // Versión con `inheritsFrom` (Fabric): el índice es el de la padre.
+    version_falsa(
+        t.path(),
+        "fabric-1.21.8",
+        r#"{ "inheritsFrom": "1.21.8" }"#,
+        None,
+    );
+    let jar_fabric = jar_con_idioma(t.path(), "fabric-1.21.8", Some(LANG_EN));
+    let n = nombres::leer_idioma(&jar_fabric, "es_es");
+    assert_eq!(n.get("minecraft:stone").map(String::as_str), Some("Piedra"));
+}
+
+#[test]
+fn nombres_sin_indice_o_sin_objeto_salen_en_ingles() {
+    let t = tempfile::tempdir().unwrap();
+    // Sin `assetIndex` ni índice en disco.
+    version_falsa(t.path(), "1.21.8", r#"{ "type": "release" }"#, None);
+    let jar = jar_con_idioma(t.path(), "1.21.8", Some(LANG_EN));
+    let (n, completo) = nombres::leer_idioma_completo(&jar, "es_es");
+    assert_eq!(n, nombres::leer(&jar));
+    assert!(!completo);
+    // Con índice pero sin el objeto descargado.
+    version_falsa(
+        t.path(),
+        "1.20.1",
+        r#"{ "type": "release", "assetIndex": { "id": "5" } }"#,
+        None,
+    );
+    let jar = jar_con_idioma(t.path(), "1.20.1", Some(LANG_EN));
+    assets_con_espanol(t.path(), "5", false);
+    assert_eq!(nombres::leer_idioma(&jar, "es_es"), nombres::leer(&jar));
+    // Jar que no existe: vacío.
+    assert!(nombres::leer_idioma(&t.path().join("no/existe.jar"), "es_es").is_empty());
+}
+
+#[test]
+fn nombres_se_cachean_por_idioma() {
+    let t = tempfile::tempdir().unwrap();
+    version_falsa(
+        t.path(),
+        "1.21.8",
+        r#"{ "type": "release", "assetIndex": { "id": "26" } }"#,
+        Some(true),
+    );
+    jar_con_idioma(t.path(), "1.21.8", Some(LANG_EN));
+    assets_con_espanol(t.path(), "26", true);
+    let v = versiones::listar(&[t.path().to_path_buf()])
+        .into_iter()
+        .find(|v| v.id == "1.21.8")
+        .unwrap();
+    let cache = tempfile::tempdir().unwrap();
+    let es = nombres_con_cache(cache.path(), &v, "es_es");
+    let en = nombres_con_cache(cache.path(), &v, "en_us");
+    assert_eq!(
+        es.get("minecraft:stone").map(String::as_str),
+        Some("Piedra")
+    );
+    assert_eq!(en.get("minecraft:stone").map(String::as_str), Some("Stone"));
+    let dir = cache.path().join("1.21.8");
+    assert!(dir.join("nombres_es_es.json").is_file());
+    assert!(dir.join("nombres_en_us.json").is_file());
+    // Un idioma que no está descargado no se guarda (sería inglés con otro nombre).
+    let fr = nombres_con_cache(cache.path(), &v, "fr_fr");
+    assert_eq!(fr, en);
+    assert!(!dir.join("nombres_fr_fr.json").exists());
+    // Sin los assets, el español sigue saliendo de la caché.
+    std::fs::remove_dir_all(t.path().join("assets")).unwrap();
+    assert_eq!(nombres_con_cache(cache.path(), &v, "es_es"), es);
 }
 
 #[test]
@@ -1021,6 +1144,10 @@ fn nombres_con_minecraft_real() {
     let v = jar_real();
     let n = nombres::leer(Path::new(&v.ruta));
     println!("{}: {} nombres", v.id, n.len());
+    let de = nombres::leer_idioma(Path::new(&v.ruta), "de_de");
+    for id in ["minecraft:stone", "minecraft:oak_planks"] {
+        println!("de_de {id} -> {:?}", de.get(id));
+    }
     for id in [
         "minecraft:stone",
         "minecraft:oak_planks",

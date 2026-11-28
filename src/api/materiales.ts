@@ -2,7 +2,7 @@
 // Ver LICENSE y NOTICE.
 
 // Comandos de la pantalla de materiales: lista de comprobación, nombres de
-// los ítems (en inglés) y guardado del CSV. El cálculo en sí es `materiales`
+// los ítems (en el idioma elegido) y guardado del CSV. El cálculo en sí es `materiales`
 // (src/api/biblioteca.ts).
 
 import { llamar } from "./llamar";
@@ -16,10 +16,12 @@ export const marcar = (id: string, item: string, reunido: boolean) =>
   llamar<null>("marcar", { id, item, reunido });
 
 /**
- * Nombres en inglés de los ítems (`minecraft:stone` → «Stone»), sacados
- * del jar de Minecraft. Vacío si no hay Minecraft instalado.
+ * Nombres de los ítems en el idioma `mc` de Minecraft (`de_de`:
+ * `minecraft:stone` → «Stein»), sacados del jar y los assets de Minecraft; lo
+ * que falte, en inglés. Vacío si no hay Minecraft instalado.
  */
-export const nombresItems = () => llamar<Record<string, string>>("nombres_items");
+export const nombresItems = (mc: string) =>
+  llamar<Record<string, string>>("nombres_items", { idioma: mc });
 
 /**
  * Pide con el diálogo de guardar dónde dejar el CSV y lo escribe. `false` si

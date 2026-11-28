@@ -8,7 +8,7 @@
 //! - [`versiones`]: qué versiones hay instaladas.
 //! - [`modelos`]: de block state y cara a textura (blockstates + modelos).
 //! - [`atlas`]: lectura del jar y montaje del PNG.
-//! - [`nombres`]: nombres de los ítems en inglés (`nombres_en.json`).
+//! - [`nombres`]: nombres de los ítems en el idioma elegido (`nombres_<mc>.json`).
 //! - [`GestorTexturas`]: ajustes, caché en disco y atlas activo.
 
 pub mod atlas;
@@ -112,7 +112,7 @@ impl Ajustes {
     }
 }
 
-/// Id de ítem → nombre en inglés.
+/// Id de ítem → nombre en el idioma pedido (o en inglés).
 pub type MapaNombres = HashMap<String, String>;
 
 /// Atlas cargado y listo para resolver texturas.
@@ -167,6 +167,9 @@ impl FuenteTexturas for Activo {
 }
 
 /// Ajustes, versiones y atlas activo. Vive en el estado de Tauri.
+/// ((versión, código de idioma de Minecraft), nombres).
+type MemoNombres = ((String, String), Arc<MapaNombres>);
+
 pub struct GestorTexturas {
     /// `<app_cache_dir>/texturas`.
     dir_cache: PathBuf,
@@ -177,8 +180,8 @@ pub struct GestorTexturas {
     activo: Mutex<Option<Arc<Activo>>>,
     /// Solo una preparación a la vez.
     preparando: Mutex<()>,
-    /// Nombres en inglés de la última versión pedida: (versión, mapa).
-    nombres: Mutex<Option<(String, Arc<MapaNombres>)>>,
+    /// Nombres de la última versión e idioma pedidos: ((versión, mc), mapa).
+    nombres: Mutex<Option<MemoNombres>>,
 }
 
 impl GestorTexturas {
@@ -314,43 +317,48 @@ impl GestorTexturas {
 }
 
 impl GestorTexturas {
-    /// Nombres en inglés de los ítems de la versión elegida: de memoria, de
-    /// la caché en disco o leídos de la instalación. Vacío si no hay
-    /// Minecraft o no trae `en_us.json`. Nunca falla. Bloquea la primera vez.
-    pub fn nombres_items(&self) -> Arc<MapaNombres> {
+    /// Nombres de los ítems de la versión elegida en el idioma `mc` de
+    /// Minecraft (`de_de`; lo que falte, en inglés): de memoria, de la caché
+    /// en disco o leídos de la instalación. Vacío si no hay Minecraft o no trae
+    /// `en_us.json`. Nunca falla. Bloquea la primera vez.
+    pub fn nombres_items(&self, mc: &str) -> Arc<MapaNombres> {
         let Some(v) = self.version_elegida() else {
             return Arc::default();
         };
+        let clave = (v.id.clone(), nombres::normalizar(mc).to_string());
         let mut memo = self.nombres.lock().unwrap_or_else(|e| e.into_inner());
-        if let Some((version, mapa)) = memo.as_ref()
-            && *version == v.id
+        if let Some((guardada, mapa)) = memo.as_ref()
+            && *guardada == clave
         {
             return Arc::clone(mapa);
         }
-        let mapa = Arc::new(nombres_con_cache(&self.dir_cache, &v));
-        *memo = Some((v.id.clone(), Arc::clone(&mapa)));
+        let mapa = Arc::new(nombres_con_cache(&self.dir_cache, &v, &clave.1));
+        *memo = Some((clave, Arc::clone(&mapa)));
         mapa
     }
 }
 
-/// Nombres de una versión: de `<dir_cache>/<versión>/nombres_en.json` si vale;
-/// si no, leídos de la instalación y guardados ahí (solo si no salen vacíos,
+/// Nombres de una versión en el idioma `mc`: de
+/// `<dir_cache>/<versión>/nombres_<mc>.json` si vale; si no, leídos de la
+/// instalación y guardados ahí (solo si no salen vacíos y el idioma estaba,
 /// para volver a mirar cuando el launcher descargue los assets).
-pub fn nombres_con_cache(dir_cache: &Path, v: &VersionMinecraft) -> MapaNombres {
+pub fn nombres_con_cache(dir_cache: &Path, v: &VersionMinecraft, mc: &str) -> MapaNombres {
+    let mc = nombres::normalizar(mc);
     let dir = dir_cache.join(carpeta_version(&v.id));
-    let ruta = dir.join(nombres::ARCHIVO_CACHE);
+    let ruta = dir.join(nombres::archivo_cache(mc));
     let guardado = fs::read(&ruta)
         .ok()
         .and_then(|b| serde_json::from_slice::<nombres::CacheNombres>(&b).ok())
-        .filter(|c| c.esquema == nombres::ESQUEMA_NOMBRES && c.version == v.id);
+        .filter(|c| c.esquema == nombres::ESQUEMA_NOMBRES && c.version == v.id && c.idioma == mc);
     if let Some(c) = guardado {
         return c.nombres;
     }
-    let mapa = nombres::leer(Path::new(&v.ruta));
-    if !mapa.is_empty() {
+    let (mapa, completo) = nombres::leer_idioma_completo(Path::new(&v.ruta), mc);
+    if !mapa.is_empty() && completo {
         let cache = nombres::CacheNombres {
             esquema: nombres::ESQUEMA_NOMBRES,
             version: v.id.clone(),
+            idioma: mc.to_string(),
             nombres: mapa,
         };
         // Si no se puede guardar, se vuelve a leer la próxima vez.

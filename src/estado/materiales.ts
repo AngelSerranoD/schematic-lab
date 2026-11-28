@@ -8,13 +8,14 @@ import { comprobacion, guardarCsv, marcar, nombresItems } from "../api/materiale
 import type { CaraMaterial, DatosAtlas, Malla } from "../api/visor";
 import { csvLista, nombreArchivo, type Fila } from "../logica/materiales";
 import { useBiblioteca } from "./biblioteca";
-import { t } from "../i18n";
+import { datosIdioma, t, useIdioma } from "../i18n";
 
 /**
  * Lo que la pantalla de materiales necesita y no calcula ella:
  *
- * - los nombres de los ítems en inglés (una vez por sesión; si llegan
- *   vacíos, sin Minecraft, se vuelven a pedir al abrir otra vez el panel);
+ * - los nombres de los ítems en el idioma de la app (una vez por sesión y
+ *   por idioma; si llegan vacíos, sin Minecraft, se vuelven a pedir al abrir
+ *   otra vez el panel);
  * - del modelo que tiene abierto el visor, la Y de su origen (para pasar las
  *   capas del deslizador a coordenadas del schematic) y un icono por bloque
  *   sacado del atlas de texturas. El visor lo publica al cargar la malla;
@@ -185,7 +186,7 @@ export const useMateriales = create<EstadoMateriales>()((set, get) => ({
     if ((nombres !== null && Object.keys(nombres).length > 0) || pidiendoNombres) return;
     pidiendoNombres = true;
     const mia = generacionNombres;
-    nombresItems()
+    nombresItems(datosIdioma(useIdioma.getState().idioma).mc)
       .then((nombres) => {
         if (mia === generacionNombres) set({ nombres });
       })
@@ -330,3 +331,20 @@ export const useMateriales = create<EstadoMateriales>()((set, get) => ({
     }
   },
 }));
+
+/**
+ * Cambió el idioma: los nombres pedidos ya no valen. Si se habían pedido
+ * (o estaban en camino) se piden otra vez en el idioma nuevo.
+ */
+export function nombresCambiados(): void {
+  const estado = useMateriales.getState();
+  const pedidos = estado.nombres !== null || pidiendoNombres;
+  estado.olvidarNombres();
+  if (pedidos) estado.cargarNombres();
+}
+
+// Se escucha aquí y no desde `aplicarIdioma` para no crear un ciclo de
+// imports (este módulo ya importa `i18n`).
+useIdioma.subscribe((ahora, antes) => {
+  if (ahora.idioma !== antes.idioma) nombresCambiados();
+});

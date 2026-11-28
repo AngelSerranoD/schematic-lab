@@ -115,6 +115,26 @@ busca `base.<forma>`; si el catálogo no la tiene, usa `base.other`.
 "elemento.bloques.other": "{n} блока",
 ```
 
+## Nombres de los bloques
+
+Los nombres de los ítems (lista de materiales, edición) no van en los
+catálogos: son los oficiales de Minecraft, leídos de la instalación del
+usuario (no se redistribuye nada).
+
+- El frontend pide `nombres_items` con el código de Minecraft del idioma
+  activo (`mc` en `IDIOMAS`: `de_de`…). Rust no conoce el idioma del sistema,
+  así que recibe el código ya resuelto.
+- `src-tauri/src/texturas/nombres.rs`, `leer_idioma(jar, mc)`: el inglés sale
+  del jar (`en_us.json`); los demás idiomas, de los assets del launcher
+  (`assetIndex.id` del JSON de la versión, o el de la versión de
+  `inheritsFrom`; el índice `assets/indexes/<id>.json` da el hash de
+  `minecraft/lang/<mc>.json`, en `assets/objects/<hash[..2]>/<hash>`). Lo que
+  falte queda en inglés; nunca es un error.
+- Caché: `<caché>/texturas/<versión>/nombres_<mc>.json`. Un idioma que el
+  launcher no ha descargado no se guarda, para volver a mirarlo.
+- Al cambiar de idioma, `nombresCambiados()` (`src/estado/materiales.ts`)
+  tira los nombres y, si se habían pedido, los pide en el idioma nuevo.
+
 ## Añadir un idioma (o su catálogo)
 
 1. Si es nuevo, una fila en `IDIOMAS` (`src/i18n/idiomas.ts`) y en la prueba
