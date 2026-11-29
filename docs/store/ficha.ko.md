@@ -54,7 +54,7 @@ Schematic Lab은 마인크래프트 건축물을 schematic으로 보관하는 �
 1. schematic
 2. schem
 3. 3d 뷰어
-4. 재료 목록
+4. 재료
 5. shulker
 6. 셜커
 

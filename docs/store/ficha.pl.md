@@ -53,11 +53,11 @@ To nie jest oficjalny produkt Minecraft. Nie jest zatwierdzony przez Mojang ani 
 1. schematic
 2. schematic viewer
 3. przeglądarka 3d
-4. lista materiałów
+4. materiały
 5. shulker
 6. schem
 
-Sześć różnych słów; bez nazw cudzych produktów (norma 10.1.3).
+Siedem różnych słów; bez nazw cudzych produktów (norma 10.1.3).
 
 ## Aviso de marca
 

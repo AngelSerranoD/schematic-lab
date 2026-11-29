@@ -53,11 +53,11 @@ Resmî bir Minecraft ürünü değildir. Mojang veya Microsoft tarafından onayl
 1. schematic
 2. schematic viewer
 3. 3d görüntüleyici
-4. malzeme listesi
+4. malzeme
 5. shulker
 6. schem
 
-Altı farklı sözcük; başkalarının ürün adları yok (norma 10.1.3).
+Yedi farklı sözcük; başkalarının ürün adları yok (norma 10.1.3).
 
 ## Aviso de marca
 
