@@ -91,5 +91,6 @@ Texto en [politica-privacidad.es.md](politica-privacidad.es.md).
 - Copyright y marca (límite 200): © 2026 Ángel Serrano Domínguez. Todos los derechos reservados.
 - Novedades de la primera versión (límite 1500): Primera versión en la Microsoft Store.
 - Novedades de la versión 0.2.0 (límite 1500): Schematic Lab ya está disponible en 14 idiomas: español, inglés, francés, alemán, italiano, portugués de Brasil, neerlandés, polaco, ruso, ucraniano, turco, chino simplificado, japonés y coreano. Por defecto usa el idioma de Windows y se puede cambiar desde la barra de título o desde Ajustes. Los nombres de los bloques también salen en el idioma elegido, leídos de tu instalación de Minecraft. Además, en Ajustes hay un botón para valorar la app en la Microsoft Store.
+- Novedades de la versión 0.2.1 (límite 1500): La ficha de la Microsoft Store ya muestra los 14 idiomas en los que está disponible la app, y los tipos de archivo salen con nombres en inglés en el Explorador de archivos. No hay más cambios.
 - Sitio web de la app: https://www.aserrano.dev/proyecto/schematic-lab
 - Contacto: angelsd7704@gmail.com

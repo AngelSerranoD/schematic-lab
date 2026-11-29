@@ -37,15 +37,29 @@
   </Dependencies>
 
   <Resources>
-    <Resource Language="es-ES" />
+    <!-- Los 14 idiomas de src/i18n/idiomas.ts. El primero es el de por defecto
+         del paquete; la Store saca de aquí «Idiomas admitidos». -->
     <Resource Language="en-US" />
+    <Resource Language="es-ES" />
+    <Resource Language="fr-FR" />
+    <Resource Language="de-DE" />
+    <Resource Language="it-IT" />
+    <Resource Language="pt-BR" />
+    <Resource Language="nl-NL" />
+    <Resource Language="pl-PL" />
+    <Resource Language="ru-RU" />
+    <Resource Language="uk-UA" />
+    <Resource Language="tr-TR" />
+    <Resource Language="zh-CN" />
+    <Resource Language="ja-JP" />
+    <Resource Language="ko-KR" />
   </Resources>
 
   <Applications>
     <Application Id="SchematicLab" Executable="SchematicLab.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         DisplayName="Schematic Lab"
-        Description="Visor 3D y biblioteca de schematics de Minecraft"
+        Description="3D viewer and library for Minecraft schematics"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"
         Square44x44Logo="Assets\Square44x44Logo.png" />
@@ -56,7 +70,7 @@
       <Extensions>
         <uap3:Extension Category="windows.fileTypeAssociation">
           <uap3:FileTypeAssociation Name="litematic" Parameters="&quot;%1&quot;">
-            <uap:DisplayName>Schematic de Minecraft (.litematic)</uap:DisplayName>
+            <uap:DisplayName>Minecraft schematic (.litematic)</uap:DisplayName>
             <uap:SupportedFileTypes>
               <uap:FileType>.litematic</uap:FileType>
             </uap:SupportedFileTypes>
@@ -64,7 +78,7 @@
         </uap3:Extension>
         <uap3:Extension Category="windows.fileTypeAssociation">
           <uap3:FileTypeAssociation Name="schem" Parameters="&quot;%1&quot;">
-            <uap:DisplayName>Schematic de Minecraft (.schem)</uap:DisplayName>
+            <uap:DisplayName>Minecraft schematic (.schem)</uap:DisplayName>
             <uap:SupportedFileTypes>
               <uap:FileType>.schem</uap:FileType>
             </uap:SupportedFileTypes>
@@ -72,7 +86,7 @@
         </uap3:Extension>
         <uap3:Extension Category="windows.fileTypeAssociation">
           <uap3:FileTypeAssociation Name="schematic" Parameters="&quot;%1&quot;">
-            <uap:DisplayName>Schematic de Minecraft (.schematic)</uap:DisplayName>
+            <uap:DisplayName>Minecraft schematic (.schematic)</uap:DisplayName>
             <uap:SupportedFileTypes>
               <uap:FileType>.schematic</uap:FileType>
             </uap:SupportedFileTypes>
@@ -80,7 +94,7 @@
         </uap3:Extension>
         <uap3:Extension Category="windows.fileTypeAssociation">
           <uap3:FileTypeAssociation Name="nbt" Parameters="&quot;%1&quot;">
-            <uap:DisplayName>Estructura de Minecraft (.nbt)</uap:DisplayName>
+            <uap:DisplayName>Minecraft structure (.nbt)</uap:DisplayName>
             <uap:SupportedFileTypes>
               <uap:FileType>.nbt</uap:FileType>
             </uap:SupportedFileTypes>
