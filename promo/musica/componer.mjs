@@ -48,7 +48,7 @@ const VOCES = {
   ],
   // Rueda de idiomas: una nota por idioma (37), como una tragaperras.
   rueda: serie(25.0, 0.0625, Array.from({ length: 36 }, (_, i) => ["c6", "e6", "g6", "e6"][i % 4])),
-  // Campana FM para los tres momentos grandes.
+  // Cajita de música para los momentos grandes.
   campana: [ev(20.0, "[c6,g6,c7]"), ev(27.25, "[c7,e7]"), ev(29.0, "[c6,e6,g6,c7]"), ev(29.5, "g6"), ev(30.0, "c7")], // shulkers, «Library», icono, botón, web
   // «Boing»: cuando algo cae y aterriza.
   boing: [ev(1.0, "c3"), ev(29.0, "c3")],
@@ -117,9 +117,10 @@ rueda: note(\`${aRejilla(VOCES.rueda)}\`)
   .sound("triangle").decay(.05).sustain(0).release(.03)
   .o(2).gain(.22)
 
+// cajita de música (antes una campana FM: sonaba a sintetizador y 7 dB por encima del resto)
 campana: note(\`${aRejilla(VOCES.campana)}\`)
-  .sound("sine").fm(3).fmh(3.5).decay(1.4).sustain(0).release(1)
-  .room(.4).o(3).gain(.35)
+  .sound("triangle").decay(.45).sustain(0).release(.35)
+  .lpf(4500).room(.3).o(3).gain(.2)
 
 boing: note(\`${aRejilla(VOCES.boing)}\`)
   .sound("sine").penv(24).pdecay(.18).pcurve(1)

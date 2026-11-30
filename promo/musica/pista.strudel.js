@@ -44,6 +44,7 @@ rueda: note(`<~
   .sound("triangle").decay(.05).sustain(0).release(.03)
   .o(2).gain(.22)
 
+// cajita de música (antes una campana FM: sonaba a sintetizador y 7 dB por encima del resto)
 campana: note(`<~
   ~
   ~
@@ -60,8 +61,8 @@ campana: note(`<~
   [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ [c7,e7] ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
   [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ [c6,e6,g6,c7] ~ ~ ~ ~ ~ ~ ~ g6 ~ ~ ~ ~ ~ ~ ~]
   [c7 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]>`)
-  .sound("sine").fm(3).fmh(3.5).decay(1.4).sustain(0).release(1)
-  .room(.4).o(3).gain(.35)
+  .sound("triangle").decay(.45).sustain(0).release(.35)
+  .lpf(4500).room(.3).o(3).gain(.2)
 
 boing: note(`<[~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ c3 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
   ~

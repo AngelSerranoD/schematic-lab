@@ -76,7 +76,7 @@ QA:      0,0 (miniatura no vacía) · 1,05 (aterrizaje) · 2,7 (zoom) · 5,4 (ta
   sintes integrados. `musica/componer.mjs` tiene la TABLA DE EVENTOS del vídeo y escribe
   `musica/pista.strudel.js`: campanitas en cada cosa que aterriza o aparece, «boing» en las
   dos caídas (bloque e icono), glissandos en las transiciones, una nota por idioma en la rueda,
-  campana FM en los tres momentos grandes (shulkers, «Library», icono); debajo, bajo «oom-pah»,
+  cajita de música en los momentos grandes (shulkers, «Library», icono, botón y web); debajo, bajo «oom-pah»,
   colchón de acordes, melodía cuadrada suave y percusión ligera. Do mayor, 120 BPM.
 - Si se mueve un evento en las composiciones, se mueve en la tabla: `npm run componer` y
   `npm run grabar` en `musica/` (el script se niega si un evento cae fuera de la rejilla).
