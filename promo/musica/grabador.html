@@ -1,0 +1,28 @@
+<!doctype html>
+<!--
+  Schematic Lab — trailer · grabador de la pista.
+  © 2026 Ángel Serrano Domínguez. Todos los derechos reservados.
+  Adaptado del recorder.html de la skill prod-by-claude (HeyGen, hyperframes-community-skills,
+  Apache-2.0). Lo abre grabar.mjs en un Chrome local, silenciado y sin interfaz; usa el Strudel
+  fijado de node_modules y no descarga nada de strudel.cc.
+-->
+<meta charset="utf-8" />
+<title>grabador</title>
+<script type="module">
+  import * as strudel from "./node_modules/@strudel/web/dist/index.mjs";
+
+  // Los widgets del editor no cambian el sonido: fuera del editor no hacen nada.
+  const { Pattern, pure } = strudel;
+  for (const nombre of ["_punchcard", "_pianoroll", "_scope", "_spiral", "punchcard", "pianoroll", "scope", "spiral"]) {
+    Pattern.prototype[nombre] = function () {
+      return this;
+    };
+  }
+  window.sliderWithID = (id, valor) => pure(Number(valor));
+
+  window.strudel = strudel;
+  window.listo = strudel.initStrudel().then((repl) => {
+    window.repl = repl;
+    return true;
+  });
+</script>

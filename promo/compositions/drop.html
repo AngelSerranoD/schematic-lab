@@ -1,0 +1,89 @@
+<!--
+  Schematic Lab — trailer · plano 2 (3–8 s): «Drop any schematic» sobre la biblioteca real.
+  © 2026 Ángel Serrano Domínguez. Todos los derechos reservados.
+-->
+<template>
+  <style>
+    @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #17130c; }
+    #drop-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    #drop-base { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .drop-recorte {
+      position: absolute; background-image: url("assets/capturas/01-biblioteca.png");
+      background-size: 1920px 1080px; background-repeat: no-repeat;
+    }
+    #drop-vacio { left: 40px; top: 197px; width: 1380px; height: 241px; background-position: -40px -517px; }
+    .drop-tarjeta { top: 197px; height: 241px; width: 230px; }
+    #drop-t6 { z-index: 2; }
+    .drop-chip {
+      position: absolute; top: 290px; transform-origin: 50% 50%;
+      font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 22px; line-height: 1;
+      color: #b3daa8; background: #201a10; border: 1px solid rgb(179 218 168 / 0.7);
+      border-radius: 2px; padding: 8px 12px; white-space: nowrap; z-index: 3;
+    }
+    #drop-titulo {
+      position: absolute; left: 96px; top: 660px;
+      font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: 124px;
+      line-height: 1.05; letter-spacing: -0.02em; color: #b3daa8; white-space: nowrap;
+    }
+    #drop-titulo span { display: inline-block; }
+    #drop-titulo .acento { background: #aabc6d; color: #17130c; padding: 0 14px; border-radius: 2px; }
+    #drop-formatos {
+      position: absolute; left: 102px; top: 815px;
+      font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 38px;
+      color: #a0bc8b; white-space: nowrap;
+    }
+    #drop-formatos span { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="drop" data-width="1920" data-height="1080">
+    <div id="drop-cam">
+      <img id="drop-base" src="assets/capturas/01-biblioteca.png" alt="" />
+      <div id="drop-vacio" class="drop-recorte"></div>
+      <div id="drop-t1" class="drop-recorte drop-tarjeta" style="left: 40px; background-position: -40px -197px"></div>
+      <div id="drop-t2" class="drop-recorte drop-tarjeta" style="left: 270px; background-position: -270px -197px"></div>
+      <div id="drop-t3" class="drop-recorte drop-tarjeta" style="left: 500px; background-position: -500px -197px"></div>
+      <div id="drop-t4" class="drop-recorte drop-tarjeta" style="left: 730px; background-position: -730px -197px"></div>
+      <div id="drop-t5" class="drop-recorte drop-tarjeta" style="left: 960px; background-position: -960px -197px"></div>
+      <div id="drop-t6" class="drop-recorte drop-tarjeta" style="left: 1190px; background-position: -1190px -197px"></div>
+      <div id="drop-c1" class="drop-chip" style="left: 96px">.schematic</div>
+      <div id="drop-c2" class="drop-chip" style="left: 356px">.nbt</div>
+      <div id="drop-c3" class="drop-chip" style="left: 577px">.schem</div>
+      <div id="drop-c4" class="drop-chip" style="left: 807px">.schem</div>
+      <div id="drop-c5" class="drop-chip" style="left: 1003px">.litematic</div>
+      <div id="drop-c6" class="drop-chip" style="left: 1233px">.litematic</div>
+    </div>
+    <div id="drop-titulo"><span>Drop</span> <span class="acento">any</span> <span>schematic</span></div>
+    <div id="drop-formatos"><span>.litematic</span>  <span>.schem</span>  <span>.schematic</span>  <span>.nbt</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // La biblioteca llega algo grande y se asienta (sale del bloque oscuro del plano 1).
+      tl.fromTo("#drop-cam", { scale: 1.46, x: -120, y: -150, filter: "blur(10px)" },
+        { scale: 1.3, x: 11, y: -52, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);
+
+      // Tarjetas vacías al principio; cada etiqueta cae en su hueco y se convierte en la tarjeta.
+      tl.fromTo(".drop-tarjeta", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      for (let i = 1; i <= 6; i++) {
+        const llega = 0.72 + 0.35 * (i - 1);
+        tl.fromTo(`#drop-c${i}`, { y: -420, opacity: 1 }, { y: 0, duration: 0.3, ease: "power2.in" }, llega - 0.3);
+        tl.to(`#drop-c${i}`, { opacity: 0, duration: 0.15, ease: "power2.in" }, llega + 0.45);
+        tl.fromTo(`#drop-t${i}`, { y: -34 }, { y: 0, duration: 0.7, ease: "elastic.out(1, 0.55)" }, llega);
+        tl.fromTo(`#drop-t${i}`, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, llega);
+      }
+
+      // Titular por palabras; formatos debajo.
+      tl.fromTo("#drop-titulo span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 0.3);
+      tl.fromTo("#drop-formatos span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.08 }, 1.0);
+
+      // Salida: la tarjeta «Test House» crece (elemento compartido, como en la app).
+      tl.to(["#drop-titulo", "#drop-formatos"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 4.45);
+      tl.to(["#drop-t1", "#drop-t2", "#drop-t3", "#drop-t4", "#drop-t5", "#drop-base", "#drop-vacio"], { opacity: 0, duration: 0.25, ease: "power2.in" }, 4.55);
+      tl.to("#drop-t6", { x: -575, y: 138, scale: 7, duration: 0.45, ease: "power3.in" }, 4.55);
+
+      window.__timelines["drop"] = tl;
+    })();
+  </script>
+</template>

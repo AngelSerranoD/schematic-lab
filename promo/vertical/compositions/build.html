@@ -1,0 +1,107 @@
+<!--
+  Schematic Lab — trailer 9:16 · plano 3 (7,8–15 s): la Test House real se monta por capas
+  y se pintan las texturas (visor de la captura 02).
+  © 2026 Ángel Serrano Domínguez. Todos los derechos reservados.
+-->
+<template>
+  <style>
+    @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #build-mundo {
+      position: absolute; inset: 0; background-color: #ebf4e7;
+      background-image:
+        linear-gradient(rgb(114 91 49 / 0.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(114 91 49 / 0.13) 1px, transparent 1px),
+        linear-gradient(rgb(114 91 49 / 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(114 91 49 / 0.07) 1px, transparent 1px);
+      background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+    }
+    #build-lienzo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .build-titulo {
+      position: absolute; left: 140px;
+      font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: 124px;
+      line-height: 1.05; letter-spacing: -0.02em; white-space: nowrap;
+    }
+    .build-titulo span { display: inline-block; }
+    #build-t1 { top: 330px; color: #30261a; }
+    #build-t1 .acento { background: #aabc6d; color: #30261a; padding: 0 14px; border-radius: 2px; }
+    .build-dato {
+      position: absolute; left: 144px;
+      font-family: "JetBrains Mono", monospace; font-weight: 500; font-variant-numeric: tabular-nums;
+      color: #66512b; white-space: nowrap; font-size: 32px;
+    }
+    #build-ficha { top: 485px; }
+    #build-capas { top: 535px; }
+    #build-texturas { position: absolute; inset: 0; background: #201a10; }
+    #build-visor {
+      position: absolute; left: 0; top: 620px; width: 1080px; height: 880px;
+      background-image: url("assets/capturas/02-visor-3d.png");
+      background-size: 1920px 1080px; background-position: -150px -160px; background-repeat: no-repeat;
+    }
+    #build-linea { position: absolute; top: 0; left: 0; width: 3px; height: 1920px; background: #aabc6d; }
+    #build-t2 { top: 330px; font-size: 110px; color: #b3daa8; }
+    #build-t2 .acento { background: #aabc6d; color: #17130c; padding: 0 12px; border-radius: 2px; }
+  </style>
+  <div id="root" data-composition-id="build" data-width="1080" data-height="1920">
+    <div id="build-mundo">
+      <canvas id="build-lienzo" width="1080" height="1920"></canvas>
+      <div id="build-t1" class="build-titulo"><span>See</span> <span>it</span> <span>in</span> <span class="acento">3D</span></div>
+      <div id="build-ficha" class="build-dato">Test House · 241 blocks · 7 × 6 × 8</div>
+      <div id="build-capas" class="build-dato">Y 0</div>
+      <div id="build-texturas">
+        <div id="build-visor"></div>
+        <div id="build-t2" class="build-titulo"><span>With</span> <span class="acento">your</span><br /><span>game's</span> <span>textures</span></div>
+      </div>
+      <div id="build-linea"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const lienzo = document.getElementById("build-lienzo");
+      const capasTxt = document.getElementById("build-capas");
+      const { dibujar } = window.PlanoCasita;
+
+      const INICIO = (y) => 0.4 + 0.42 * y;
+      const caida = (u) => {
+        if (u < 0) return { dy: 3, a: 0 };
+        const a = Math.min(1, u / 0.08);
+        if (u < 0.3) return { dy: 3 * (1 - (u / 0.3) ** 2), a };
+        const v = u - 0.3;
+        return { dy: 0.2 * Math.exp(-9 * v) * Math.abs(Math.sin(16 * v)), a };
+      };
+      const aCaptura = gsap.parseEase("power2.inOut");
+
+      function pintar(t) {
+        const m = aCaptura(Math.min(1, Math.max(0, (t - 4.5) / 0.6)));
+        dibujar(lienzo, {
+          yaw: 28 + 72 * Math.min(1, t / 7.2),
+          pitch: 28,
+          escala: 70 + 6 * m,
+          cx: 540,
+          cy: 1040 - 40 * m,
+          tema: "papel",
+          suelo: Math.min(1, Math.max(0, (t - 0.1) / 0.4)),
+          capa: (y) => caida(t - INICIO(y)),
+          tapa: (y) => y < 5 && t - INICIO(y + 1) < 0.6,
+        });
+        let hechas = -1;
+        for (let y = 0; y < 6; y++) if (t >= INICIO(y) + 0.3) hechas = y;
+        capasTxt.textContent = hechas <= 0 ? "Y 0" : `Y 0–${hechas}`;
+      }
+      const reloj = { _t: 0, get t() { return this._t; }, set t(v) { this._t = v; pintar(v); } };
+      tl.fromTo(reloj, { t: 0 }, { t: 7.2, duration: 7.2, ease: "none" }, 0);
+
+      tl.fromTo("#build-mundo", { clipPath: "circle(0% at 540px 960px)" }, { clipPath: "circle(120% at 540px 960px)", duration: 0.3, ease: "power2.in" }, 0.12);
+      tl.fromTo("#build-t1 span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 0.7);
+      tl.fromTo(["#build-ficha", "#build-capas"], { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out", stagger: 0.1 }, 1.1);
+      tl.to(["#build-t1", "#build-ficha", "#build-capas"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 4.85);
+      tl.fromTo("#build-texturas", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.85, ease: "power2.inOut" }, 5.1);
+      tl.fromTo("#build-linea", { x: 0, opacity: 1 }, { x: 1080, duration: 0.85, ease: "power2.inOut" }, 5.1);
+      tl.to("#build-linea", { opacity: 0, duration: 0.05 }, 5.95);
+      tl.fromTo("#build-t2 span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 5.75);
+      window.__timelines["build"] = tl;
+    })();
+  </script>
+</template>

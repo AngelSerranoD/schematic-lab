@@ -50,3 +50,19 @@ docs/anuncio/
 # Capturas de la Store por idioma y carpeta de importación (pesan; se regeneran con scripts/capturas-store.mjs y scripts/fichas-csv.mjs --capturas)
 docs/store/capturas-idiomas/
 docs/store/listados/importar-0.3.0/
+
+# Trailer promocional (promo/): solo va al repo la fuente; el material se
+# copia con `npm run preparar` y los vídeos se renderizan
+promo/node_modules/
+promo/assets/
+promo/renders/
+promo/audio/
+promo/.hyperframes/
+promo/CLAUDE.md
+promo/AGENTS.md
+promo/musica/node_modules/
+promo/vertical/assets/
+promo/vertical/renders/
+promo/vertical/.hyperframes/
+promo/vertical/CLAUDE.md
+promo/vertical/AGENTS.md

@@ -1,0 +1,89 @@
+<!--
+  Schematic Lab — trailer 9:16 · plano 2 (3–8 s): «Drop any schematic». Las 6 tarjetas reales
+  de la biblioteca (captura 01) recolocadas en 3 × 2, como la rejilla de la app en una ventana estrecha.
+  © 2026 Ángel Serrano Domínguez. Todos los derechos reservados.
+-->
+<template>
+  <style>
+    @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #17130c; }
+    #drop-escena {
+      position: absolute; inset: 0; transform-origin: 50% 50%;
+      background-image:
+        linear-gradient(rgb(179 218 168 / 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(179 218 168 / 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .drop-hueco { position: absolute; width: 253px; height: 265px; border: 1px dashed rgb(179 218 168 / 0.28); }
+    .drop-tarjeta {
+      position: absolute; width: 253px; height: 265px;
+      background-image: url("assets/capturas/01-biblioteca.png");
+      background-size: 2112px 1188px; background-repeat: no-repeat;
+    }
+    #drop-t6 { z-index: 2; }
+    .drop-chip {
+      position: absolute; z-index: 3;
+      font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 30px; line-height: 1;
+      color: #b3daa8; background: #201a10; border: 1px solid rgb(179 218 168 / 0.7);
+      border-radius: 2px; padding: 10px 14px; white-space: nowrap;
+    }
+    #drop-titulo {
+      position: absolute; left: 160px; top: 330px;
+      font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: 124px;
+      line-height: 1.05; letter-spacing: -0.02em; color: #b3daa8; white-space: nowrap;
+    }
+    #drop-titulo span { display: inline-block; }
+    #drop-titulo .acento { background: #aabc6d; color: #17130c; padding: 0 14px; border-radius: 2px; }
+    #drop-formatos {
+      position: absolute; left: 164px; top: 610px;
+      font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 34px;
+      color: #a0bc8b; white-space: nowrap;
+    }
+    #drop-formatos span { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="drop" data-width="1080" data-height="1920">
+    <div id="drop-escena">
+      <div class="drop-hueco" style="left: 160px; top: 700px"></div>
+      <div class="drop-hueco" style="left: 413px; top: 700px"></div>
+      <div class="drop-hueco" style="left: 666px; top: 700px"></div>
+      <div class="drop-hueco" style="left: 160px; top: 965px"></div>
+      <div class="drop-hueco" style="left: 413px; top: 965px"></div>
+      <div class="drop-hueco" style="left: 666px; top: 965px"></div>
+      <div id="drop-t1" class="drop-tarjeta" style="left: 160px; top: 700px; background-position: -44px -217px"></div>
+      <div id="drop-t2" class="drop-tarjeta" style="left: 413px; top: 700px; background-position: -297px -217px"></div>
+      <div id="drop-t3" class="drop-tarjeta" style="left: 666px; top: 700px; background-position: -550px -217px"></div>
+      <div id="drop-t4" class="drop-tarjeta" style="left: 160px; top: 965px; background-position: -803px -217px"></div>
+      <div id="drop-t5" class="drop-tarjeta" style="left: 413px; top: 965px; background-position: -1056px -217px"></div>
+      <div id="drop-t6" class="drop-tarjeta" style="left: 666px; top: 965px; background-position: -1309px -217px"></div>
+      <div id="drop-c1" class="drop-chip" data-layout-ignore style="left: 186px; top: 790px">.schematic</div>
+      <div id="drop-c2" class="drop-chip" data-layout-ignore style="left: 480px; top: 790px">.nbt</div>
+      <div id="drop-c3" class="drop-chip" data-layout-ignore style="left: 720px; top: 790px">.schem</div>
+      <div id="drop-c4" class="drop-chip" data-layout-ignore style="left: 214px; top: 1055px">.schem</div>
+      <div id="drop-c5" class="drop-chip" data-layout-ignore style="left: 430px; top: 1055px">.litematic</div>
+      <div id="drop-c6" class="drop-chip" data-layout-ignore style="left: 683px; top: 1055px">.litematic</div>
+    </div>
+    <div id="drop-titulo"><span>Drop</span> <span class="acento">any</span><br /><span>schematic</span></div>
+    <div id="drop-formatos"><span>.litematic</span>  <span>.schem</span>  <span>.schematic</span>  <span>.nbt</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#drop-escena", { scale: 1.18, filter: "blur(10px)" }, { scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);
+      tl.fromTo(".drop-tarjeta", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+      for (let i = 1; i <= 6; i++) {
+        const llega = 0.72 + 0.35 * (i - 1);
+        tl.fromTo(`#drop-c${i}`, { y: -1100, opacity: 1 }, { y: 0, duration: 0.3, ease: "power2.in" }, llega - 0.3);
+        tl.to(`#drop-c${i}`, { opacity: 0, duration: 0.15, ease: "power2.in" }, llega + 0.45);
+        tl.fromTo(`#drop-t${i}`, { y: -40 }, { y: 0, duration: 0.7, ease: "elastic.out(1, 0.55)" }, llega);
+        tl.fromTo(`#drop-t${i}`, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, llega);
+      }
+      tl.fromTo("#drop-titulo span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 0.3);
+      tl.fromTo("#drop-formatos span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.08 }, 1.0);
+      tl.to(["#drop-titulo", "#drop-formatos"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 4.45);
+      tl.to(["#drop-t1", "#drop-t2", "#drop-t3", "#drop-t4", "#drop-t5", ".drop-hueco"], { opacity: 0, duration: 0.25, ease: "power2.in" }, 4.55);
+      tl.to("#drop-t6", { x: -252, y: -137, scale: 8, duration: 0.45, ease: "power3.in" }, 4.55);
+      window.__timelines["drop"] = tl;
+    })();
+  </script>
+</template>

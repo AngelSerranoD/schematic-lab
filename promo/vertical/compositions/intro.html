@@ -1,0 +1,70 @@
+<!--
+  Schematic Lab — trailer 9:16 · plano 1 (0–3 s): papel, cae un bloque, logotipo.
+  © 2026 Ángel Serrano Domínguez. Todos los derechos reservados.
+-->
+<template>
+  <style>
+    @font-face { font-family: "Silkscreen"; src: url("assets/fonts/silkscreen-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #ebf4e7; }
+    #intro-rejilla {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgb(114 91 49 / 0.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(114 91 49 / 0.13) 1px, transparent 1px),
+        linear-gradient(rgb(114 91 49 / 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(114 91 49 / 0.07) 1px, transparent 1px);
+      background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+    }
+    #intro-caida { position: absolute; left: 410px; top: 520px; width: 260px; height: 303px; }
+    #intro-zoom, #intro-cubo { position: absolute; inset: 0; }
+    #intro-zoom { transform-origin: 191px 186px; }
+    #intro-cubo { transform-origin: 130px 303px; }
+    #intro-cubo svg { width: 100%; height: 100%; overflow: visible; }
+    #intro-titulo {
+      position: absolute; left: 140px; width: 720px; top: 900px; text-align: center;
+      font-family: "Silkscreen", monospace; font-size: 80px; line-height: 1.15;
+      letter-spacing: 0.04em; color: #30261a; white-space: nowrap;
+    }
+    #intro-titulo span { display: inline-block; }
+    #intro-sub {
+      position: absolute; left: 140px; width: 720px; top: 1140px; text-align: center;
+      font-family: "Instrument Sans", sans-serif; font-weight: 500; font-size: 46px;
+      color: #66512b; white-space: nowrap;
+    }
+    #intro-sub span { display: inline-block; }
+    #intro-tinta { position: absolute; inset: 0; background: #17130c; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1080" data-height="1920">
+    <div id="intro-rejilla"></div>
+    <div id="intro-caida">
+      <div id="intro-zoom">
+        <div id="intro-cubo">
+          <svg viewBox="-120 -140 240 280" aria-hidden="true">
+            <polygon points="0,-130 113,-65 0,0 -113,-65" fill="#aabc6d" stroke="#30261a" stroke-width="3" stroke-linejoin="round" />
+            <polygon points="-113,-65 0,0 0,130 -113,65" fill="#959360" stroke="#30261a" stroke-width="3" stroke-linejoin="round" />
+            <polygon points="0,0 113,-65 113,65 0,130" fill="#725b31" stroke="#30261a" stroke-width="3" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div id="intro-titulo" aria-label="Schematic Lab"><span>S</span><span>C</span><span>H</span><span>E</span><span>M</span><span>A</span><span>T</span><span>I</span><span>C</span><br /><span>L</span><span>A</span><span>B</span></div>
+    <div id="intro-sub"><span>for</span> <span>Minecraft</span> <span>schematics</span></div>
+    <div id="intro-tinta"></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#intro-rejilla", { clipPath: "inset(0 0 72% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.8, ease: "expo.out" }, 0);
+      tl.fromTo("#intro-caida", { y: -560 }, { y: 0, duration: 1.0, ease: "power2.in" }, 0);
+      tl.fromTo("#intro-cubo", { scaleX: 1, scaleY: 1 }, { scaleX: 1.12, scaleY: 0.8, duration: 0.06, ease: "power2.out" }, 1.0);
+      tl.to("#intro-cubo", { scaleX: 1, scaleY: 1, duration: 0.9, ease: "elastic.out(1, 0.45)" }, 1.06);
+      tl.fromTo("#intro-titulo span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.05 }, 1.1);
+      tl.fromTo("#intro-sub span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 1.35);
+      tl.to(["#intro-titulo", "#intro-sub"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 2.5);
+      tl.fromTo("#intro-zoom", { scale: 1 }, { scale: 40, duration: 0.42, ease: "power3.in" }, 2.55);
+      tl.fromTo("#intro-tinta", { opacity: 0 }, { opacity: 1, duration: 0.07, ease: "none" }, 2.92);
+      window.__timelines["intro"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,99 @@
+<!--
+  Schematic Lab — trailer · plano 6 (25–28 s): «Library» en los 37 idiomas de la app
+  (clave barra.biblioteca de cada catálogo de src/i18n).
+  © 2026 Ángel Serrano Domínguez. Todos los derechos reservados.
+-->
+<template>
+  <style>
+    @font-face { font-family: "Silkscreen"; src: url("assets/fonts/silkscreen-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "Yu Gothic UI"; src: local("Yu Gothic UI"); }
+    @font-face { font-family: "Microsoft YaHei UI"; src: local("Microsoft YaHei UI"); }
+    @font-face { font-family: "Malgun Gothic"; src: local("Malgun Gothic"); }
+    @font-face { font-family: "Leelawadee UI"; src: local("Leelawadee UI"); }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #langs-papel {
+      position: absolute; inset: 0; background-color: #ebf4e7;
+      background-image:
+        linear-gradient(rgb(114 91 49 / 0.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(114 91 49 / 0.13) 1px, transparent 1px),
+        linear-gradient(rgb(114 91 49 / 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(114 91 49 / 0.07) 1px, transparent 1px);
+      background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+    }
+    #langs-palabra {
+      position: absolute; left: 150px; top: 250px; display: inline-block;
+      font-family: "Silkscreen", "Segoe UI", "Yu Gothic UI", "Microsoft YaHei UI", "Malgun Gothic", "Leelawadee UI", sans-serif;
+      font-size: 150px; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase;
+      color: #30261a; white-space: nowrap;
+    }
+    #langs-cuenta {
+      position: absolute; left: 156px; top: 500px;
+      font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 40px;
+      font-variant-numeric: tabular-nums; color: #66512b; white-space: nowrap;
+    }
+    #langs-linea {
+      position: absolute; left: 150px; top: 700px;
+      font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: 96px;
+      line-height: 1.05; letter-spacing: -0.02em; color: #30261a; white-space: nowrap;
+    }
+    #langs-linea span { display: inline-block; }
+    #langs-linea .acento { background: #aabc6d; padding: 0 14px; border-radius: 2px; }
+    #langs-linea .punto { color: #66512b; margin: 0 18px; }
+  </style>
+  <div id="root" data-composition-id="langs" data-width="1920" data-height="1080">
+    <div id="langs-papel">
+      <div id="langs-palabra" lang="es">Biblioteca</div>
+      <div id="langs-cuenta">01 / 37</div>
+      <div id="langs-linea"><span class="acento">37 languages</span><span class="punto">·</span><span>Offline</span><span class="punto">·</span><span>No account</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      // [código, texto] — termina en inglés, donde aterriza la rueda.
+      const PALABRAS = [
+        ["es", "Biblioteca"], ["fr", "Bibliothèque"], ["ja", "ライブラリ"], ["de", "Bibliothek"],
+        ["ru", "Библиотека"], ["ar", "المكتبة"], ["it", "Libreria"], ["zh-CN", "库"],
+        ["pt-BR", "Biblioteca"], ["ko", "라이브러리"], ["el", "Βιβλιοθήκη"], ["nl", "Bibliotheek"],
+        ["he", "ספרייה"], ["pl", "Biblioteka"], ["th", "คลัง"], ["tr", "Kitaplık"],
+        ["uk", "Бібліотека"], ["vi", "Thư viện"], ["zh-TW", "資料庫"], ["sv", "Bibliotek"],
+        ["fi", "Kirjasto"], ["da", "Bibliotek"], ["nb", "Bibliotek"], ["cs", "Knihovna"],
+        ["sk", "Knižnica"], ["hu", "Könyvtár"], ["ro", "Bibliotecă"], ["bg", "Библиотека"],
+        ["hr", "Biblioteka"], ["sr-Latn", "Biblioteka"], ["sl", "Knjižnica"], ["lt", "Biblioteka"],
+        ["lv", "Bibliotēka"], ["et", "Raamatukogu"], ["pt-PT", "Biblioteca"], ["id", "Pustaka"],
+        ["en", "Library"],
+      ];
+      const RTL = new Set(["ar", "he"]);
+      const N = PALABRAS.length;
+      // Cada palabra cambia en t_i = 0,25 + 1,75 · (1 − (1 − i/36)²): rápido al principio, frena al final.
+      const T = PALABRAS.map((_, i) => 0.25 + 1.75 * (1 - (1 - i / (N - 1)) ** 2));
+
+      const palabra = document.getElementById("langs-palabra");
+      const cuenta = document.getElementById("langs-cuenta");
+
+      function pintar(t) {
+        let i = 0;
+        for (let k = 0; k < N; k++) if (t >= T[k]) i = k;
+        const [codigo, texto] = PALABRAS[i];
+        palabra.textContent = texto;
+        palabra.lang = codigo;
+        palabra.dir = RTL.has(codigo) ? "rtl" : "ltr";
+        cuenta.textContent = `${String(i + 1).padStart(2, "0")} / ${N}`;
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const reloj = { _t: 0, get t() { return this._t; }, set t(v) { this._t = v; pintar(v); } };
+      tl.fromTo(reloj, { t: 0 }, { t: 3, duration: 3, ease: "none" }, 0);
+
+      // Entrada: el papel sube en látigo sobre el visor oscuro.
+      tl.fromTo("#langs-papel", { yPercent: 100, filter: "blur(12px)" }, { yPercent: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 0);
+      tl.fromTo("#langs-linea span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 0.7);
+
+      // Salida: todo se desenfoca palabra a palabra antes del cierre.
+      tl.to(["#langs-palabra", "#langs-cuenta", "#langs-linea"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in", stagger: 0.05 }, 2.72);
+
+      window.__timelines["langs"] = tl;
+    })();
+  </script>
+</template>

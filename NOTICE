@@ -88,3 +88,14 @@ obtenidos de los paquetes @fontsource 5.3.0):
   (https://github.com/JetBrains/JetBrainsMono)
 - Silkscreen — Copyright 2001 The Silkscreen Project Authors
   (https://github.com/googlefonts/silkscreen)
+
+Trailer promocional (promo/, fuera de la app; no se distribuye con ella):
+- promo/musica/grabar.mjs y grabador.html están adaptados de la skill
+  prod-by-claude de HeyGen (hyperframes-community-skills, Apache-2.0) —
+  https://github.com/heygen-com/hyperframes-community-skills
+- Herramientas que se instalan con npm solo en promo/ (no van al repositorio):
+  HyperFrames (Apache-2.0), GSAP (licencia estándar de GSAP), Strudel
+  (@strudel/web, AGPL-3.0, solo para grabar la pista; la música es original)
+  y puppeteer-core (Apache-2.0).
+- Efectos de sonido de la skill media-use de HyperFrames, licencia de Pixabay
+  (se copian a promo/assets/ con `npm run preparar`).

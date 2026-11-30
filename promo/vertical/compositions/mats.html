@@ -1,0 +1,109 @@
+<!--
+  Schematic Lab — trailer 9:16 · plano 4 (15–21 s): panel de materiales real (captura 03),
+  cifras que cuentan y el pago: 3,456 bloques = 54 stacks = 2 shulker boxes.
+  © 2026 Ángel Serrano Domínguez. Todos los derechos reservados.
+-->
+<template>
+  <style>
+    @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #201a10; }
+    #mats-ventana { position: absolute; left: 0; top: 600px; width: 1080px; height: 1320px; overflow: hidden; }
+    #mats-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    #mats-cam img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    .mats-cifra {
+      position: absolute; top: 279px; height: 26px; background: #201a10;
+      font-family: "JetBrains Mono", monospace; font-weight: 400; font-size: 24px; line-height: 26px;
+      font-variant-numeric: tabular-nums; color: #b3daa8; text-align: right;
+    }
+    #mats-titulo {
+      position: absolute; left: 140px; top: 330px;
+      font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: 100px;
+      line-height: 1.08; letter-spacing: -0.02em; color: #b3daa8; white-space: nowrap;
+    }
+    #mats-titulo span { display: inline-block; }
+    #mats-titulo .acento { background: #aabc6d; color: #17130c; padding: 0 12px; border-radius: 2px; }
+    #mats-papel {
+      position: absolute; inset: 0; background-color: #ebf4e7;
+      background-image:
+        linear-gradient(rgb(114 91 49 / 0.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(114 91 49 / 0.13) 1px, transparent 1px),
+        linear-gradient(rgb(114 91 49 / 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(114 91 49 / 0.07) 1px, transparent 1px);
+      background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+    }
+    .mats-fila { position: absolute; left: 140px; white-space: nowrap; color: #30261a; }
+    .mats-num { font-family: "JetBrains Mono", monospace; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .mats-txt { font-family: "Instrument Sans", sans-serif; font-weight: 600; color: #66512b; }
+    #mats-f1 { top: 360px; }
+    #mats-f1 .mats-num { font-size: 200px; letter-spacing: -0.03em; }
+    #mats-f1b { top: 610px; }
+    #mats-f1b .mats-txt { font-size: 80px; }
+    #mats-f2, #mats-f3 { transform-origin: 0 50%; }
+    #mats-f2 { top: 780px; }
+    #mats-f3 { top: 940px; }
+    #mats-f2 .mats-num, #mats-f3 .mats-num { font-size: 110px; }
+    #mats-f2 .mats-txt, #mats-f3 .mats-txt { font-size: 66px; margin-left: 16px; color: #30261a; }
+    #mats-f3 .caja { display: inline-block; background: #aabc6d; border-radius: 2px; padding: 0 18px 0 14px; }
+    .igual { font-family: "JetBrains Mono", monospace; font-weight: 400; font-size: 88px; color: #66512b; margin-right: 18px; }
+  </style>
+  <div id="root" data-composition-id="mats" data-width="1080" data-height="1920">
+    <div id="mats-ventana">
+      <div id="mats-cam">
+        <img src="assets/capturas/03-materiales.png" alt="" />
+        <div id="mats-n1" class="mats-cifra" data-layout-ignore style="left: 1540px; width: 48px">241</div>
+        <div id="mats-n2" class="mats-cifra" data-layout-ignore style="left: 1705px; width: 36px">18</div>
+        <div id="mats-n3" class="mats-cifra" data-layout-ignore style="left: 1870px; width: 25px">1</div>
+      </div>
+    </div>
+    <div id="mats-titulo"><span>Know</span> <span class="acento">exactly</span><br /><span>what</span> <span>to</span> <span>gather</span></div>
+    <div id="mats-papel">
+      <div id="mats-f1" class="mats-fila"><span id="mats-bloques" class="mats-num">3,456</span></div>
+      <div id="mats-f1b" class="mats-fila"><span class="mats-txt">blocks</span></div>
+      <div id="mats-f2" class="mats-fila"><span class="igual">=</span><span class="mats-num">54</span><span class="mats-txt">stacks</span></div>
+      <div id="mats-f3" class="mats-fila"><span class="igual">=</span><span class="caja"><span class="mats-num">2</span><span class="mats-txt">shulker boxes</span></span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const n1 = document.getElementById("mats-n1");
+      const n2 = document.getElementById("mats-n2");
+      const n3 = document.getElementById("mats-n3");
+      const bloques = document.getElementById("mats-bloques");
+      const fmt = new Intl.NumberFormat("en-US");
+      const sube = (t, desde, dur, hasta) => {
+        const p = Math.min(1, Math.max(0, (t - desde) / dur));
+        return Math.round(hasta * (1 - (1 - p) ** 3));
+      };
+      const reloj = {
+        _t: 0,
+        get t() { return this._t; },
+        set t(v) {
+          this._t = v;
+          n1.textContent = String(sube(v, 1.1, 0.9, 241));
+          n2.textContent = String(sube(v, 1.25, 0.75, 18));
+          n3.textContent = String(sube(v, 1.4, 0.3, 1));
+          const p = Math.min(1, Math.max(0, (v - 3.45) / 1.0));
+          bloques.textContent = fmt.format(Math.round(3456 * (1 - (1 - p) ** 4)));
+        },
+      };
+      tl.fromTo(reloj, { t: 0 }, { t: 6, duration: 6, ease: "none" }, 0);
+
+      tl.fromTo(".mats-cifra", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 1.05);
+      // Corte a juego con el visor del plano 3 y empuje hasta el panel de materiales.
+      tl.fromTo("#mats-cam", { scale: 1, x: -150, y: -140 }, { scale: 1.65, x: -2232, y: -198, duration: 0.7, ease: "power2.inOut" }, 0.4);
+      tl.fromTo("#mats-titulo span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 1.15);
+      tl.to("#mats-titulo", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 3.0);
+
+      tl.fromTo("#mats-papel", { clipPath: "circle(0% at 881px 885px)" }, { clipPath: "circle(150% at 881px 885px)", duration: 0.4, ease: "power2.in" }, 3.1);
+      tl.fromTo(["#mats-f1", "#mats-f1b"], { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 3.45);
+      tl.fromTo("#mats-f2", { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, 4.5);
+      tl.fromTo("#mats-f2", { scale: 0.6 }, { scale: 1, duration: 0.7, ease: "elastic.out(1, 0.55)" }, 4.5);
+      tl.fromTo("#mats-f3", { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, 4.9);
+      tl.fromTo("#mats-f3", { scale: 0.6 }, { scale: 1, duration: 0.7, ease: "elastic.out(1, 0.55)" }, 4.9);
+      window.__timelines["mats"] = tl;
+    })();
+  </script>
+</template>
