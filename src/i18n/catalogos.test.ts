@@ -1,7 +1,7 @@
 // Schematic Lab — © 2026 Ángel Serrano Domínguez. Todos los derechos reservados.
 // Ver LICENSE y NOTICE.
 
-// Comprueba los 13 catálogos traducidos contra el español (docs/idiomas.md):
+// Comprueba los 36 catálogos traducidos contra el español (docs/idiomas.md):
 // mismas claves, mismas {variables}, nada vacío y todas las formas de plural
 // que pide cada idioma.
 
@@ -32,13 +32,25 @@ import { el } from "./catalogos/el";
 import { bg } from "./catalogos/bg";
 import { hr } from "./catalogos/hr";
 import { srLatn } from "./catalogos/sr-Latn";
+import { sl } from "./catalogos/sl";
+import { lt } from "./catalogos/lt";
+import { lv } from "./catalogos/lv";
+import { et } from "./catalogos/et";
+import { ptPT } from "./catalogos/pt-PT";
+import { vi } from "./catalogos/vi";
+import { zhTW } from "./catalogos/zh-TW";
+import { th } from "./catalogos/th";
+import { id } from "./catalogos/id";
+import { ar } from "./catalogos/ar";
+import { he } from "./catalogos/he";
 import { datosIdioma, idiomaDelSistema, IDIOMAS, type Idioma } from "./idiomas";
 import { cargar } from "./index";
 
-/** Los 23 idiomas de la 0.3.0 (tareas 27 y 28) aún no tienen catálogo propio. */
+/** Los 36 idiomas con catálogo propio (todos menos el español). */
 const CATALOGOS: Partial<Record<Exclude<Idioma, "es">, Record<string, string>>> = {
   en, fr, de, it: italiano, "pt-BR": ptBR, nl, pl, ru, uk, tr, "zh-CN": zhCN, ja, ko,
   sv, fi, da, nb, cs, sk, hu, ro, el, bg, hr, "sr-Latn": srLatn,
+  sl, lt, lv, et, "pt-PT": ptPT, vi, "zh-TW": zhTW, th, id, ar, he,
 };
 
 const variables = (texto: string) => [...texto.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
@@ -49,9 +61,9 @@ const BASES_PLURALES = Object.keys(es)
   .map((c) => c.slice(0, -".other".length));
 
 describe("catálogos", () => {
-  it("los 13 primeros idiomas (salvo el español) tienen catálogo y todos pertenecen a la lista", () => {
+  it("los 37 idiomas (salvo el español) tienen catálogo y todos pertenecen a la lista", () => {
     const codigos = Object.keys(CATALOGOS);
-    for (const c of IDIOMAS.slice(0, 14).map((i) => i.codigo).filter((c) => c !== "es")) {
+    for (const c of IDIOMAS.map((i) => i.codigo).filter((c) => c !== "es")) {
       expect(codigos, c).toContain(c);
     }
     for (const c of codigos) expect(IDIOMAS.map((i) => i.codigo), c).toContain(c);
