@@ -27,7 +27,7 @@
     }
     #end-boton {
       position: absolute; left: 524px; top: 560px; transform-origin: 0 50%;
-      font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: 56px; line-height: 1;
+      font-family: var(--f-texto); font-weight: 600; font-size: 56px; line-height: 1;
       color: #30261a; background: #aabc6d; border: 1px solid #30261a; border-radius: 2px;
       padding: 26px 40px; white-space: nowrap;
     }
@@ -41,12 +41,14 @@
     <div id="end-papel">
       <div id="end-caida"><div id="end-icono"><img src="assets/icono.png" alt="Schematic Lab" /></div></div>
       <div id="end-marca">SCHEMATIC LAB</div>
-      <div id="end-boton">Free on the Microsoft Store</div>
+      <div id="end-boton"></div>
       <div id="end-web">aserrano.dev</div>
     </div>
   </div>
   <script>
     (function () {
+      window.ponerTexto(document.getElementById("end-boton"), window.TEXTOS.end.boton);
+
       const tl = gsap.timeline({ paused: true });
 
       // Entrada: barrido de papel desde la izquierda sobre los idiomas (mismo papel).

@@ -35,7 +35,7 @@
     }
     #langs-linea {
       position: absolute; left: 150px; top: 700px;
-      font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: 96px;
+      font-family: var(--f-texto); font-weight: 600; font-size: 96px;
       line-height: 1.05; letter-spacing: -0.02em; color: #30261a; white-space: nowrap;
     }
     #langs-linea span { display: inline-block; }
@@ -46,24 +46,32 @@
     <div id="langs-papel">
       <div id="langs-palabra" lang="es">Biblioteca</div>
       <div id="langs-cuenta">01 / 37</div>
-      <div id="langs-linea"><span class="acento">37 languages</span><span class="punto">·</span><span>Offline</span><span class="punto">·</span><span>No account</span></div>
+      <div id="langs-linea"></div>
     </div>
   </div>
   <script>
     (function () {
-      // [código, texto] — termina en inglés, donde aterriza la rueda.
-      const PALABRAS = [
-        ["es", "Biblioteca"], ["fr", "Bibliothèque"], ["ja", "ライブラリ"], ["de", "Bibliothek"],
-        ["ru", "Библиотека"], ["ar", "المكتبة"], ["it", "Libreria"], ["zh-CN", "库"],
-        ["pt-BR", "Biblioteca"], ["ko", "라이브러리"], ["el", "Βιβλιοθήκη"], ["nl", "Bibliotheek"],
-        ["he", "ספרייה"], ["pl", "Biblioteka"], ["th", "คลัง"], ["tr", "Kitaplık"],
-        ["uk", "Бібліотека"], ["vi", "Thư viện"], ["zh-TW", "資料庫"], ["sv", "Bibliotek"],
-        ["fi", "Kirjasto"], ["da", "Bibliotek"], ["nb", "Bibliotek"], ["cs", "Knihovna"],
-        ["sk", "Knižnica"], ["hu", "Könyvtár"], ["ro", "Bibliotecă"], ["bg", "Библиотека"],
-        ["hr", "Biblioteka"], ["sr-Latn", "Biblioteka"], ["sl", "Knjižnica"], ["lt", "Biblioteka"],
-        ["lv", "Bibliotēka"], ["et", "Raamatukogu"], ["pt-PT", "Biblioteca"], ["id", "Pustaka"],
-        ["en", "Library"],
-      ];
+      const TX = window.TEXTOS;
+      // [código, texto] — termina en el idioma del trailer, donde aterriza la rueda.
+      const PALABRAS = TX.langs.palabras;
+
+      // Línea de abajo: tres piezas separadas por puntos medios (la primera, con acento).
+      const linea = document.getElementById("langs-linea");
+      TX.langs.linea.forEach((texto, i) => {
+        if (i > 0) {
+          const punto = document.createElement("span");
+          punto.className = "punto";
+          punto.textContent = "·";
+          linea.appendChild(punto);
+        }
+        const span = document.createElement("span");
+        const acento = /^\*.*\*$/.test(texto);
+        span.textContent = acento ? texto.slice(1, -1) : texto;
+        if (acento) span.className = "acento";
+        linea.appendChild(span);
+      });
+      linea.dir = TX.dir;
+      if (TX.tam["langs-linea"]) linea.style.fontSize = `${TX.tam["langs-linea"]}px`;
       const RTL = new Set(["ar", "he"]);
       const N = PALABRAS.length;
       // Cada palabra cambia en una fusa de la música (0,0625 s), como una tragaperras.
@@ -79,6 +87,10 @@
         palabra.textContent = texto;
         palabra.lang = codigo;
         palabra.dir = RTL.has(codigo) ? "rtl" : "ltr";
+        // La palabra en la que aterriza (la que se queda en pantalla) va entera en una sola
+        // fuente: si lleva letras que Silkscreen no tiene (Ē, Ă, Ž, İ, Ư…), la de sistema.
+        const extendida = i === N - 1 && /[Ā-ɏḀ-ỿ]/.test(texto);
+        palabra.style.fontFamily = extendida ? '"SL Segoe", "Segoe UI", sans-serif' : "";
         cuenta.textContent = `${String(i + 1).padStart(2, "0")} / ${N}`;
       }
 

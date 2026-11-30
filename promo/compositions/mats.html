@@ -18,7 +18,7 @@
     }
     #mats-titulo {
       position: absolute; left: 150px; top: 470px;
-      font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: 96px;
+      font-family: var(--f-texto); font-weight: 600; font-size: 96px;
       line-height: 1.08; letter-spacing: -0.02em; color: #b3daa8; white-space: nowrap;
     }
     #mats-titulo span { display: inline-block; }
@@ -34,17 +34,21 @@
     }
     .mats-fila { position: absolute; left: 200px; white-space: nowrap; color: #30261a; }
     .mats-num { font-family: "JetBrains Mono", monospace; font-weight: 500; font-variant-numeric: tabular-nums; }
-    .mats-txt { font-family: "Instrument Sans", sans-serif; font-weight: 600; color: #66512b; }
+    .mats-txt { font-family: var(--f-texto); font-weight: 600; color: #66512b; }
     #mats-f1 { top: 180px; }
-    #mats-f1 .mats-num { font-size: 240px; letter-spacing: -0.03em; }
-    #mats-f1 .mats-txt { font-size: 80px; margin-left: 28px; }
+    #mats-f1 .mats-num { font-size: calc(240px * var(--k, 1)); letter-spacing: -0.03em; }
+    #mats-f1 .mats-txt { font-size: calc(80px * var(--k, 1)); }
+    #mats-f1 .mats-txt.tras { margin-inline-start: 28px; }
+    #mats-f1 .mats-txt.ante { margin-inline-end: 28px; }
     #mats-f2, #mats-f3 { transform-origin: 0 50%; }
     #mats-f2 { top: 520px; }
     #mats-f3 { top: 680px; }
-    #mats-f2 .mats-num, #mats-f3 .mats-num { font-size: 120px; }
-    #mats-f2 .mats-txt, #mats-f3 .mats-txt { font-size: 80px; margin-left: 20px; color: #30261a; }
-    #mats-f3 .caja { display: inline-block; background: #aabc6d; border-radius: 2px; padding: 0 20px 0 16px; }
-    .igual { font-family: "JetBrains Mono", monospace; font-weight: 400; font-size: 96px; color: #66512b; margin-right: 24px; }
+    #mats-f2 .mats-num, #mats-f3 .mats-num { font-size: calc(120px * var(--k, 1)); }
+    #mats-f2 .mats-txt, #mats-f3 .mats-txt { font-size: calc(80px * var(--k, 1)); color: #30261a; }
+    #mats-f2 .mats-txt.tras, #mats-f3 .mats-txt.tras { margin-inline-start: 20px; }
+    #mats-f2 .mats-txt.ante, #mats-f3 .mats-txt.ante { margin-inline-end: 20px; }
+    #mats-f3 .caja { display: inline-block; background: #aabc6d; border-radius: 2px; padding-block: 0; padding-inline: 16px 20px; }
+    .igual { font-family: "JetBrains Mono", monospace; font-weight: 400; font-size: calc(96px * var(--k, 1)); color: #66512b; margin-inline-end: 24px; }
   </style>
   <div id="root" data-composition-id="mats" data-width="1920" data-height="1080">
     <div id="mats-cam">
@@ -53,21 +57,70 @@
       <div id="mats-n2" class="mats-cifra" data-layout-ignore style="left: 1705px; width: 36px">18</div>
       <div id="mats-n3" class="mats-cifra" data-layout-ignore style="left: 1870px; width: 25px">1</div>
     </div>
-    <div id="mats-titulo"><span>Know</span> <span class="acento">exactly</span><br /><span>what</span> <span>to</span> <span>gather</span></div>
+    <div id="mats-titulo"></div>
     <div id="mats-papel">
-      <div id="mats-f1" class="mats-fila"><span id="mats-bloques" class="mats-num">3,456</span><span class="mats-txt">blocks</span></div>
-      <div id="mats-f2" class="mats-fila"><span class="igual">=</span><span class="mats-num">54</span><span class="mats-txt">stacks</span></div>
-      <div id="mats-f3" class="mats-fila"><span class="igual">=</span><span class="caja"><span class="mats-num">2</span><span class="mats-txt">shulker boxes</span></span></div>
+      <div id="mats-f1" class="mats-fila"><span id="mats-bloques" class="mats-num">3,456</span></div>
+      <div id="mats-f2" class="mats-fila"><span class="igual">=</span><span class="mats-num">54</span></div>
+      <div id="mats-f3" class="mats-fila"><span class="igual">=</span><span class="caja"><span class="mats-num">2</span></span></div>
     </div>
   </div>
   <script>
     (function () {
+      const T = window.TEXTOS;
+      window.ponerTitulo(document.getElementById("mats-titulo"), T.mats.titulo);
+
+      // Unidades del catálogo de la app: [antes, después] del número. El espacio que
+      // las separa del número es un margen fijo; sin espacio (p. ej. «블록 3,456개»), ninguno.
+      function unidad(num, [antes, despues]) {
+        const pieza = (texto, lado) => {
+          const span = document.createElement("span");
+          const pegado = lado === "ante" ? !/\s$/.test(texto) : !/^\s/.test(texto);
+          span.className = pegado ? "mats-txt" : `mats-txt ${lado}`;
+          span.textContent = texto.trim();
+          return span;
+        };
+        if (antes.trim()) num.before(pieza(antes, "ante"));
+        if (despues.trim()) num.after(pieza(despues, "tras"));
+      }
+      const nums = document.querySelectorAll("#mats-papel .mats-num");
+      unidad(nums[0], T.mats.bloques);
+      unidad(nums[1], T.mats.stacks);
+      unidad(nums[2], T.mats.shulkers);
+      for (const id of ["mats-f1", "mats-f2", "mats-f3"]) {
+        const fila = document.getElementById(id);
+        fila.dir = T.dir;
+        // De derecha a izquierda: las filas se alinean por la derecha (mismo sitio, ancho fijo).
+        if (T.dir === "rtl") {
+          fila.style.width = "1000px";
+          fila.style.transformOrigin = "100% 50%";
+        }
+        // En estas filas `tam` es un factor de escala del tamaño de letra (mezclan 240/120/80 px).
+        if (T.tam[id]) fila.style.setProperty("--k", String(T.tam[id]));
+      }
+
+      // Captura espejada: las cifras del resumen están al otro lado y alineadas a la izquierda,
+      // y el titular pasa al lado del visor (el panel queda a la izquierda).
+      if (T.espejo) {
+        const titulo = document.getElementById("mats-titulo");
+        titulo.style.left = "auto";
+        titulo.style.right = "150px";
+        titulo.style.top = "200px"; // por encima del modelo, que aquí queda a la derecha
+        document.querySelectorAll(".mats-cifra").forEach((el) => {
+          el.style.right = el.style.left;
+          el.style.left = "auto";
+          el.style.textAlign = "left";
+        });
+      }
+
       const tl = gsap.timeline({ paused: true });
       const n1 = document.getElementById("mats-n1");
       const n2 = document.getElementById("mats-n2");
       const n3 = document.getElementById("mats-n3");
       const bloques = document.getElementById("mats-bloques");
-      const fmt = new Intl.NumberFormat("en-US");
+      const formato = new Intl.NumberFormat(T.intl);
+      // Separador de miles con espacio (ru, fr, sv…): el espacio fino (U+202F) en todos,
+      // que en la fuente monoespaciada no abre un hueco de una cifra entera.
+      const fmt = { format: (n) => formato.format(n).replace(/[\u00a0\u202f ]/g, "\u202f") };
 
       // Cifras: función pura del tiempo local (GSAP escribe `t`, el setter pinta).
       const sube = (t, desde, dur, hasta) => {
@@ -91,12 +144,13 @@
       tl.fromTo(".mats-cifra", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 0.95);
 
       // Corte a juego desde la captura 02 (se abre la pestaña Materials) y empuje al panel.
-      tl.fromTo("#mats-cam", { scale: 1, x: 0, y: 0 }, { scale: 2, x: -1920, y: -256, duration: 0.7, ease: "power2.inOut" }, 0.4);
+      tl.fromTo("#mats-cam", { scale: 1, x: 0, y: 0 }, { scale: 2, x: window.camX(2, -1920), y: -256, duration: 0.7, ease: "power2.inOut" }, 0.4);
       tl.fromTo("#mats-titulo span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 1.15);
       tl.to("#mats-titulo", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 2.85);
 
       // Pago en papel: iris desde la cifra de shulkers.
-      tl.fromTo("#mats-papel", { clipPath: "circle(0% at 1854px 330px)" }, { clipPath: "circle(140% at 1854px 330px)", duration: 0.4, ease: "power2.in" }, 3.0);
+      const iris = T.espejo ? 66 : 1854;
+      tl.fromTo("#mats-papel", { clipPath: `circle(0% at ${iris}px 330px)` }, { clipPath: `circle(140% at ${iris}px 330px)`, duration: 0.4, ease: "power2.in" }, 3.0);
       tl.fromTo("#mats-f1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 3.25);
       tl.fromTo("#mats-f2", { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, 4.5);
       tl.fromTo("#mats-f2", { scale: 0.6 }, { scale: 1, duration: 0.7, ease: "elastic.out(1, 0.55)" }, 4.5);

@@ -58,6 +58,14 @@ promo/assets/
 promo/renders/
 promo/audio/
 promo/.hyperframes/
+promo/.idiomas/
+promo/superhero/assets/
+promo/superhero/.hyperframes/
+promo/superhero/.revision/
+promo/superhero/hyperframes.json
+promo/superhero/meta.json
+promo/superhero/CLAUDE.md
+promo/superhero/AGENTS.md
 promo/CLAUDE.md
 promo/AGENTS.md
 promo/musica/node_modules/

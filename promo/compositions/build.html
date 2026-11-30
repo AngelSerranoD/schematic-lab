@@ -20,7 +20,7 @@
     #build-lienzo { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
     .build-titulo {
       position: absolute; left: 96px;
-      font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: 124px;
+      font-family: var(--f-texto); font-weight: 600; font-size: 124px;
       line-height: 1.05; letter-spacing: -0.02em; white-space: nowrap;
     }
     .build-titulo span { display: inline-block; }
@@ -31,7 +31,7 @@
       font-family: "JetBrains Mono", monospace; font-weight: 500; font-variant-numeric: tabular-nums;
       color: #66512b; white-space: nowrap;
     }
-    #build-ficha { top: 372px; font-size: 34px; }
+    #build-ficha { top: 372px; font-size: 34px; font-family: var(--f-cifras); }
     #build-capas { top: 430px; font-size: 34px; }
     #build-texturas { position: absolute; inset: 0; }
     #build-texturas img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
@@ -42,18 +42,36 @@
   <div id="root" data-composition-id="build" data-width="1920" data-height="1080">
     <div id="build-mundo">
       <canvas id="build-lienzo" width="1920" height="1080"></canvas>
-      <div id="build-t1" class="build-titulo"><span>See</span> <span>it</span> <span>in</span> <span class="acento">3D</span></div>
-      <div id="build-ficha" class="build-dato">Test House · 241 blocks · 7 × 6 × 8</div>
+      <div id="build-t1" class="build-titulo"></div>
+      <div id="build-ficha" class="build-dato"></div>
       <div id="build-capas" class="build-dato">Y 0</div>
       <div id="build-texturas">
         <img src="assets/capturas/02-visor-3d.png" alt="" />
-        <div id="build-t2" class="build-titulo"><span>With</span> <span class="acento">your</span> <span>game's</span> <span>textures</span></div>
+        <div id="build-t2" class="build-titulo"></div>
       </div>
       <div id="build-linea"></div>
     </div>
   </div>
   <script>
     (function () {
+      const T = window.TEXTOS;
+      window.ponerTitulo(document.getElementById("build-t1"), T.build.t1);
+      window.ponerTitulo(document.getElementById("build-t2"), T.build.t2);
+      window.ponerTexto(document.getElementById("build-ficha"), T.build.ficha);
+      // Titular en dos líneas: la ficha y el contador bajan una línea.
+      if (Array.isArray(T.build.t1[0])) {
+        document.getElementById("build-ficha").style.top = "502px";
+        document.getElementById("build-capas").style.top = "560px";
+      }
+      // Captura 02 espejada: el panel de datos queda a la izquierda; el titular va sobre el visor.
+      if (T.espejo) {
+        const t2 = document.getElementById("build-t2");
+        t2.style.left = "auto";
+        t2.style.right = "96px";
+      }
+      // En la captura 02 espejada el modelo queda 290 px más a la derecha (medido en ar y he).
+      const CX_CAPTURA = 830 + (T.espejo ? 290 : 0);
+
       const tl = gsap.timeline({ paused: true });
       const lienzo = document.getElementById("build-lienzo");
       const capasTxt = document.getElementById("build-capas");
@@ -76,7 +94,7 @@
           yaw: 28 + 72 * Math.min(1, t / 7.2),
           pitch: 28,
           escala: 80 + 6 * m,
-          cx: 1250 - 420 * m,
+          cx: 1250 + (CX_CAPTURA - 1250) * m,
           cy: 600 + 65 * m,
           tema: "papel",
           suelo: Math.min(1, Math.max(0, (t - 0.1) / 0.4)),

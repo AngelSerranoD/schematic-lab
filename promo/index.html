@@ -10,8 +10,39 @@
     <meta name="viewport" content="width=1920, height=1080" />
     <script src="assets/lib/gsap.min.js"></script>
     <script src="assets/datos/casita.js"></script>
+    <script src="js/textos.js"></script>
     <script src="js/plano.js"></script>
     <style>
+      /* Latín extendido (pl cs sk hu ro hr sr-Latn sl lt lv et tr): mismo tipo, otro archivo. */
+      @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-latin-ext-500-normal.woff2") format("woff2"); font-weight: 500; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-latin-ext-600-normal.woff2") format("woff2"); font-weight: 600; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-ext-500-normal.woff2") format("woff2"); font-weight: 500; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+      /* Escrituras que Instrument Sans no cubre: la fuente de Windows que usa la app
+         (src/estilos/base.css), primero, para que cada línea salga entera en una fuente. */
+      @font-face { font-family: "SL Segoe"; src: local("Segoe UI"); font-weight: 400 500; }
+      @font-face { font-family: "SL Segoe"; src: local("Segoe UI Semibold"); font-weight: 600; }
+      @font-face { font-family: "SL YuGothic"; src: local("Yu Gothic UI Regular"), local("YuGothicUI-Regular"), local("Yu Gothic UI"); font-weight: 400 500; }
+      @font-face { font-family: "SL YuGothic"; src: local("Yu Gothic UI Semibold"), local("YuGothicUI-Semibold"); font-weight: 600; }
+      @font-face { font-family: "SL YaHei"; src: local("Microsoft YaHei UI"); font-weight: 400 500; }
+      @font-face { font-family: "SL YaHei"; src: local("Microsoft YaHei UI Bold"); font-weight: 600; }
+      @font-face { font-family: "SL JhengHei"; src: local("Microsoft JhengHei UI"); font-weight: 400 500; }
+      @font-face { font-family: "SL JhengHei"; src: local("Microsoft JhengHei UI Bold"); font-weight: 600; }
+      @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic"); font-weight: 400 500; }
+      @font-face { font-family: "SL Malgun"; src: local("Malgun Gothic Bold"); font-weight: 600; }
+      @font-face { font-family: "SL Leelawadee"; src: local("Leelawadee UI"); font-weight: 400 500; }
+      @font-face { font-family: "SL Leelawadee"; src: local("Leelawadee UI Bold"); font-weight: 600; }
+      :root {
+        --f-texto: "Instrument Sans", sans-serif;
+        --f-cifras: "JetBrains Mono", monospace;
+        --f-rotulo: "Silkscreen", monospace;
+      }
+      :root:lang(el), :root:lang(ru), :root:lang(uk), :root:lang(bg), :root:lang(vi),
+      :root:lang(ar), :root:lang(he) { --f-texto: "SL Segoe", sans-serif; --f-cifras: "SL Segoe", sans-serif; }
+      :root:lang(ja) { --f-texto: "SL YuGothic", sans-serif; --f-cifras: "SL YuGothic", sans-serif; }
+      :root:lang(zh-CN) { --f-texto: "SL YaHei", sans-serif; --f-cifras: "SL YaHei", sans-serif; }
+      :root:lang(zh-TW) { --f-texto: "SL JhengHei", sans-serif; --f-cifras: "SL JhengHei", sans-serif; }
+      :root:lang(ko) { --f-texto: "SL Malgun", sans-serif; --f-cifras: "SL Malgun", sans-serif; }
+      :root:lang(th) { --f-texto: "SL Leelawadee", sans-serif; --f-cifras: "SL Leelawadee", sans-serif; }
       * {
         margin: 0;
         padding: 0;

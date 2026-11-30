@@ -19,7 +19,7 @@
     #edit-lienzo { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
     #edit-titulo {
       position: absolute; left: 96px; top: 96px;
-      font-family: "Instrument Sans", sans-serif; font-weight: 600; font-size: 100px;
+      font-family: var(--f-texto); font-weight: 600; font-size: 100px;
       line-height: 1.05; letter-spacing: -0.02em; color: #b3daa8; white-space: nowrap;
     }
     #edit-titulo span { display: inline-block; }
@@ -45,10 +45,12 @@
       <div id="edit-cero" class="edit-caja">0</div>
       <div id="edit-asa" class="edit-caja">5</div>
     </div>
-    <div id="edit-titulo"><span>Edit</span> <span>and</span> <span class="acento">slice</span> <span>layer</span> <span>by</span> <span>layer</span></div>
+    <div id="edit-titulo"></div>
   </div>
   <script>
     (function () {
+      window.ponerTitulo(document.getElementById("edit-titulo"), window.TEXTOS.edit.titulo);
+
       const tl = gsap.timeline({ paused: true });
       const lienzo = document.getElementById("edit-lienzo");
       const asa = document.getElementById("edit-asa");
@@ -76,7 +78,7 @@
 
       // Entrada en látigo con la captura del modo Edit; empuje hacia el bloque elegido.
       tl.fromTo("#edit-cam", { x: 700, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 0);
-      tl.fromTo("#edit-cam", { scale: 1, x: 0, y: 0 }, { scale: 1.25, x: -260, y: -120, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 0.3);
+      tl.fromTo("#edit-cam", { scale: 1, x: 0, y: 0 }, { scale: 1.25, x: window.camX(1.25, -260), y: -120, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 0.3);
 
       // Al visor de corte: barrido de abajo arriba.
       tl.fromTo("#edit-visor", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.35, ease: "power3.inOut" }, 1.0);

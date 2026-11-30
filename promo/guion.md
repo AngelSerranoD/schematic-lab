@@ -90,3 +90,21 @@ QA:      0,0 (miniatura no vacía) · 1,05 (aterrizaje) · 2,7 (zoom) · 5,4 (ta
 4. Render: `node <skills>/hyperframes/scripts/plugin-cli.mjs --cli-version 0.10.2 render
    --quality delivery -o renders/trailer-16x9.mp4` en `promo/`, y lo mismo en `promo/vertical/`
    con `-o ../renders/trailer-9x16.mp4`.
+5. **Trailers de la Store por idioma (tarea 33).** Los textos están como datos:
+   `js/textos.js` (inglés, el aprobado) y `idiomas/textos.mjs` (los 9 textos de márketing de
+   los 37 idiomas, con `tam` donde algo no cabe). Lo demás sale de la app: nombre de la Test
+   House (`scripts/capturas-store.mjs`), unidades con su plural (catálogos de `src/i18n/`),
+   cifras con `Intl.NumberFormat` y capturas de `docs/store/capturas-idiomas/<codigo>/`.
+   En árabe y hebreo la interfaz de las capturas sale espejada: la geometría ligada a ellas
+   (cámaras, recortes, cifras del panel y los dos titulares que van sobre las capturas 02 y 03)
+   se espeja; el resto de textos no se mueve.
+   - `node scripts/idiomas.mjs --superhero`: arte Super hero (`superhero/index.html`, sin
+     texto) → `renders/store/SchematicLab-superhero.png`.
+   - `node scripts/idiomas.mjs --revisar [codigo...]`: copia el proyecto a `.idiomas/<codigo>/`
+     y deja una hoja de contacto de 15 instantes en `renders/store/_revision/<codigo>.png`.
+   - `node scripts/idiomas.mjs --render [codigo...]`: MP4, miniatura (31 s), `titulo.txt` y
+     el Super hero en `renders/store/<código Store> - <nombre>/`. Sin códigos, los 37.
+   - `node scripts/verificar-store.mjs`: comprueba el inglés frente a
+     `renders/trailer-16x9.mp4` (SSIM ≥ 0,99 y audio idéntico) y las 37 carpetas.
+   - Si se cambia un texto, comprobar que cabe: los límites de cada elemento están en
+     `REVIEW.md` §«Idiomas».

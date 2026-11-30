@@ -29,7 +29,7 @@
     #intro-titulo span { display: inline-block; }
     #intro-sub {
       position: absolute; left: 606px; top: 600px;
-      font-family: "Instrument Sans", sans-serif; font-weight: 500; font-size: 40px;
+      font-family: var(--f-texto); font-weight: 500; font-size: 40px;
       color: #66512b; white-space: nowrap;
     }
     #intro-sub span { display: inline-block; }
@@ -49,11 +49,14 @@
       </div>
     </div>
     <div id="intro-titulo" aria-label="Schematic Lab"><span>S</span><span>C</span><span>H</span><span>E</span><span>M</span><span>A</span><span>T</span><span>I</span><span>C</span><span>&nbsp;</span><span>L</span><span>A</span><span>B</span></div>
-    <div id="intro-sub"><span>for</span> <span>Minecraft</span> <span>schematics</span></div>
+    <div id="intro-sub"></div>
     <div id="intro-tinta"></div>
   </div>
   <script>
     (function () {
+      // Textos de este idioma (js/textos.js) antes de crear el timeline.
+      window.ponerTitulo(document.getElementById("intro-sub"), window.TEXTOS.intro.sub);
+
       const tl = gsap.timeline({ paused: true });
 
       // La rejilla se traza de izquierda a derecha (ya empezada en el fotograma 0).
