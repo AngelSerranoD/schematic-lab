@@ -34,7 +34,7 @@ el equivalente.
    regenerarla:
 
    ```powershell
-   node scriptsichas-csv.mjs --capturas
+   node scripts\fichas-csv.mjs --capturas
    ```
 
 ## Envío (Partner Center → Apps y juegos → Schematic Lab → *Iniciar actualización*)
