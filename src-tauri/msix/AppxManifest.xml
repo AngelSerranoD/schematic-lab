@@ -37,7 +37,7 @@
   </Dependencies>
 
   <Resources>
-    <!-- Los 14 idiomas de src/i18n/idiomas.ts. El primero es el de por defecto
+    <!-- Los 37 idiomas de src/i18n/idiomas.ts. El primero es el de por defecto
          del paquete; la Store saca de aquí «Idiomas admitidos». -->
     <Resource Language="en-US" />
     <Resource Language="es-ES" />
@@ -53,6 +53,29 @@
     <Resource Language="zh-CN" />
     <Resource Language="ja-JP" />
     <Resource Language="ko-KR" />
+    <Resource Language="vi-VN" />
+    <Resource Language="zh-TW" />
+    <Resource Language="sv-SE" />
+    <Resource Language="fi-FI" />
+    <Resource Language="da-DK" />
+    <Resource Language="nb-NO" />
+    <Resource Language="cs-CZ" />
+    <Resource Language="sk-SK" />
+    <Resource Language="hu-HU" />
+    <Resource Language="ro-RO" />
+    <Resource Language="el-GR" />
+    <Resource Language="bg-BG" />
+    <Resource Language="hr-HR" />
+    <Resource Language="sr-Latn-RS" />
+    <Resource Language="sl-SI" />
+    <Resource Language="lt-LT" />
+    <Resource Language="lv-LV" />
+    <Resource Language="et-EE" />
+    <Resource Language="pt-PT" />
+    <Resource Language="th-TH" />
+    <Resource Language="id-ID" />
+    <Resource Language="ar-SA" />
+    <Resource Language="he-IL" />
   </Resources>
 
   <Applications>

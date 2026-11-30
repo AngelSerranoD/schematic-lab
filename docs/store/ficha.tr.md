@@ -27,7 +27,7 @@ Malzeme listesi üç kipte hesaplanır: tam sayı, stack olarak ve shulker kutus
 
 Düzenleme kipinde tek tek blokları değiştirir veya bir türün tüm bloklarını benzer bir blokla, hatta tüm blok ailesiyle değiştirirsin. Her değişiklik kitaplıktaki kopyanın üzerine .litematic olarak kaydedilir ve 20 sürümlük bir geçmiş tutar: geri alabilir, yineleyebilir, eski sürümleri geri yükleyebilir ve dışa aktarabilirsin.
 
-Arayüz 14 dilde sunulur: İspanyolca, İngilizce, Fransızca, Almanca, İtalyanca, Brezilya Portekizcesi, Felemenkçe, Lehçe, Rusça, Ukraynaca, Türkçe, Basitleştirilmiş Çince, Japonca ve Korece. Varsayılan olarak Windows dilini izler. Blok adları seçtiğin dilde görünür ve kendi Minecraft kurulumundan okunur; yoksa İngilizce gösterilir.
+Arayüz 37 dilde sunulur; Arapça ve İbranice (sağdan sola) de bunların arasındadır. Varsayılan olarak Windows dilini izler. Blok adları seçtiğin dilde görünür ve kendi Minecraft kurulumundan okunur; yoksa İngilizce gösterilir.
 
 Gizlilik: Uygulama hiçbir veri göndermez, hesabı ve telemetrisi yoktur ve çevrimdışı çalışır. Yalnızca ona verdiğin dosyaları, .minecraft klasörünü (kurulu sürümleri ve kendi dilindeki blok adlarını bulmak için) ve Minecraft JAR dosyasını (dokular için) okur. Kitaplık, Windows'un uygulamaya ayırdığı ve kaldırıldığında silinen veri klasöründe bulunur. Silinen schematic'ler Windows Geri Dönüşüm Kutusu'na gider.
 
@@ -45,7 +45,7 @@ Resmî bir Minecraft ürünü değildir. Mojang veya Microsoft tarafından onayl
 6. Düzenleme kipi: tek tek blokları değiştir ya da bir bloğu veya ailesini değiştir.
 7. Her schematic için 20 sürümlük geçmiş; geri yükleme ve dışa aktarma ile.
 8. Minecraft kuruluysa gerçek dokular; değilse blok başına ortalama renk.
-9. 14 dilde, blok adları seçilen dilde.
+9. 37 dilde, blok adları seçilen dilde.
 10. Çevrimdışı, hesapsız, telemetrisiz.
 
 ## Términos de búsqueda
@@ -68,3 +68,4 @@ Resmî bir Minecraft ürünü değildir. Mojang veya Microsoft tarafından onayl
 - Copyright: © 2026 Ángel Serrano Domínguez. Tüm hakları saklıdır.
 - Novedades de la 0.2.0: Schematic Lab artık 14 dilde: İspanyolca, İngilizce, Fransızca, Almanca, İtalyanca, Brezilya Portekizcesi, Felemenkçe, Lehçe, Rusça, Ukraynaca, Türkçe, Basitleştirilmiş Çince, Japonca ve Korece. Varsayılan olarak Windows dilini kullanır; başlık çubuğundan veya Ayarlar'dan değiştirebilirsin. Blok adları da seçilen dilde görünür ve Minecraft kurulumundan okunur. Ayrıca Ayarlar'da uygulamayı Microsoft Store'da değerlendirmek için bir düğme var.
 - Novedades de la 0.2.1: Microsoft Store sayfası artık uygulamanın sunulduğu 14 dilin tamamını gösteriyor ve dosya türleri Dosya Gezgini'nde İngilizce adlarla görünüyor. Başka bir değişiklik yok.
+- Novedades de la 0.3.0: Schematic Lab artık 37 dil konuşuyor; sağdan sola düzenle Arapça ve İbranice de bunların arasında. Windows dilini otomatik olarak izler ve blok adları da kendi dilinde görünür.

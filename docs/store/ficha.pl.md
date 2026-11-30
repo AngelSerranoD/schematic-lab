@@ -27,7 +27,7 @@ Lista materiałów liczy się w trzech trybach: dokładna liczba, w stackach i w
 
 W trybie edycji zmieniasz pojedyncze bloki albo zastępujesz wszystkie bloki jednego typu podobnym, a nawet całą rodziną bloków. Każda zmiana jest zapisywana jako .litematic nad kopią w bibliotece i zachowuje historię 20 wersji: możesz cofać, ponawiać, przywracać starsze wersje i je eksportować.
 
-Interfejs jest dostępny w 14 językach: hiszpańskim, angielskim, francuskim, niemieckim, włoskim, portugalskim brazylijskim, niderlandzkim, polskim, rosyjskim, ukraińskim, tureckim, chińskim uproszczonym, japońskim i koreańskim. Domyślnie używa języka Windows. Nazwy bloków pojawiają się w wybranym języku i są odczytywane z Twojej instalacji Minecrafta; jeśli ich brakuje, po angielsku.
+Interfejs jest dostępny w 37 językach, w tym po arabsku i hebrajsku (od prawej do lewej). Domyślnie używa języka Windows. Nazwy bloków pojawiają się w wybranym języku i są odczytywane z Twojej instalacji Minecrafta; jeśli ich brakuje, po angielsku.
 
 Prywatność: aplikacja nie wysyła żadnych danych, nie ma kont ani telemetrii i działa offline. Odczytuje tylko pliki, które jej podasz, folder .minecraft (aby znaleźć zainstalowane wersje i nazwy bloków w Twoim języku) oraz plik JAR Minecrafta (dla tekstur). Biblioteka znajduje się w folderze danych, który Windows rezerwuje dla aplikacji i który jest usuwany przy odinstalowaniu. Usunięte schematy trafiają do Kosza Windows.
 
@@ -45,7 +45,7 @@ To nie jest oficjalny produkt Minecraft. Nie jest zatwierdzony przez Mojang ani 
 6. Tryb edycji: zmieniaj pojedyncze bloki albo zastępuj blok lub jego rodzinę.
 7. Historia 20 wersji każdego schematu, z przywracaniem i eksportem.
 8. Prawdziwe tekstury, gdy zainstalowano Minecrafta; w przeciwnym razie średni kolor bloku.
-9. Dostępna w 14 językach, z nazwami bloków w wybranym języku.
+9. Dostępna w 37 językach, z nazwami bloków w wybranym języku.
 10. Offline, bez kont, bez telemetrii.
 
 ## Términos de búsqueda
@@ -68,3 +68,4 @@ To nie jest oficjalny produkt Minecraft. Nie jest zatwierdzony przez Mojang ani 
 - Copyright: © 2026 Ángel Serrano Domínguez. Wszelkie prawa zastrzeżone.
 - Novedades de la 0.2.0: Schematic Lab jest teraz dostępny w 14 językach: hiszpańskim, angielskim, francuskim, niemieckim, włoskim, portugalskim brazylijskim, niderlandzkim, polskim, rosyjskim, ukraińskim, tureckim, chińskim uproszczonym, japońskim i koreańskim. Domyślnie używa języka Windows; możesz go zmienić na pasku tytułu lub w Ustawieniach. Nazwy bloków również pojawiają się w wybranym języku, odczytane z Twojej instalacji Minecrafta. Ponadto w Ustawieniach jest przycisk do oceny aplikacji w Microsoft Store.
 - Novedades de la 0.2.1: Strona w Microsoft Store pokazuje teraz wszystkie 14 języków, w których dostępna jest aplikacja, a typy plików są wyświetlane w Eksploratorze plików z angielskimi nazwami. Brak innych zmian.
+- Novedades de la 0.3.0: Schematic Lab mówi teraz w 37 językach, w tym po arabsku i hebrajsku, z układem od prawej do lewej. Aplikacja automatycznie używa języka Windows, a nazwy bloków również pojawiają się w Twoim języku.

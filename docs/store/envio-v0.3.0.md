@@ -1,0 +1,77 @@
+# Envío de la actualización 0.3.0 a la Microsoft Store
+
+<!-- Schematic Lab — © 2026 Ángel Serrano Domínguez. Todos los derechos reservados. -->
+
+Pasos para Ángel en Partner Center: los agentes dejan el paquete y los textos
+listos, pero el envío lo hace él. La 0.2.1 ya está publicada (ID
+`9P3WWV65DTR6`). La 0.3.0 añade **23 idiomas de interfaz** (37 en total),
+incluidos árabe y hebreo de derecha a izquierda, y 23 fichas nuevas. Los nombres
+de los menús de Partner Center cambian a menudo; si alguno no coincide, se busca
+el equivalente.
+
+## Antes de empezar
+
+1. **Paquete:** `src-tauri\target\msix\SchematicLab_0.3.0.0_x64.msix` (sin
+   firmar: lo firma la Store). Para regenerarlo:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts\empaquetar-msix.ps1
+   ```
+
+2. **CSV de fichas:** `docs/store/listados/fichas-0.3.0.csv` (37 idiomas). Para
+   regenerarlo (si se cambia alguna `ficha.*.md`):
+
+   ```powershell
+   node scripts\fichas-csv.mjs
+   ```
+
+   Si has vuelto a exportar las fichas desde Partner Center, guarda el `.csv` como
+   `docs/store/listados/exportado-0.2.1.csv` antes de regenerar.
+3. **Capturas de los idiomas nuevos:** las prepara la tarea 30 (carpeta lista
+   para *Importar carpeta*). Si prefieres enviar ya, importa solo el `.csv` y
+   copia luego las capturas de inglés en cada idioma nuevo.
+
+## Envío (Partner Center → Apps y juegos → Schematic Lab → *Iniciar actualización*)
+
+### 1. Paquetes
+
+- Subir `SchematicLab_0.3.0.0_x64.msix` y quitar el 0.2.1.0 de la lista.
+- Partner Center lista ahora 37 idiomas admitidos.
+
+### 2. Fichas de los 37 idiomas
+
+- *Descripción de Store* → *Importar fichas* → elegir `fichas-0.3.0.csv`
+  (o, tras la tarea 30, la carpeta `docs/store/listados/importar-0.3.0/`, que
+  lleva el `.csv` y las capturas).
+- Revisar con *Ver errores* lo que rechace el importador (límites de
+  caracteres, columnas de idioma desconocidas…). Si no reconoce una cabecera de
+  idioma, dar de alta ese idioma antes en *Administrar idiomas adicionales* y
+  volver a importar.
+- Comprobar al azar tres fichas (una de derecha a izquierda, p. ej. árabe):
+  título «Schematic Lab», descripción completa, 10 características, términos de
+  búsqueda y novedades. La lista de textos de cada idioma está en
+  [fichas-idiomas.md](fichas-idiomas.md).
+- Las capturas de los idiomas sin capturas propias se copian de inglés (el
+  formulario deja copiarlas de otro idioma).
+
+### 3. Opciones de envío → Notas para certificación (en inglés)
+
+Añadir al final de las notas que ya hay:
+
+```
+Version 0.3.0 adds 23 UI languages (37 in total), including right-to-left layout for Arabic and Hebrew. No other functional changes; the app still sends no data and needs no internet connection.
+```
+
+### 4. Enviar a la Store
+
+Si la rechazan, el informe dice qué norma falla; recordar la 10.1.3 (nada de
+nombres de productos ajenos en los términos de búsqueda: las fichas no llevan
+«Minecraft» ni «Litematica» ahí).
+
+## Después
+
+- Cuando salga publicada, comprobar que la ficha muestra los 37 idiomas en
+  «Idiomas admitidos» y que cada idioma carga su descripción.
+- Release de GitHub: decidir aparte (el instalador `.exe` sí cambia con los
+  idiomas nuevos; no se ha preparado).
+- Pendiente de la tarea 30: capturas de los 23 idiomas nuevos, tras tu «sí».

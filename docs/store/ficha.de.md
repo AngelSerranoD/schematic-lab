@@ -27,7 +27,7 @@ Die Materialliste wird in drei Modi berechnet: genaue Anzahl, in Stacks und in S
 
 Im Bearbeitungsmodus änderst du einzelne Blöcke oder ersetzt alle Blöcke eines Typs durch einen ähnlichen – oder gleich durch die ganze Blockfamilie. Jede Änderung wird als .litematic über der Kopie in der Bibliothek gespeichert und behält einen Verlauf von 20 Versionen: Du kannst rückgängig machen, wiederholen, ältere Versionen wiederherstellen und exportieren.
 
-Die Oberfläche gibt es in 14 Sprachen: Spanisch, Englisch, Französisch, Deutsch, Italienisch, brasilianisches Portugiesisch, Niederländisch, Polnisch, Russisch, Ukrainisch, Türkisch, vereinfachtes Chinesisch, Japanisch und Koreanisch. Standardmäßig folgt sie der Windows-Sprache. Die Blocknamen erscheinen in der gewählten Sprache und werden aus deiner eigenen Minecraft-Installation gelesen; fehlen sie, auf Englisch.
+Die Oberfläche gibt es in 37 Sprachen, darunter Arabisch und Hebräisch (von rechts nach links). Standardmäßig folgt sie der Windows-Sprache. Die Blocknamen erscheinen in der gewählten Sprache und werden aus deiner eigenen Minecraft-Installation gelesen; fehlen sie, auf Englisch.
 
 Datenschutz: Die App sendet keinerlei Daten, hat keine Konten und keine Telemetrie und funktioniert offline. Sie liest nur die Dateien, die du ihr gibst, den Ordner .minecraft (um die installierten Versionen und die Blocknamen in deiner Sprache zu finden) und die Minecraft-JAR (für die Texturen). Die Bibliothek liegt in dem Datenordner, den Windows für die App reserviert und der bei der Deinstallation entfernt wird. Gelöschte Schematics landen im Papierkorb von Windows.
 
@@ -45,7 +45,7 @@ Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt od
 6. Bearbeitungsmodus: einzelne Blöcke ändern oder einen Block bzw. seine ganze Familie ersetzen.
 7. Verlauf von 20 Versionen pro Schematic, mit Wiederherstellen und Export.
 8. Echte Texturen, wenn Minecraft installiert ist; sonst eine Durchschnittsfarbe pro Block.
-9. In 14 Sprachen verfügbar, mit Blocknamen in der gewählten Sprache.
+9. In 37 Sprachen verfügbar, mit Blocknamen in der gewählten Sprache.
 10. Offline, ohne Konten, ohne Telemetrie.
 
 ## Términos de búsqueda
@@ -68,3 +68,4 @@ Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt od
 - Copyright: © 2026 Ángel Serrano Domínguez. Alle Rechte vorbehalten.
 - Novedades de la 0.2.0: Schematic Lab gibt es jetzt in 14 Sprachen: Spanisch, Englisch, Französisch, Deutsch, Italienisch, brasilianisches Portugiesisch, Niederländisch, Polnisch, Russisch, Ukrainisch, Türkisch, vereinfachtes Chinesisch, Japanisch und Koreanisch. Standardmäßig wird die Windows-Sprache verwendet; du kannst sie über die Titelleiste oder in den Einstellungen ändern. Auch die Blocknamen erscheinen in der gewählten Sprache, gelesen aus deiner Minecraft-Installation. Außerdem gibt es in den Einstellungen eine Schaltfläche, um die App im Microsoft Store zu bewerten.
 - Novedades de la 0.2.1: Die Seite im Microsoft Store zeigt jetzt alle 14 Sprachen an, in denen die App verfügbar ist, und Dateitypen erscheinen im Datei-Explorer mit englischen Namen. Sonst gibt es keine Änderungen.
+- Novedades de la 0.3.0: Schematic Lab spricht jetzt 37 Sprachen, darunter Arabisch und Hebräisch mit einem Layout von rechts nach links. Die App folgt automatisch deiner Windows-Sprache, und auch die Blocknamen erscheinen in deiner Sprache.

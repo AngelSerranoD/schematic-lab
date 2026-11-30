@@ -27,7 +27,7 @@ La lista dei materiali si calcola in tre modalità: quantità esatta, in stack e
 
 In modalità modifica cambi singoli blocchi oppure sostituisci tutti i blocchi di un tipo con uno simile, o con tutta la famiglia di blocchi. Ogni modifica viene salvata come .litematic sopra la copia nella libreria e conserva una cronologia di 20 versioni: puoi annullare, ripetere, ripristinare versioni precedenti ed esportarle.
 
-L'interfaccia è disponibile in 14 lingue: spagnolo, inglese, francese, tedesco, italiano, portoghese brasiliano, olandese, polacco, russo, ucraino, turco, cinese semplificato, giapponese e coreano. Per impostazione predefinita segue la lingua di Windows. I nomi dei blocchi appaiono nella lingua scelta e vengono letti dalla tua installazione di Minecraft; se mancano, in inglese.
+L'interfaccia è disponibile in 37 lingue, tra cui arabo ed ebraico (da destra a sinistra). Per impostazione predefinita segue la lingua di Windows. I nomi dei blocchi appaiono nella lingua scelta e vengono letti dalla tua installazione di Minecraft; se mancano, in inglese.
 
 Privacy: l'app non invia alcun dato, non ha account né telemetria e funziona offline. Legge solo i file che le dai, la cartella .minecraft (per trovare le versioni installate e i nomi dei blocchi nella tua lingua) e il JAR di Minecraft (per le texture). La libreria si trova nella cartella dati che Windows riserva all'app e che viene eliminata alla disinstallazione. Gli schematic eliminati vanno nel Cestino di Windows.
 
@@ -45,7 +45,7 @@ Non è un prodotto Minecraft ufficiale. Non approvato da Mojang o Microsoft né 
 6. Modalità modifica: cambia singoli blocchi o sostituisci un blocco o la sua famiglia.
 7. Cronologia di 20 versioni per schematic, con ripristino ed esportazione.
 8. Texture reali se Minecraft è installato; altrimenti un colore medio per blocco.
-9. Disponibile in 14 lingue, con i nomi dei blocchi nella lingua scelta.
+9. Disponibile in 37 lingue, con i nomi dei blocchi nella lingua scelta.
 10. Offline, senza account, senza telemetria.
 
 ## Términos de búsqueda
@@ -68,3 +68,4 @@ Non è un prodotto Minecraft ufficiale. Non approvato da Mojang o Microsoft né 
 - Copyright: © 2026 Ángel Serrano Domínguez. Tutti i diritti riservati.
 - Novedades de la 0.2.0: Schematic Lab è ora disponibile in 14 lingue: spagnolo, inglese, francese, tedesco, italiano, portoghese brasiliano, olandese, polacco, russo, ucraino, turco, cinese semplificato, giapponese e coreano. Per impostazione predefinita usa la lingua di Windows; puoi cambiarla dalla barra del titolo o dalle Impostazioni. Anche i nomi dei blocchi appaiono nella lingua scelta, letti dalla tua installazione di Minecraft. Inoltre, nelle Impostazioni c'è un pulsante per valutare l'app nel Microsoft Store.
 - Novedades de la 0.2.1: La pagina del Microsoft Store ora mostra tutte le 14 lingue in cui l'app è disponibile, e i tipi di file appaiono con nomi in inglese in Esplora file. Nessun'altra modifica.
+- Novedades de la 0.3.0: Schematic Lab ora parla 37 lingue, tra cui arabo ed ebraico con un'interfaccia da destra a sinistra. Segue automaticamente la lingua di Windows e anche i nomi dei blocchi appaiono nella tua lingua.
