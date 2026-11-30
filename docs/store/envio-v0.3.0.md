@@ -27,9 +27,15 @@ el equivalente.
 
    Si has vuelto a exportar las fichas desde Partner Center, guarda el `.csv` como
    `docs/store/listados/exportado-0.2.1.csv` antes de regenerar.
-3. **Capturas de los idiomas nuevos:** las prepara la tarea 30 (carpeta lista
-   para *Importar carpeta*). Si prefieres enviar ya, importa solo el `.csv` y
-   copia luego las capturas de inglés en cada idioma nuevo.
+3. **Capturas y carpeta de importación:** las 4 capturas de los 37 idiomas están en
+   `docs/store/capturas-idiomas/` (se regeneran con `scripts/capturas-store.mjs`) y la
+   carpeta lista para *Importar carpeta* es `docs/store/listados/importar-0.3.0/`
+   (`fichas-0.3.0.csv` + 148 PNG, nombres `<codigo>-0N-….png`). Ninguna va a git. Para
+   regenerarla:
+
+   ```powershell
+   node scriptsichas-csv.mjs --capturas
+   ```
 
 ## Envío (Partner Center → Apps y juegos → Schematic Lab → *Iniciar actualización*)
 
@@ -40,9 +46,9 @@ el equivalente.
 
 ### 2. Fichas de los 37 idiomas
 
-- *Descripción de Store* → *Importar fichas* → elegir `fichas-0.3.0.csv`
-  (o, tras la tarea 30, la carpeta `docs/store/listados/importar-0.3.0/`, que
-  lleva el `.csv` y las capturas).
+- *Descripción de Store* → *Importar fichas* → elegir **Importar carpeta** y seleccionar
+  `docs/store/listados/importar-0.3.0/` (lleva el `.csv` y las capturas de los 37
+  idiomas). Solo con el texto: importar `fichas-0.3.0.csv`.
 - Revisar con *Ver errores* lo que rechace el importador (límites de
   caracteres, columnas de idioma desconocidas…). Si no reconoce una cabecera de
   idioma, dar de alta ese idioma antes en *Administrar idiomas adicionales* y
@@ -51,8 +57,7 @@ el equivalente.
   título «Schematic Lab», descripción completa, 10 características, términos de
   búsqueda y novedades. La lista de textos de cada idioma está en
   [fichas-idiomas.md](fichas-idiomas.md).
-- Las capturas de los idiomas sin capturas propias se copian de inglés (el
-  formulario deja copiarlas de otro idioma).
+- Comprobar que cada idioma muestra sus 4 capturas (también en árabe y hebreo).
 
 ### 3. Opciones de envío → Notas para certificación (en inglés)
 
@@ -74,4 +79,3 @@ nombres de productos ajenos en los términos de búsqueda: las fichas no llevan
   «Idiomas admitidos» y que cada idioma carga su descripción.
 - Release de GitHub: decidir aparte (el instalador `.exe` sí cambia con los
   idiomas nuevos; no se ha preparado).
-- Pendiente de la tarea 30: capturas de los 23 idiomas nuevos, tras tu «sí».

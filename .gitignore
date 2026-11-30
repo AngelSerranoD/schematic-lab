@@ -46,3 +46,7 @@ demo-datos/
 
 # Vídeo y GIF de los anuncios (pesados; se adjuntan a mano al publicar)
 docs/anuncio/
+
+# Capturas de la Store por idioma y carpeta de importación (pesan; se regeneran con scripts/capturas-store.mjs y scripts/fichas-csv.mjs --capturas)
+docs/store/capturas-idiomas/
+docs/store/listados/importar-0.3.0/

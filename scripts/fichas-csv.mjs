@@ -1,15 +1,23 @@
 // Schematic Lab — © 2026 Ángel Serrano Domínguez. Todos los derechos reservados.
 // Genera el CSV de fichas de la Store (importación de Partner Center) con los 37 idiomas.
 //
-// Uso (desde la raíz del repo):  node scripts/fichas-csv.mjs
+// Uso (desde la raíz del repo):  node scripts/fichas-csv.mjs [--capturas [carpeta]]
 // Lee   docs/store/listados/exportado-0.2.1.csv  (exportación de Partner Center, sin tocar)
 //       docs/store/ficha.<codigo>.md             (una por idioma)
 // Escribe docs/store/listados/fichas-0.3.0.csv   (UTF-8 con BOM, CRLF, todo entre comillas)
 //
-// No toca las columnas Field, ID, Type, default ni las filas de capturas
-// (DesktopScreenshot*): las rellena la tarea 30. Sale con error si algún texto
-// pasa el límite de Partner Center.
+// No toca las columnas Field, ID, Type, default. Con --capturas rellena
+// DesktopScreenshot1…4 de los 37 idiomas con <carpeta>/<codigo>/0N-….png (por defecto
+// docs/store/capturas-idiomas) y deja la carpeta lista para *Importar carpeta* en
+// docs/store/listados/importar-0.3.0/ (el .csv + las capturas, todo plano). Sale con
+// error si algún texto pasa el límite de Partner Center o falta una captura.
 import fs from "node:fs";
+import path from "node:path";
+
+const iCap = process.argv.indexOf("--capturas");
+const CAPTURAS = iCap < 0 ? null : (process.argv[iCap + 1] ?? "docs/store/capturas-idiomas");
+const CARPETA = "docs/store/listados/importar-0.3.0";
+const PNGS = ["01-biblioteca", "02-visor-3d", "03-materiales", "04-modificar"];
 
 const ENTRADA = "docs/store/listados/exportado-0.2.1.csv";
 const SALIDA = "docs/store/listados/fichas-0.3.0.csv";
@@ -115,11 +123,21 @@ for (const [cod, col] of IDIOMAS) {
   poner("ShortDescription", x.ShortDescription);
   poner("ReleaseNotes", x.ReleaseNotes);
   poner("CopyrightTrademarkInformation", x.Copyright);
+  if (CAPTURAS) {
+    PNGS.forEach((n, k) => {
+      const origen = path.join(CAPTURAS, cod, n + ".png");
+      if (!fs.existsSync(origen)) { errores.push(`${cod}: falta ${origen}`); return; }
+      const nombre = `${cod}-${n}.png`;
+      fs.mkdirSync(CARPETA, { recursive: true });
+      fs.copyFileSync(origen, path.join(CARPETA, nombre));
+      poner(`DesktopScreenshot${k + 1}`, nombre);
+    });
+  }
 }
 
 if (errores.length) {
   console.error("Errores:\n" + errores.map((e) => "  " + e).join("\n"));
   process.exit(1);
 }
-fs.writeFileSync(SALIDA, escribirCsv(filas));
-console.log(`${SALIDA}: ${IDIOMAS.length} idiomas, ${filas.length - 1} filas, ${ancho} columnas`);
+fs.writeFileSync(CAPTURAS ? path.join(CARPETA, "fichas-0.3.0.csv") : SALIDA, escribirCsv(filas));
+console.log(`${CAPTURAS ? CARPETA : SALIDA}: ${IDIOMAS.length} idiomas, ${filas.length - 1} filas, ${ancho} columnas`);
