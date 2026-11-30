@@ -24,7 +24,7 @@
   align-items: center;
   gap: var(--esp-2);
   padding: 0 var(--esp-4) 0 var(--esp-3);
-  border-right: var(--grosor-filete) solid var(--filete);
+  border-inline-end: var(--grosor-filete) solid var(--filete);
 }
 
 .barra-titulo__icono {
@@ -64,7 +64,7 @@
 
 .barra-titulo__botones {
   display: flex;
-  border-left: var(--grosor-filete) solid var(--filete);
+  border-inline-start: var(--grosor-filete) solid var(--filete);
 }
 
 .boton-ventana {
@@ -78,7 +78,7 @@
 }
 
 .boton-ventana + .boton-ventana {
-  border-left: var(--grosor-filete) solid var(--filete);
+  border-inline-start: var(--grosor-filete) solid var(--filete);
 }
 
 .boton-ventana svg {

@@ -170,7 +170,11 @@ export async function aplicarIdioma(preferencia: PreferenciaIdioma): Promise<voi
   const catalogo = await cargar(idioma);
   if (mia !== generacion) return;
   useIdioma.setState({ preferencia, idioma, catalogo });
-  if (typeof document !== "undefined") document.documentElement.lang = datosIdioma(idioma).intl;
+  if (typeof document !== "undefined") {
+    const datos = datosIdioma(idioma);
+    document.documentElement.lang = datos.intl;
+    document.documentElement.dir = datos.dir;
+  }
   try {
     localStorage.setItem(CLAVE_IDIOMA, preferencia);
   } catch {

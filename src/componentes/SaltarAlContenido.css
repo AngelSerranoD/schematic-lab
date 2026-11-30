@@ -8,7 +8,7 @@
 .saltar {
   position: fixed;
   top: var(--esp-2);
-  left: var(--esp-2);
+  inset-inline-start: var(--esp-2);
   z-index: 1000;
   padding: var(--esp-2) var(--esp-4);
   background-color: var(--superficie);

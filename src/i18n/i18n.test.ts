@@ -14,20 +14,34 @@ describe("idiomaDelSistema", () => {
   it("coge el primero que la app tiene, exacto o por prefijo", () => {
     expect(idiomaDelSistema(["es-ES"])).toBe("es");
     expect(idiomaDelSistema(["es-MX", "en-US"])).toBe("es");
-    expect(idiomaDelSistema(["pt-PT"])).toBe("pt-BR");
-    expect(idiomaDelSistema(["zh-TW"])).toBe("zh-CN");
-    expect(idiomaDelSistema(["ar-SA", "de-AT"])).toBe("de");
+    expect(idiomaDelSistema(["pt-BR"])).toBe("pt-BR");
+    expect(idiomaDelSistema(["pt-AO"])).toBe("pt-PT");
+    expect(idiomaDelSistema(["pt"])).toBe("pt-BR");
+    expect(idiomaDelSistema(["zh-Hant-TW"])).toBe("zh-TW");
+    expect(idiomaDelSistema(["zh-HK"])).toBe("zh-TW");
+    expect(idiomaDelSistema(["zh-SG"])).toBe("zh-CN");
+    expect(idiomaDelSistema(["nn-NO"])).toBe("nb");
+    expect(idiomaDelSistema(["sr-Cyrl-RS"])).toBe("sr-Latn");
+    expect(idiomaDelSistema(["ar-EG"])).toBe("ar");
+    expect(idiomaDelSistema(["he"])).toBe("he");
+    expect(idiomaDelSistema(["hi-IN", "de-AT"])).toBe("de");
   });
 
   it("cae en inglés si no tiene ninguno", () => {
-    expect(idiomaDelSistema(["ar-SA", "he-IL"])).toBe("en");
+    expect(idiomaDelSistema(["hi-IN", "fa-IR"])).toBe("en");
     expect(idiomaDelSistema([])).toBe("en");
   });
 
-  it("tiene los 14 idiomas acordados", () => {
+  it("tiene los 37 idiomas acordados", () => {
     expect(IDIOMAS.map((i) => i.codigo)).toEqual([
       "es", "en", "fr", "de", "it", "pt-BR", "nl", "pl", "ru", "uk", "tr", "zh-CN", "ja", "ko",
+      "vi", "zh-TW", "sv", "fi", "da", "nb", "cs", "sk", "hu", "ro", "el", "bg", "hr", "sr-Latn",
+      "sl", "lt", "lv", "et", "pt-PT", "th", "id", "ar", "he",
     ]);
+  });
+
+  it("solo el árabe y el hebreo se escriben de derecha a izquierda", () => {
+    expect(IDIOMAS.filter((i) => i.dir === "rtl").map((i) => i.codigo)).toEqual(["ar", "he"]);
   });
 });
 

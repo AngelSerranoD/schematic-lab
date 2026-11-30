@@ -84,7 +84,7 @@
 .materiales__grupo {
   display: flex;
   align-items: stretch;
-  border-right: var(--grosor-filete) solid var(--filete);
+  border-inline-end: var(--grosor-filete) solid var(--filete);
 }
 
 .materiales__grupo > .materiales__etiqueta {
@@ -98,7 +98,7 @@
   align-items: center;
   gap: var(--esp-1);
   padding: 0 var(--esp-2) 0 var(--esp-3);
-  border-left: var(--grosor-filete) solid var(--filete);
+  border-inline-start: var(--grosor-filete) solid var(--filete);
   font-size: var(--t-2);
   color: var(--tinta-2);
   white-space: nowrap;
@@ -149,15 +149,15 @@
   display: flex;
   align-items: center;
   gap: var(--esp-2);
-  padding-left: var(--esp-4);
-  border-right: var(--grosor-filete) solid var(--filete);
+  padding-inline-start: var(--esp-4);
+  border-inline-end: var(--grosor-filete) solid var(--filete);
 }
 
 .materiales__region select {
   flex: 1;
   min-width: 0;
   height: 24px;
-  margin-right: var(--esp-2);
+  margin-inline-end: var(--esp-2);
   padding: 0 var(--esp-1);
   border: var(--grosor-filete) solid var(--filete-fuerte);
   border-radius: var(--radio-1);
@@ -191,7 +191,7 @@
   width: 8px;
   height: 4px;
   margin-top: -2px;
-  border-left: 2px solid var(--sobre-acento);
+  border-inline-start: 2px solid var(--sobre-acento);
   border-bottom: 2px solid var(--sobre-acento);
   transform: rotate(-45deg);
   visibility: hidden;
@@ -228,7 +228,7 @@
 }
 
 .materiales__total + .materiales__total {
-  border-left: var(--grosor-filete) solid var(--filete);
+  border-inline-start: var(--grosor-filete) solid var(--filete);
 }
 
 .materiales__total-cifra,
@@ -257,14 +257,14 @@
 }
 
 .materiales__aviso {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 /* El rojo de aviso no llega a 4,5:1 como texto en el tema oscuro: va en el
    filete y el texto en tinta. */
 .materiales__error {
-  padding-left: var(--esp-2);
-  border-left: var(--grosor-foco) solid var(--aviso);
+  padding-inline-start: var(--esp-2);
+  border-inline-start: var(--grosor-foco) solid var(--aviso);
   color: var(--tinta);
 }
 
@@ -302,7 +302,7 @@
 
 .materiales__num {
   justify-self: end;
-  text-align: right;
+  text-align: end;
 }
 
 .materiales__lista {
@@ -321,7 +321,7 @@
 .materiales__fila {
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   width: 100%;
   height: 32px;
   border-bottom: var(--grosor-filete) solid var(--filete);
@@ -359,7 +359,7 @@
 }
 
 .materiales__sueltos {
-  margin-left: var(--esp-1);
+  margin-inline-start: var(--esp-1);
   color: var(--tinta-2);
 }
 

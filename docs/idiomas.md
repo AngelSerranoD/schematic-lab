@@ -6,10 +6,13 @@ Ver LICENSE y NOTICE.
 # Idiomas
 
 Schematic Lab está traducido dentro de la propia app: no hay traductor en línea
-ni descarga de nada (offline-first). Hay 14 idiomas previstos: español, inglés,
-francés, alemán, italiano, portugués de Brasil, neerlandés, polaco, ruso,
-ucraniano, turco, chino simplificado, japonés y coreano. Todos tienen su
-catálogo.
+ni descarga de nada (offline-first). Hay 37 idiomas previstos: español, inglés, francés, alemán, italiano, portugués
+de Brasil y de Portugal, neerlandés, polaco, ruso, ucraniano, turco, chino
+simplificado y tradicional, japonés, coreano, vietnamita, sueco, finés, danés,
+noruego bokmål, checo, eslovaco, húngaro, rumano, griego, búlgaro, croata,
+serbio (latino), esloveno, lituano, letón, estonio, tailandés, indonesio,
+árabe y hebreo. Los 23 añadidos en la 0.3.0 usan el catálogo inglés hasta que
+tengan el suyo (`cargar` cae al inglés si falta el cargador).
 
 ## Cómo funciona
 
@@ -136,6 +139,19 @@ usuario (no se redistribuye nada).
   launcher no ha descargado no se guarda, para volver a mirarlo.
 - Al cambiar de idioma, `nombresCambiados()` (`src/estado/materiales.ts`)
   tira los nombres y, si se habían pedido, los pide en el idioma nuevo.
+
+## Derecha a izquierda
+
+- Cada fila de `IDIOMAS` lleva `dir` (`"ltr"` o `"rtl"`; solo `ar` y `he` son `rtl`).
+  `aplicarIdioma` lo pone en `document.documentElement.dir`, junto a `lang`.
+- En el CSS **solo propiedades lógicas**: `margin-inline-start/end`,
+  `padding-inline-*`, `border-inline-*`, `inset-inline-start/end`, `text-align:
+  start/end`. Nada de `left`/`right` salvo lo simétrico (centrar con `left: 50%`,
+  `left: 0; right: 0`) o geométrico (degradados). Lo que dependa de un origen
+  (`transform-origin`) lleva su `[dir="rtl"]`.
+- Identificadores de bloque (`minecraft:…`), nombres de archivo, rutas y
+  coordenadas van siempre de izquierda a derecha: se envuelven en
+  `<bdi dir="ltr">`. El lienzo 3D no cambia.
 
 ## Añadir un idioma (o su catálogo)
 

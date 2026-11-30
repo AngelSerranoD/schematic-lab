@@ -206,7 +206,7 @@ function FilaCarpeta() {
       </span>
       <div className="ajustes__control">
         <p className="ajustes__ruta cifras" title={mostrada ?? undefined}>
-          {mostrada ?? t("ajustes.carpeta.noEncontrada")}
+          {mostrada ? <bdi dir="ltr">{mostrada}</bdi> : t("ajustes.carpeta.noEncontrada")}
         </p>
         <p className="ajustes__ayuda">
           {ruta ? t("ajustes.carpeta.aMano") : t("ajustes.carpeta.habitual")}{" "}

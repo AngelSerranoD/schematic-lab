@@ -20,7 +20,8 @@ export function opcionesIdioma(
 }
 
 /** Código corto para el botón: «ES», «PT-BR», «ZH». */
-const codigoCorto = (codigo: string) => (codigo === "zh-CN" ? "ZH" : codigo.toUpperCase());
+const codigoCorto = (codigo: string) =>
+  codigo === "zh-CN" ? "ZH" : codigo === "sr-Latn" ? "SR" : codigo.toUpperCase();
 
 /**
  * Botón con el código del idioma en la barra de título: abre una lista

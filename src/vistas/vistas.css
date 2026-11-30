@@ -40,7 +40,7 @@
 }
 
 .vista__dato {
-  margin-left: auto;
+  margin-inline-start: auto;
   padding-bottom: var(--esp-2);
   font-size: var(--t-2);
   color: var(--tinta-2);

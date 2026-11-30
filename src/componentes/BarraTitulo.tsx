@@ -40,7 +40,7 @@ export function BarraTitulo() {
         {lugar && (
           <>
             <span className="barra-titulo__separador" aria-hidden="true">/</span>
-            <span className="barra-titulo__actual">{lugar}</span>
+            <bdi dir="ltr" className="barra-titulo__actual">{lugar}</bdi>
           </>
         )}
       </p>

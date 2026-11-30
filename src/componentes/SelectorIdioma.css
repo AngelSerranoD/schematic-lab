@@ -9,7 +9,7 @@
 .selector-idioma {
   position: relative;
   display: flex;
-  border-left: var(--grosor-filete) solid var(--filete);
+  border-inline-start: var(--grosor-filete) solid var(--filete);
 }
 
 .selector-idioma__boton {
@@ -31,7 +31,7 @@
 .selector-idioma__lista {
   position: absolute;
   top: calc(100% + var(--grosor-filete));
-  right: 0;
+  inset-inline-end: 0;
   z-index: 20;
   min-width: 13rem;
   max-height: min(70vh, 30rem);

@@ -40,7 +40,7 @@
 }
 
 .ajustes__tecla {
-  margin-left: var(--esp-1);
+  margin-inline-start: var(--esp-1);
 }
 
 /* ── Filas: etiqueta a la izquierda, control a la derecha ── */
@@ -109,7 +109,7 @@
 }
 
 .segmentos__opcion + .segmentos__opcion {
-  border-left: var(--grosor-filete) solid var(--filete);
+  border-inline-start: var(--grosor-filete) solid var(--filete);
 }
 
 .segmentos__opcion:hover {
@@ -206,7 +206,7 @@
 .ajustes__estado {
   width: 100%;
   padding: var(--esp-1) var(--esp-2);
-  border-left: var(--grosor-foco) solid var(--filete-fuerte);
+  border-inline-start: var(--grosor-foco) solid var(--filete-fuerte);
   font-size: var(--t-2);
   font-variant-numeric: tabular-nums;
 }
@@ -279,8 +279,8 @@
 /* El rojo de aviso no llega a 4,5:1 como texto en el tema oscuro: va en el
    filete y el texto en tinta. */
 .ajustes__error {
-  padding-left: var(--esp-2);
-  border-left: var(--grosor-foco) solid var(--aviso);
+  padding-inline-start: var(--esp-2);
+  border-inline-start: var(--grosor-foco) solid var(--aviso);
   color: var(--tinta);
 }
 

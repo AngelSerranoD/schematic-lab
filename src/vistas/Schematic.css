@@ -56,7 +56,7 @@
 
 .schematic__nota {
   position: absolute;
-  left: calc(var(--rejilla-paso-mayor) + var(--esp-4));
+  inset-inline-start: calc(var(--rejilla-paso-mayor) + var(--esp-4));
   bottom: calc(var(--rejilla-paso-mayor) + var(--esp-3));
   font-size: var(--t-2);
   color: var(--tinta-2);
@@ -67,7 +67,7 @@
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
-  border-left: var(--grosor-filete) solid var(--filete-fuerte);
+  border-inline-start: var(--grosor-filete) solid var(--filete-fuerte);
   background-color: var(--superficie);
 }
 
@@ -94,7 +94,7 @@
 }
 
 .ficha__fila--sub dt {
-  padding-left: var(--esp-4);
+  padding-inline-start: var(--esp-4);
   font-size: var(--t-2);
 }
 
@@ -132,7 +132,7 @@
 
 .schematic__pestana {
   flex: 1;
-  border-right: var(--grosor-filete) solid var(--filete);
+  border-inline-end: var(--grosor-filete) solid var(--filete);
   font-size: calc(var(--t-rotulo-s) / 2);
   color: var(--tinta-2);
   text-transform: uppercase;
@@ -142,7 +142,7 @@
 }
 
 .schematic__pestana:last-child {
-  border-right: 0;
+  border-inline-end: 0;
 }
 
 .schematic__pestana:hover {

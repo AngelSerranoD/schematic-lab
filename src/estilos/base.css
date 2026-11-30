@@ -134,6 +134,14 @@ body,
   --fuentes-sistema: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI";
 }
 
+:root:lang(zh-TW) {
+  --fuentes-sistema: "Microsoft JhengHei UI", "Microsoft JhengHei", "Segoe UI";
+}
+
+:root:lang(th) {
+  --fuentes-sistema: "Leelawadee UI", "Segoe UI";
+}
+
 :root:lang(ja) {
   --fuentes-sistema: "Yu Gothic UI", "Meiryo UI", "Segoe UI";
 }
@@ -270,7 +278,7 @@ kbd {
 
 ::-webkit-scrollbar-track {
   background: transparent;
-  border-left: var(--grosor-filete) solid var(--filete);
+  border-inline-start: var(--grosor-filete) solid var(--filete);
 }
 
 ::-webkit-scrollbar-thumb {

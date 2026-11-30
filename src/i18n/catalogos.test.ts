@@ -23,7 +23,8 @@ import { ko } from "./catalogos/ko";
 import { datosIdioma, idiomaDelSistema, IDIOMAS, type Idioma } from "./idiomas";
 import { cargar } from "./index";
 
-const CATALOGOS: Record<Exclude<Idioma, "es">, Record<string, string>> = {
+/** Los 23 idiomas de la 0.3.0 (tareas 27 y 28) aún no tienen catálogo propio. */
+const CATALOGOS: Partial<Record<Exclude<Idioma, "es">, Record<string, string>>> = {
   en, fr, de, it: italiano, "pt-BR": ptBR, nl, pl, ru, uk, tr, "zh-CN": zhCN, ja, ko,
 };
 
@@ -35,9 +36,9 @@ const BASES_PLURALES = Object.keys(es)
   .map((c) => c.slice(0, -".other".length));
 
 describe("catálogos", () => {
-  it("hay uno por cada idioma salvo el español", () => {
+  it("hay uno por cada idioma con traducción (los 14 primeros) salvo el español", () => {
     expect(Object.keys(CATALOGOS).sort()).toEqual(
-      IDIOMAS.map((i) => i.codigo).filter((c) => c !== "es").sort(),
+      IDIOMAS.slice(0, 14).map((i) => i.codigo).filter((c) => c !== "es").sort(),
     );
   });
 
@@ -83,8 +84,8 @@ describe("catálogos", () => {
 
 describe("idiomaDelSistema con idiomas sin catálogo propio", () => {
   it("cae en el más parecido o en inglés", () => {
-    expect(idiomaDelSistema(["pt-PT"])).toBe("pt-BR");
-    expect(idiomaDelSistema(["zh-TW"])).toBe("zh-CN");
-    expect(idiomaDelSistema(["sv"])).toBe("en");
+    expect(idiomaDelSistema(["pt-PT"])).toBe("pt-PT");
+    expect(idiomaDelSistema(["zh-TW"])).toBe("zh-TW");
+    expect(idiomaDelSistema(["hi"])).toBe("en");
   });
 });

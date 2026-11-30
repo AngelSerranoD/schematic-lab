@@ -78,7 +78,7 @@
 }
 
 .modo__opcion + .modo__opcion {
-  border-left: var(--grosor-filete) solid var(--filete);
+  border-inline-start: var(--grosor-filete) solid var(--filete);
 }
 
 .modo__opcion:hover {
@@ -160,7 +160,7 @@
 .edicion__error {
   margin: var(--esp-2) var(--esp-4);
   padding: var(--esp-2) var(--esp-3);
-  border-left: 2px solid var(--aviso);
+  border-inline-start: 2px solid var(--aviso);
   font-size: var(--t-2);
   line-height: var(--interlineado);
   color: var(--tinta);

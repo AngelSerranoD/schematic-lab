@@ -75,7 +75,7 @@
   display: flex;
   align-items: center;
   padding: 0 var(--esp-2) 0 var(--esp-4);
-  border-left: var(--grosor-filete) solid var(--filete);
+  border-inline-start: var(--grosor-filete) solid var(--filete);
   font-size: var(--t-2);
   color: var(--tinta-2);
 }
@@ -85,7 +85,7 @@
   align-items: center;
   gap: var(--esp-2);
   padding: 0 var(--esp-3) 0 var(--esp-4);
-  border-left: var(--grosor-filete) solid var(--filete);
+  border-inline-start: var(--grosor-filete) solid var(--filete);
   color: var(--tinta-2);
   white-space: nowrap;
   transition:
@@ -95,7 +95,7 @@
 
 /* «Ordenar» y su primera casilla van juntos: sin filete entre ellos. */
 .barra-biblioteca__etiqueta + .casilla {
-  border-left-color: transparent;
+  border-inline-start-color: transparent;
 }
 
 .casilla:hover {
@@ -125,7 +125,7 @@
 /* Importar: la única casilla con relleno de acento. */
 .casilla--importar {
   padding: 0 var(--esp-4);
-  border-left-color: var(--filete-fuerte);
+  border-inline-start-color: var(--filete-fuerte);
   background-color: var(--acento);
   color: var(--sobre-acento);
   font-weight: 500;

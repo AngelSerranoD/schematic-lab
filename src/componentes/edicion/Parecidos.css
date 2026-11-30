@@ -96,7 +96,7 @@
   border-bottom: var(--grosor-filete) solid var(--filete);
   background: none;
   color: var(--tinta);
-  text-align: left;
+  text-align: start;
   transition: background-color var(--dur-instante) linear;
 }
 
@@ -146,7 +146,7 @@
 
 /* La familia seleccionada se marca con un filete de color acento (sin trama). */
 .familia-edicion {
-  border-left: 2px solid var(--acento);
+  border-inline-start: 2px solid var(--acento);
 }
 
 .familia-edicion:focus {
@@ -197,8 +197,8 @@
 
 /* Lista de parecidos de una fila: desplegada debajo, con sangría y filete. */
 .fila-familia__lista {
-  margin-left: var(--esp-4);
-  border-left: var(--grosor-filete) solid var(--filete-fuerte);
+  margin-inline-start: var(--esp-4);
+  border-inline-start: var(--grosor-filete) solid var(--filete-fuerte);
   border-bottom: var(--grosor-filete) solid var(--filete);
 }
 

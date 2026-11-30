@@ -41,14 +41,14 @@
 .visor3d__herramientas {
   position: absolute;
   top: var(--esp-3);
-  right: calc(var(--visor3d-ancho-capas) + var(--esp-3));
+  inset-inline-end: calc(var(--visor3d-ancho-capas) + var(--esp-3));
   display: flex;
   gap: var(--esp-2);
 }
 
 .visor3d__nota {
   position: absolute;
-  left: var(--esp-4);
+  inset-inline-start: var(--esp-4);
   bottom: var(--esp-3);
   max-width: calc(100% - 240px);
   width: fit-content;
@@ -72,7 +72,7 @@
 .capas {
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
   width: var(--visor3d-ancho-capas);
   box-sizing: border-box;
@@ -81,7 +81,7 @@
   align-items: center;
   gap: var(--esp-2);
   padding: var(--esp-3) var(--esp-2);
-  border-left: var(--grosor-filete) solid var(--filete-fuerte);
+  border-inline-start: var(--grosor-filete) solid var(--filete-fuerte);
   background-color: var(--superficie);
 }
 
@@ -177,7 +177,7 @@
 .panel-bloque {
   position: absolute;
   top: var(--esp-3);
-  left: var(--esp-3);
+  inset-inline-start: var(--esp-3);
   width: min(280px, calc(100% - var(--visor3d-ancho-capas) - 2 * var(--esp-3) - 140px));
   max-height: calc(100% - 2 * var(--esp-3) - 40px);
   overflow: auto;
@@ -248,12 +248,12 @@
 
 .panel-bloque__tabla th {
   font-weight: 400;
-  text-align: left;
+  text-align: start;
   color: var(--tinta-2);
 }
 
 .panel-bloque__tabla td {
-  text-align: right;
+  text-align: end;
   color: var(--tinta);
   overflow-wrap: anywhere;
 }

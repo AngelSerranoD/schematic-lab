@@ -77,7 +77,7 @@ function FilaPendiente({
       <span className="pendiente__cuenta" style={estiloBarra} aria-hidden="true" />
       <p className="pendiente__texto">
         {tr("pendiente.texto", {
-          nombre: <span className="pendiente__nombre">{entrada.nombre}</span>,
+          nombre: <bdi dir="ltr" className="pendiente__nombre">{entrada.nombre}</bdi>,
         })}
       </p>
       <span className="pendiente__segundos cifras" aria-hidden="true">
