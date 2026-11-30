@@ -22,6 +22,12 @@ const TEMAS: { valor: Tema; etiqueta: Clave }[] = [
 
 const URL_RESENA = "ms-windows-store://review/?ProductId=9P3WWV65DTR6";
 const URL_STORE = "https://apps.microsoft.com/detail/9P3WWV65DTR6";
+/**
+ * Página de donaciones (Ko-fi). Vacía = el botón no se muestra. La donación no
+ * desbloquea nada (política 10.8.2 de la Store); el permiso del opener ya
+ * admite cualquier página de ko-fi.com.
+ */
+const URL_DONAR = "https://ko-fi.com/angelserranodominguez";
 
 /** Texto del estado del atlas para la versión elegida. */
 function describirAtlas(atlas: EstadoAtlas, hayVersiones: boolean): string {
@@ -343,6 +349,7 @@ function Pie() {
   const error = useAjustes((s) => s.error);
   const guardando = useAjustes((s) => s.guardando);
   const [estadoResena, setEstadoResena] = useState<"alternativa" | "error" | null>(null);
+  const [errorDonar, setErrorDonar] = useState(false);
   const { t, tr } = useT();
 
   const abrirResena = async () => {
@@ -359,11 +366,42 @@ function Pie() {
     }
   };
 
+  const abrirDonar = async () => {
+    setErrorDonar(false);
+    try {
+      await openUrl(URL_DONAR);
+    } catch {
+      setErrorDonar(true);
+    }
+  };
+
   return (
     <footer className="ajustes__pie">
-      <button type="button" className="boton-plano" onClick={() => void abrirResena()}>
-        {t("ajustes.resena")}
-      </button>
+      <div className="ajustes__botones">
+        <button type="button" className="boton-plano" onClick={() => void abrirResena()}>
+          {t("ajustes.resena")}
+        </button>
+        {URL_DONAR && (
+          <button
+            type="button"
+            className="boton-plano"
+            aria-describedby="ajustes-donar-ayuda"
+            onClick={() => void abrirDonar()}
+          >
+            {t("ajustes.donar")}
+          </button>
+        )}
+      </div>
+      {URL_DONAR && (
+        <p id="ajustes-donar-ayuda" className="ajustes__ayuda ajustes__linea">
+          {t("ajustes.donar.ayuda")}
+        </p>
+      )}
+      {errorDonar && (
+        <p className="ajustes__error" role="alert">
+          {t("ajustes.donar.error")}
+        </p>
+      )}
       {estadoResena === "alternativa" && (
         <p className="ajustes__ayuda" role="status">
           {t("ajustes.resena.alternativa")}

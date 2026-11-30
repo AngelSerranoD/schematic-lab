@@ -288,6 +288,11 @@
   margin: 0 var(--esp-1) 0 0;
 }
 
+/* Una línea entera del pie (la explicación de la donación). */
+.ajustes__linea {
+  flex-basis: 100%;
+}
+
 /* Aviso de marca: ocupa su propia línea del pie, en pequeño. */
 .ajustes__aviso {
   flex-basis: 100%;
