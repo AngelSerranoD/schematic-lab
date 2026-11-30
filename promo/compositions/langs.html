@@ -66,8 +66,8 @@
       ];
       const RTL = new Set(["ar", "he"]);
       const N = PALABRAS.length;
-      // Cada palabra cambia en t_i = 0,25 + 1,75 · (1 − (1 − i/36)²): rápido al principio, frena al final.
-      const T = PALABRAS.map((_, i) => 0.25 + 1.75 * (1 - (1 - i / (N - 1)) ** 2));
+      // Cada palabra cambia en una fusa de la música (0,0625 s), como una tragaperras.
+      const T = PALABRAS.map((_, i) => 0.0625 * i); // una fusa por idioma: «Library» llega en 27,25 s
 
       const palabra = document.getElementById("langs-palabra");
       const cuenta = document.getElementById("langs-cuenta");
@@ -88,10 +88,10 @@
 
       // Entrada: el papel sube en látigo sobre el visor oscuro.
       tl.fromTo("#langs-papel", { yPercent: 100, filter: "blur(12px)" }, { yPercent: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 0);
-      tl.fromTo("#langs-linea span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 0.7);
+      tl.fromTo("#langs-linea span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 1.0);
 
       // Salida: todo se desenfoca palabra a palabra antes del cierre.
-      tl.to(["#langs-palabra", "#langs-cuenta", "#langs-linea"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in", stagger: 0.05 }, 2.72);
+      tl.to(["#langs-palabra", "#langs-cuenta", "#langs-linea"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in", stagger: 0.03 }, 2.85);
 
       window.__timelines["langs"] = tl;
     })();

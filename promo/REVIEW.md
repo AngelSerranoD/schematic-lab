@@ -24,17 +24,18 @@
   los golpes caen a ≤ 2 fotogramas de su imagen. **El sonido está medido, no escuchado.**
 - Fotogramas decodificados del MP4 revisados en 0; 2,95; 5,5; 10; 13,4; 16,6; 23 y 26 s.
 
-## Música (añadida el mismo día)
-- Pista original en Strudel (`musica/pista.strudel.js`), grabada sin conexión: 32,00 s, 120 BPM,
-  −19,3 LUFS sola. Mezcla final −15,6 LUFS, pico −1,0 dBTP. Medida, no escuchada.
+## Música (segunda versión, más suave y sincronizada)
+- Estilo dibujos animados, generada desde la tabla de eventos (`musica/componer.mjs`); el vídeo
+  se recolocó en la misma rejilla de 120 BPM. Medido en los MP4: 27 eventos a ≤ 5 ms.
+- Mezcla −15,8 LUFS, pico −1,4 dBTP. Se quitaron los golpes graves, clics, pops y el riser.
+  Medida, no escuchada.
 
 ## Versión 9:16 (`vertical/`)
 - Mismo guion, tiempos y audio; tarjetas de la biblioteca en 3 × 2, textos y deslizador dentro
   de la zona segura (check sin avisos `outside_safe_zone`).
 - Finales: `renders/trailer-16x9.mp4` (1920×1080) y `renders/trailer-9x16.mp4` (1080×1920),
-  30 fps, 32,0 s, −15,6 LUFS, pico −1,0 dBTP.
+  30 fps, 32,0 s, −15,8 LUFS, pico −1,4 dBTP.
 
 ## Lo más flojo
-- El drop solo sube unos 2 dB sobre la estrofa: si se queda corto, subir `lead` y `snare`.
 - 16,6 s: asoma un trozo del modelo con texturas en el borde izquierdo tras el empuje al panel.
 - El pago (19–21 s) deja vacía la mitad derecha del cuadro.

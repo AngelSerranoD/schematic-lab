@@ -13,8 +13,9 @@ GOAL:    quien lo ve entiende en 30 s que Schematic Lab abre cualquier schematic
          en 3D y le dice exactamente qué materiales juntar; y sabe dónde bajarlo gratis.
 OUTPUT:  HyperFrames 0.10.2 · 1920×1080 a 30 fps (`index.html`) y 1080×1920 recolocado
          (`vertical/`, mismo guion y tiempos, dentro de la zona segura de TikTok/Reels/Shorts).
-TIME:    32 s × 30 = 960 fotogramas. Rejilla de 120 BPM (0,5 s = 15 fotogramas) hasta que
-         haya música; con la pista, los golpes se recolocan a sus tiempos fuertes.
+TIME:    32 s × 30 = 960 fotogramas. Rejilla de 120 BPM: compás 2 s, negra 0,5 s, fusa 0,0625 s.
+         Todos los momentos visuales caen en la rejilla y la música sale de esa misma tabla
+         (musica/componer.mjs), así que cada nota suena en su imagen.
 LOOK:    «Cuaderno de obra», el de la app (src/estilos/tokens.css):
          · Mundo papel: #ebf4e7 con rejilla milimetrada (8 px rgb(114 91 49/.07), 40 px /.13),
            tinta #30261a, tinta-2 #66512b, filetes 1 px rgb(114 91 49/.32–.6).
@@ -35,27 +36,28 @@ MOTION:  llegada expo.out / power4.out; cámara power2.inOut; salida power3.in;
          palabras, sin desplazamiento; salida con blur 8 px en 0,2 s.
 SHOTS:
   1  0,0–3,0  Papel. La rejilla mayor se traza (0–0,8 s); el bloque cae desde arriba y aterriza
-              en 1,0 s con muelle (golpe grave). «SCHEMATIC LAB» letra a letra (1,1 s, 0,05 s
-              entre letras). 2,55 s: el bloque crece y su cara oscura llena el cuadro (zoom a
+              en 1,0 s con muelle (golpe grave). «SCHEMATIC LAB» letra a letra (1,125 s, una fusa
+              entre letras). 2,5 s: el bloque crece y su cara oscura llena el cuadro (zoom a
               través, power3.in, whoosh) → mundo app.
   2  3,0–8,0  Biblioteca real (captura 01) a 1,3×. Las 6 tarjetas están vacías; caen 6
               etiquetas (.schematic, .nbt, .schem, .schem, .litematic, .litematic) y cada una
-              se convierte en su tarjeta con muelle (pop, 0,35 s entre ellas). Titular «Drop any
-              schematic» abajo a la izquierda (3,3 s). 7,55 s: la tarjeta «Test House» crece
+              se convierte en su tarjeta con muelle (desde 3,5 s, cada 0,375 s). Titular «Drop any
+              schematic» abajo a la izquierda (3,3 s). 7,5 s: la tarjeta «Test House» crece
               hasta llenar el cuadro (transición de elemento compartido, como en la app).
   3  8,0–15,0 Papel. La Test House real se monta por capas Y 0→5 (cada capa cae 3 bloques con
-              muelle, 0,42 s entre capas) y gira 70° en total. Titular «See it in 3D» (8,6 s);
-              contador «Y 0 → 5» en mono. 12,9 s: barrido vertical que pinta la captura 02 con
+              muelle y aterriza de 8,5 a 11 s, una cada 0,5 s) y gira 70° en total. Titular «See it in 3D» (8,6 s);
+              contador «Y 0 → 5» en mono. 13,0 s: barrido vertical que pinta la captura 02 con
               texturas encima («With your own game's textures», 13,3 s).
   4  15,0–21,0 Captura 03. Empuje hacia el panel de materiales; BLOCKS 241 · STACKS 18 ·
-              SHULKERS 1 cuentan desde 0. 18,2 s: cambio a papel con el pago grande:
+              SHULKERS 1 cuentan desde 0. 18,0 s: cambio a papel con el pago grande (3,456 cuenta de 18,25 a 19,25 s; 54 stacks en 19,5;
+              2 shulker boxes en 20,0):
               «3,456 blocks» cuenta → «54 stacks» → «2 shulker boxes» (regla: stack 64,
               shulker 1728). Titular «Know exactly what to gather».
   5  21,0–25,0 Captura 04 (modo Edit, lista de bloques parecidos) 1,4 s; luego la Test House
-              en plano técnico se corta capa a capa (Y 5 → 2 → 5) con un deslizador Y
+              en plano técnico se corta capa a capa (Y 4, 3, 2 en 22,5 / 23 / 23,5 s y vuelta a 5 en 24,25–24,5 s) con un deslizador Y
               reconstruido. Titular «Edit and slice layer by layer».
   6  25,0–28,0 Papel. «LIBRARY» rueda por los 37 idiomas reales de la app (barra.biblioteca de
-              cada catálogo), contador 01/37 → 37/37; aterriza en inglés. Debajo:
+              cada catálogo), contador 01/37 → 37/37; una por fusa desde 25 s; aterriza en inglés en 27,25 s. Debajo:
               «37 languages · Offline · No account».
   7  28,0–32,0 Papel. El icono real cae como el bloque del plano 1 (riser → golpe, una vez);
               «SCHEMATIC LAB» entra con barrido; «Free on the Microsoft Store» (botón musgo)
@@ -70,16 +72,20 @@ QA:      0,0 (miniatura no vacía) · 1,05 (aterrizaje) · 2,7 (zoom) · 5,4 (ta
 ```
 
 ## Sonido
-- Música original compuesta por Claude en Strudel (`musica/pista.strudel.js`, solo sintes
-  integrados, sin samples), como en la skill comunitaria `prod-by-claude`. Se graba sin
-  conexión con `npm run grabar` desde `musica/` → `assets/audio/musica.wav`.
-  120 BPM: compás = 2 s. Subida en 14–18 s, drop a los 18 s (pago), golpe y acorde a los 29 s.
-- Efectos de la skill oficial (`media-use`, licencia de Pixabay) en `assets/audio/sfx/`.
-- Mezcla: música a 1,4 (+2,9 dB); resultado −15,6 LUFS, pico −1,0 dBTP.
+- Música original estilo dibujos animados / consola clásica, compuesta en Strudel con solo los
+  sintes integrados. `musica/componer.mjs` tiene la TABLA DE EVENTOS del vídeo y escribe
+  `musica/pista.strudel.js`: campanitas en cada cosa que aterriza o aparece, «boing» en las
+  dos caídas (bloque e icono), glissandos en las transiciones, una nota por idioma en la rueda,
+  campana FM en los tres momentos grandes (shulkers, «Library», icono); debajo, bajo «oom-pah»,
+  colchón de acordes, melodía cuadrada suave y percusión ligera. Do mayor, 120 BPM.
+- Si se mueve un evento en las composiciones, se mueve en la tabla: `npm run componer` y
+  `npm run grabar` en `musica/` (el script se niega si un evento cae fuera de la rejilla).
+- Grabada sin conexión y normalizada a −16 LUFS / −1,5 dBTP. Efectos: solo seis barridos suaves.
+- Medido en los MP4: los 27 eventos clave suenan a ≤ 5 ms de su imagen.
 
 ## Cómo se regenera
 1. `npm install` en `promo/` y en `promo/musica/`.
-2. Si cambia la pista: `npm run grabar` en `promo/musica/`.
+2. Si cambia la pista: `npm run componer` y `npm run grabar` en `promo/musica/`.
 3. `npm run preparar` en `promo/` (copia el material a `assets/` y a `vertical/assets/`).
 4. Render: `node <skills>/hyperframes/scripts/plugin-cli.mjs --cli-version 0.10.2 render
    --quality delivery -o renders/trailer-16x9.mp4` en `promo/`, y lo mismo en `promo/vertical/`

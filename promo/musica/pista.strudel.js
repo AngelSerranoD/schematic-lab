@@ -1,72 +1,136 @@
 // Schematic Lab — trailer · pista original (Strudel, solo sintes integrados)
 // © 2026 Ángel Serrano Domínguez. Todos los derechos reservados.
-// 120 BPM · la menor · 16 compases de 2 s = 32 s, cuadrados con el montaje:
-//  1-2  logo y biblioteca: stabs que se abren
-//  3-7  bajo y charles; bombo en el montaje 3D (8 s)
-//  8-9  subida (14-18 s) mientras cuentan las cifras
-// 10-14 drop en el pago de materiales (18 s), edición e idiomas
-// 15-16 cierre: golpe al caer el icono (29 s) y acorde final
+// GENERADO por componer.mjs a partir de la tabla de eventos del vídeo: no editar a mano.
+// 120 BPM · do mayor · 16 compases de 2 s · rejilla de fusas (0.0625 s).
 
 setcpm(120/4)
 
-// Am F Dm E, una raíz por compás
-const ROOTS = "<a2 f2 d2 [e2@3 g2]>"
+// ── lo que suena con cada cosa que pasa en pantalla ──
+campanita: note(`<[~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ c5 d5 e5 g5 a5 c6 d6 e6 g6 a6 c7 d7 ~ ~]
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ [c5,e5,g5] ~ ~ ~ ~ ~ ~ ~ c6 ~ ~ ~ ~ ~ e6 ~]
+  [~ ~ ~ ~ g6 ~ ~ ~ ~ ~ a6 ~ ~ ~ ~ ~ c7 ~ ~ ~ ~ ~ e7 ~ ~ ~ ~ ~ ~ ~ ~ ~]
+  ~
+  [~ ~ ~ ~ ~ ~ ~ ~ c5 ~ ~ ~ ~ ~ ~ ~ e5 ~ ~ ~ ~ ~ ~ ~ g5 ~ ~ ~ ~ ~ ~ ~]
+  [c6 ~ ~ ~ ~ ~ ~ ~ e6 ~ ~ ~ ~ ~ ~ ~ a6 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ [e6,g6] ~ ~ ~ ~ ~ ~ ~]
+  ~
+  [a4 ~ c5 ~ d5 ~ e5 ~ g5 ~ a5 ~ c6 ~ d6 ~ [a5,e6] ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
+  [~ ~ ~ ~ c5 ~ d5 ~ e5 ~ g5 ~ a5 ~ c6 ~ d6 ~ e6 ~ g6 ~ ~ ~ [g5,b5,d6] ~ ~ ~ ~ ~ ~ ~]
+  ~
+  [~ ~ ~ ~ ~ ~ ~ ~ e6 ~ ~ ~ ~ ~ ~ ~ c6 ~ ~ ~ ~ ~ ~ ~ a5 ~ ~ ~ ~ ~ ~ ~]
+  [~ ~ ~ ~ a5 ~ c6 ~ e6 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
+  ~
+  ~
+  ~>`)
+  .sound("triangle").decay(.18).sustain(0).release(.08)
+  .lpf(6000).room(.25).o(2).gain(.42)
 
-stabs: note(ROOTS)
-  .seg(16).trans("[0, 12, 7]")
-  .sound("square")
-  .lpf(slider(4200, 400, 6000)
-    .mul("<.12 .25 .45 .7 1!12>"))
-  .o(2).postgain(.26)
-  .mask("<1!14 0!2>")
+rueda: note(`<~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ c6 e6 g6 e6 c6 e6 g6 e6 c6 e6 g6 e6 c6 e6 g6 e6]
+  [c6 e6 g6 e6 c6 e6 g6 e6 c6 e6 g6 e6 c6 e6 g6 e6 c6 e6 g6 e6 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
+  ~
+  ~>`)
+  .sound("triangle").decay(.05).sustain(0).release(.03)
+  .o(2).gain(.22)
 
-bass: note(ROOTS).trans("[-12, 0]")
-  .struct("x - - x - - x - x - - x - x - -")
-  .sound("[sawtooth, sine]").o(2)
-  .lpf(1000).decay(.22).sustain(.25).release(.15)
-  .gain(.5)
-  .mask("<0 1!13 0!2>")
+campana: note(`<~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  [[c6,g6,c7] ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
+  ~
+  ~
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ [c7,e7] ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ [c6,e6,g6,c7] ~ ~ ~ ~ ~ ~ ~ g6 ~ ~ ~ ~ ~ ~ ~]
+  [c7 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]>`)
+  .sound("sine").fm(3).fmh(3.5).decay(1.4).sustain(0).release(1)
+  .room(.4).o(3).gain(.35)
 
-kick: s("sbd*4").decay(.45).gain(.62).duck(2)
-  .mask("<0!4 1!3 0!2 1!5 0!2>")
+boing: note(`<[~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ c3 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  ~
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ c3 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
+  ~>`)
+  .sound("sine").penv(24).pdecay(.18).pcurve(1)
+  .decay(.35).sustain(0).o(4).gain(.55)
 
-hats: s("white*16").decay(.035).sustain(0).hpf(7000)
-  .gain("[.26 .1 .36 .1]*4").o(3)
-  .mask("<0!2 1!12 0!2>")
+subida: note(`<~
+  [~ ~ ~ ~ ~ ~ ~ ~ g4 c5 e5 g5 c6 e6 g6 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
+  ~
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ c5 e5 g5 c6 e6 g6 ~ ~]
+  ~
+  ~
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ c5 d5 e5 g5 a5 c6 d6 e6 ~ ~ ~ ~ ~ ~ ~ ~]
+  ~
+  ~
+  [e5 g5 c6 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
+  [~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ g5 c6 e6 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
+  ~
+  ~
+  ~
+  [c5 e5 g5 c6 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~]
+  ~>`)
+  .sound("square").decay(.06).sustain(0).release(.03)
+  .lpf(3500).o(2).gain(.16)
 
-snare: s("- white - white").decay(.14).sustain(0)
-  .hpf(1400).gain(.4).room(.3).o(3)
-  .mask("<0!9 1!5 0!2>")
+// ── el acompañamiento ──
+bajo: note("<[c2 g2 c2 g2] [a1 e2 a1 e2] [f1 c2 f1 c2] [g1 d2 g1 d2] [c2 g2 c2 g2] [a1 e2 a1 e2] [f1 c2 f1 c2] [g1 d2 g1 d2] [a1 e2 a1 e2] [[f1 c2 f1 c2] [g1 d2 g1 d2]] [c2 g2 c2 g2] [a1 e2 a1 e2] [f1 c2 f1 c2] [g1 d2 g1 d2] [[f1 c2 f1 c2] [c2 g2 c2 g2]] [c2 g2 c2 g2]>")
+  .sound("triangle").decay(.16).sustain(0).release(.06)
+  .o(4).gain(.55)
+  .mask("<0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0>")
 
-roll: s("white*16").decay(.05).sustain(0).hpf(2500)
-  .gain(saw.range(.05, .42)).o(3)
-  .mask("<0!8 1 0!4 1 0!2>")
+colchon: note("<[c4,e4,g4] [a3,c4,e4] [a3,c4,f4] [b3,d4,g4] [c4,e4,g4] [a3,c4,e4] [a3,c4,f4] [b3,d4,g4] [a3,c4,e4] [[a3,c4,f4] [b3,d4,g4]] [c4,e4,g4] [a3,c4,e4] [a3,c4,f4] [b3,d4,g4] [[a3,c4,f4] [c4,e4,g4]] [c4,e4,g4]>")
+  .sound("triangle").attack(.08).decay(.6).sustain(.5).release(.4)
+  .lpf(1800).o(3).gain(.1)
+  .mask("<1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0>")
 
-// lead tipo voz: una sierra a través de vocales que cambian
-lead: note(`<[a4 - c5 e5 - a5 - e5 c5 - e5 - g5 e5 - c5]
-  [a4 - c5 f5 - a5 - f5 c5 - f5 - a5 f5 - c5]
-  [a4 - d5 f5 - a5 - f5 d5 - f5 - g5 f5 - d5]
-  [g#4 - b4 e5 - g#5 - e5 b4 - e5 - f5 e5 - b4]>`)
-  .sound("sawtooth").vowel("[a o e o]*4")
-  .decay(.12).sustain(0).release(.05).lpf(3200)
-  .delay(.3).delaysync(3/16).delayfeedback(.4)
-  .o(2).gain(.3)
-  .mask("<0!9 1!5 0!2>")
+melodia: note("<~ ~ ~ ~ [e5 g5 c6 ~ b5 g5 e5 ~] [c6 ~ a5 e5 ~ a5 c6 e6] [f6 ~ c6 a5 ~ f5 a5 c6] [d6 ~ b5 g5 ~ a5 b5 d6] ~ ~ [e5 g5 c6 ~ b5 g5 e5 ~] [c6 ~ a5 e5 ~ a5 c6 e6] [f6 ~ c6 a5 ~ f5 a5 c6] [g5 a5 b5 d6 ~ g6 ~ ~] ~ ~>")
+  .sound("square").decay(.12).sustain(.15).release(.05)
+  .lpf(2600).delay(.18).delaysync(3/16).delayfeedback(.25)
+  .o(2).gain(.12)
 
-// cierre: golpe y acorde al caer el icono (tercer tiempo del compás 15)
-golpe: s("<~!14 [~ ~ sbd ~] ~>").decay(1.2).gain(.85)
+bombo: s("sbd ~ sbd ~").decay(.22).gain(.4).o(4)
+  .mask("<0 0 0 0 1 1 1 1 0 1 1 1 1 1 0 0>")
 
-acorde: note("<~!14 [~ ~ [a2,e3,c4,e4]@2] ~>")
-  .sound("sawtooth").lpf(1500)
-  .attack(.01).decay(1.5).sustain(.35).release(2.5)
-  .room(.6).size(4).o(4).gain(.22)
+caja: s("~ white ~ white").decay(.06).sustain(0).hpf(2500)
+  .gain(.12).o(5)
+  .mask("<0 0 0 0 1 1 1 1 0 0 1 1 1 1 0 0>")
 
-// la subida: barrido de paso alto y reverberación en los compases 8-9
-const BUILD = saw.mul(.5)
-  .add("<0!7 0 .5 0!7>")
-  .mul("<0!7 1!2 0!7>")
-all(x => x
-  .hpf(BUILD.mul(BUILD).mul(1800))
-  .hpq(BUILD.mul(5).add(.7))
-  .room(BUILD.mul(.5).add(.2))
-  .velocity(.6))
+charles: s("white*8").decay(.02).sustain(0).hpf(8000)
+  .gain("[.07 .04]*4").o(5)
+  .mask("<0 0 1 1 1 1 1 1 1 1 1 1 1 1 0 0>")
+
+// ── el final: acorde tenido desde que cae el icono ──
+final: note("<~!14 [~ [c4,e4,g4,c5]] [c4,e4,g4,c5]>")
+  .sound("triangle").attack(.02).decay(1.5).sustain(.4).release(1.5)
+  .room(.4).o(3).gain(.16)
+
+all(x => x.velocity(.8))

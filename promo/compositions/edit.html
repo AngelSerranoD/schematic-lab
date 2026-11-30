@@ -55,7 +55,7 @@
       const { dibujar } = window.PlanoCasita;
 
       // Corte: Y 5 → 4 → 3 → 2 (un paso cada 0,4 s), pausa y vuelta rápida a 5.
-      const PASOS = [[0, 5], [1.65, 4], [2.05, 3], [2.45, 2], [3.25, 3], [3.35, 4], [3.45, 5]];
+      const PASOS = [[0, 5], [1.5, 4], [2.0, 3], [2.5, 2], [3.25, 3], [3.375, 4], [3.5, 5]]; // en la rejilla de la música
       const corteEn = (t) => PASOS.reduce((c, [desde, y]) => (t >= desde ? y : c), 5);
 
       const reloj = {
@@ -65,7 +65,7 @@
           this._t = v;
           const corte = corteEn(v);
           dibujar(lienzo, {
-            yaw: 40 + 8 * Math.min(1, Math.max(0, (v - 1.3) / 2.7)),
+            yaw: 40 + 8 * Math.min(1, Math.max(0, (v - 1.0) / 3.0)),
             pitch: 30, escala: 84, cx: 860, cy: 640, tema: "oscuro", suelo: 1,
             corte, tapa: (y) => y === corte && corte < 5,
           });
@@ -76,10 +76,10 @@
 
       // Entrada en látigo con la captura del modo Edit; empuje hacia el bloque elegido.
       tl.fromTo("#edit-cam", { x: 700, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 0);
-      tl.fromTo("#edit-cam", { scale: 1, x: 0, y: 0 }, { scale: 1.25, x: -260, y: -120, duration: 1.1, ease: "power2.inOut", immediateRender: false }, 0.3);
+      tl.fromTo("#edit-cam", { scale: 1, x: 0, y: 0 }, { scale: 1.25, x: -260, y: -120, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 0.3);
 
       // Al visor de corte: barrido de abajo arriba.
-      tl.fromTo("#edit-visor", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.35, ease: "power3.inOut" }, 1.3);
+      tl.fromTo("#edit-visor", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 0.35, ease: "power3.inOut" }, 1.0);
       tl.fromTo("#edit-titulo span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 0.35);
 
       // El asa sigue al corte (Y 5 arriba, Y 0 abajo: 128 px por capa).

@@ -59,10 +59,10 @@
       tl.fromTo("#intro-caida", { y: -560 }, { y: 0, duration: 1.0, ease: "power2.in" }, 0);
       tl.fromTo("#intro-cubo", { scaleX: 1, scaleY: 1 }, { scaleX: 1.12, scaleY: 0.8, duration: 0.06, ease: "power2.out" }, 1.0);
       tl.to("#intro-cubo", { scaleX: 1, scaleY: 1, duration: 0.9, ease: "elastic.out(1, 0.45)" }, 1.06);
-      tl.fromTo("#intro-titulo span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.05 }, 1.1);
-      tl.fromTo("#intro-sub span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 1.35);
-      tl.to(["#intro-titulo", "#intro-sub"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 2.5);
-      tl.fromTo("#intro-zoom", { scale: 1 }, { scale: 40, duration: 0.42, ease: "power3.in" }, 2.55);
+      tl.fromTo("#intro-titulo span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.0625 }, 1.125);
+      tl.fromTo("#intro-sub span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 1.375);
+      tl.to(["#intro-titulo", "#intro-sub"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 2.45);
+      tl.fromTo("#intro-zoom", { scale: 1 }, { scale: 40, duration: 0.45, ease: "power3.in" }, 2.5);
       tl.fromTo("#intro-tinta", { opacity: 0 }, { opacity: 1, duration: 0.07, ease: "none" }, 2.92);
       window.__timelines["intro"] = tl;
     })();

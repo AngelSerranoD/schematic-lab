@@ -82,27 +82,27 @@
         get t() { return this._t; },
         set t(v) {
           this._t = v;
-          n1.textContent = String(sube(v, 1.1, 0.9, 241));
-          n2.textContent = String(sube(v, 1.25, 0.75, 18));
-          n3.textContent = String(sube(v, 1.4, 0.3, 1));
-          const p = Math.min(1, Math.max(0, (v - 3.45) / 1.0));
+          n1.textContent = String(sube(v, 1.0, 1.0, 241));
+          n2.textContent = String(sube(v, 1.0, 1.0, 18));
+          n3.textContent = String(sube(v, 1.75, 0.25, 1));
+          const p = Math.min(1, Math.max(0, (v - 3.25) / 1.0));
           bloques.textContent = fmt.format(Math.round(3456 * (1 - (1 - p) ** 4)));
         },
       };
       tl.fromTo(reloj, { t: 0 }, { t: 6, duration: 6, ease: "none" }, 0);
 
-      tl.fromTo(".mats-cifra", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 1.05);
+      tl.fromTo(".mats-cifra", { opacity: 0 }, { opacity: 1, duration: 0.05, ease: "none" }, 0.95);
       // Corte a juego con el visor del plano 3 y empuje hasta el panel de materiales.
       tl.fromTo("#mats-cam", { scale: 1, x: -150, y: -140 }, { scale: 1.65, x: -2232, y: -198, duration: 0.7, ease: "power2.inOut" }, 0.4);
       tl.fromTo("#mats-titulo span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 1.15);
-      tl.to("#mats-titulo", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 3.0);
+      tl.to("#mats-titulo", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 2.85);
 
-      tl.fromTo("#mats-papel", { clipPath: "circle(0% at 881px 885px)" }, { clipPath: "circle(150% at 881px 885px)", duration: 0.4, ease: "power2.in" }, 3.1);
-      tl.fromTo(["#mats-f1", "#mats-f1b"], { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 3.45);
+      tl.fromTo("#mats-papel", { clipPath: "circle(0% at 881px 885px)" }, { clipPath: "circle(150% at 881px 885px)", duration: 0.4, ease: "power2.in" }, 3.0);
+      tl.fromTo(["#mats-f1", "#mats-f1b"], { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power2.out" }, 3.25);
       tl.fromTo("#mats-f2", { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, 4.5);
       tl.fromTo("#mats-f2", { scale: 0.6 }, { scale: 1, duration: 0.7, ease: "elastic.out(1, 0.55)" }, 4.5);
-      tl.fromTo("#mats-f3", { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, 4.9);
-      tl.fromTo("#mats-f3", { scale: 0.6 }, { scale: 1, duration: 0.7, ease: "elastic.out(1, 0.55)" }, 4.9);
+      tl.fromTo("#mats-f3", { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, 5.0);
+      tl.fromTo("#mats-f3", { scale: 0.6 }, { scale: 1, duration: 0.7, ease: "elastic.out(1, 0.55)" }, 5.0);
       window.__timelines["mats"] = tl;
     })();
   </script>

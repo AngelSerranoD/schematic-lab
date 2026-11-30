@@ -65,12 +65,12 @@
       tl.to("#intro-cubo", { scaleX: 1, scaleY: 1, duration: 0.9, ease: "elastic.out(1, 0.45)" }, 1.06);
 
       // Logotipo letra a letra (blur + opacidad, sin desplazamiento).
-      tl.fromTo("#intro-titulo span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.05 }, 1.1);
-      tl.fromTo("#intro-sub span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 1.35);
+      tl.fromTo("#intro-titulo span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.0625 }, 1.125);
+      tl.fromTo("#intro-sub span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power2.out", stagger: 0.067 }, 1.375);
 
       // Salida: el texto se desenfoca y el bloque se acerca hasta que su cara oscura llena el cuadro.
-      tl.to(["#intro-titulo", "#intro-sub"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 2.5);
-      tl.fromTo("#intro-zoom", { scale: 1 }, { scale: 40, duration: 0.42, ease: "power3.in" }, 2.55);
+      tl.to(["#intro-titulo", "#intro-sub"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 2.45);
+      tl.fromTo("#intro-zoom", { scale: 1 }, { scale: 40, duration: 0.45, ease: "power3.in" }, 2.5);
       tl.fromTo("#intro-tinta", { opacity: 0 }, { opacity: 1, duration: 0.07, ease: "none" }, 2.92);
 
       window.__timelines["intro"] = tl;

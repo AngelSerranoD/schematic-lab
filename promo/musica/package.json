@@ -4,7 +4,8 @@
   "type": "module",
   "description": "Graba sin conexión la pista Strudel del trailer (Strudel es AGPL: solo herramienta, no va en la app).",
   "scripts": {
-    "grabar": "node grabar.mjs"
+    "grabar": "node grabar.mjs",
+    "componer": "node componer.mjs"
   },
   "devDependencies": {
     "@strudel/web": "1.3.0",

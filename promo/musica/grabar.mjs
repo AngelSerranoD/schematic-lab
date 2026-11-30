@@ -14,6 +14,7 @@ import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 import puppeteer from "puppeteer-core";
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
@@ -89,6 +90,12 @@ try {
     console.log(`  compases ${String(c0 + 1).padStart(2)}-${String(c0 + 2).padEnd(2)} (${(c0 / cps).toFixed(0).padStart(2)} s)  pico ${db(pico).padStart(6)} dBFS  rms ${db(Math.sqrt(suma / Math.max(1, n))).padStart(6)}`);
   }
   if (saturadas) console.warn(`AVISO: ${saturadas} muestras saturadas: baja la ganancia y vuelve a grabar`);
+  // Sonoridad para redes: −16 LUFS integrados y pico real ≤ −1,5 dBTP (loudnorm de FFmpeg).
+  const crudo = destino.replace(/\.wav$/, "-cruda.wav");
+  fs.renameSync(destino, crudo);
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", crudo, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", destino]);
+  fs.rmSync(crudo); // intermedio de esta misma orden
+  paso(`normalizada a −16 LUFS`);
   paso(`listo: ${destino} (${(marcos / tasa).toFixed(2)} s, ${Math.round(cps * 240)} BPM)`);
 } finally {
   await navegador.close();
