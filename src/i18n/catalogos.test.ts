@@ -20,12 +20,25 @@ import { tr } from "./catalogos/tr";
 import { zhCN } from "./catalogos/zh-CN";
 import { ja } from "./catalogos/ja";
 import { ko } from "./catalogos/ko";
+import { sv } from "./catalogos/sv";
+import { fi } from "./catalogos/fi";
+import { da } from "./catalogos/da";
+import { nb } from "./catalogos/nb";
+import { cs } from "./catalogos/cs";
+import { sk } from "./catalogos/sk";
+import { hu } from "./catalogos/hu";
+import { ro } from "./catalogos/ro";
+import { el } from "./catalogos/el";
+import { bg } from "./catalogos/bg";
+import { hr } from "./catalogos/hr";
+import { srLatn } from "./catalogos/sr-Latn";
 import { datosIdioma, idiomaDelSistema, IDIOMAS, type Idioma } from "./idiomas";
 import { cargar } from "./index";
 
 /** Los 23 idiomas de la 0.3.0 (tareas 27 y 28) aún no tienen catálogo propio. */
 const CATALOGOS: Partial<Record<Exclude<Idioma, "es">, Record<string, string>>> = {
   en, fr, de, it: italiano, "pt-BR": ptBR, nl, pl, ru, uk, tr, "zh-CN": zhCN, ja, ko,
+  sv, fi, da, nb, cs, sk, hu, ro, el, bg, hr, "sr-Latn": srLatn,
 };
 
 const variables = (texto: string) => [...texto.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
@@ -36,10 +49,12 @@ const BASES_PLURALES = Object.keys(es)
   .map((c) => c.slice(0, -".other".length));
 
 describe("catálogos", () => {
-  it("hay uno por cada idioma con traducción (los 14 primeros) salvo el español", () => {
-    expect(Object.keys(CATALOGOS).sort()).toEqual(
-      IDIOMAS.slice(0, 14).map((i) => i.codigo).filter((c) => c !== "es").sort(),
-    );
+  it("los 13 primeros idiomas (salvo el español) tienen catálogo y todos pertenecen a la lista", () => {
+    const codigos = Object.keys(CATALOGOS);
+    for (const c of IDIOMAS.slice(0, 14).map((i) => i.codigo).filter((c) => c !== "es")) {
+      expect(codigos, c).toContain(c);
+    }
+    for (const c of codigos) expect(IDIOMAS.map((i) => i.codigo), c).toContain(c);
   });
 
   for (const [codigo, textos] of Object.entries(CATALOGOS) as [Exclude<Idioma, "es">, Record<string, string>][]) {

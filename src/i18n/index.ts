@@ -49,6 +49,18 @@ const CARGADORES: Partial<Record<Idioma, () => Promise<Catalogo>>> = {
   "zh-CN": () => import("./catalogos/zh-CN").then((m) => m.zhCN),
   ja: () => import("./catalogos/ja").then((m) => m.ja),
   ko: () => import("./catalogos/ko").then((m) => m.ko),
+  sv: () => import("./catalogos/sv").then((m) => m.sv),
+  fi: () => import("./catalogos/fi").then((m) => m.fi),
+  da: () => import("./catalogos/da").then((m) => m.da),
+  nb: () => import("./catalogos/nb").then((m) => m.nb),
+  cs: () => import("./catalogos/cs").then((m) => m.cs),
+  sk: () => import("./catalogos/sk").then((m) => m.sk),
+  hu: () => import("./catalogos/hu").then((m) => m.hu),
+  ro: () => import("./catalogos/ro").then((m) => m.ro),
+  el: () => import("./catalogos/el").then((m) => m.el),
+  bg: () => import("./catalogos/bg").then((m) => m.bg),
+  hr: () => import("./catalogos/hr").then((m) => m.hr),
+  "sr-Latn": () => import("./catalogos/sr-Latn").then((m) => m.srLatn),
 };
 
 const cargados = new Map<Idioma, Catalogo>([["es", es]]);
