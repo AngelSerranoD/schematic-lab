@@ -232,6 +232,8 @@ samp {
 
 kbd {
   display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
   padding: 0 var(--esp-1);
   border: var(--grosor-filete) solid var(--filete-fuerte);
   border-radius: var(--radio-1);
