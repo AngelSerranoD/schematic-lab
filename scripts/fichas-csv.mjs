@@ -40,6 +40,10 @@ const TRAILERS_NUEVOS = process.argv.includes("--trailers-nuevos");
 const CARPETA = SOLO_TRAILERS ? "docs/store/listados/importar-trailers" : "docs/store/listados/importar-0.3.0";
 const PNGS = ["01-biblioteca", "02-visor-3d", "03-materiales", "04-modificar"];
 const RENDERS = "promo/renders/store";
+// En la importación por carpeta, cada archivo se escribe con el nombre de la carpeta raíz
+// delante (`importar-trailers/espanol-trailer.mp4`): con el nombre solo, Partner Center
+// responde «El valor proporcionado no es válido» (comprobado el 2026-12-01).
+const enRaiz = (archivo) => `${path.basename(CARPETA)}/${archivo}`;
 
 const ENTRADA = arg("--exportado", "docs/store/listados/exportado-0.2.1.csv") ?? "docs/store/listados/exportado-0.2.1.csv";
 const SALIDA = "docs/store/listados/fichas-0.3.0.csv";
@@ -168,7 +172,7 @@ for (const [cod, col] of IDIOMAS) {
       const nombre = `${NOMBRE_ARCHIVO[cod]}-${n}.png`;
       fs.mkdirSync(CARPETA, { recursive: true });
       fs.copyFileSync(origen, path.join(CARPETA, nombre));
-      poner(`DesktopScreenshot${k + 1}`, nombre);
+      poner(`DesktopScreenshot${k + 1}`, enRaiz(nombre));
     });
   }
 }
@@ -215,8 +219,8 @@ for (const [cod, col] of IDIOMAS) {
     const nombre = NOMBRE_ARCHIVO[cod];
     fs.copyFileSync(mp4, path.join(CARPETA, `${nombre}-trailer.mp4`));
     fs.copyFileSync(png, path.join(CARPETA, `${nombre}-miniatura.png`));
-    poner("Trailer1", `${nombre}-trailer.mp4`);
-    poner("TrailerThumbnail1", `${nombre}-miniatura.png`);
+    poner("Trailer1", enRaiz(`${nombre}-trailer.mp4`));
+    poner("TrailerThumbnail1", enRaiz(`${nombre}-miniatura.png`));
     poner("TrailerTitle1", titulo);
   } else {
     errores.push(`${cod}: la exportación no tiene su trailer; usa --trailers o --capturas (carpeta) para subirlo`);
@@ -230,7 +234,7 @@ for (const [cod, col] of IDIOMAS) {
       fs.copyFileSync(path.join(RENDERS, "SchematicLab-superhero.png"), path.join(CARPETA, "superhero.png"));
       superheroCopiado = true;
     }
-    poner("PromoImage1920x1080", "superhero.png");
+    poner("PromoImage1920x1080", enRaiz("superhero.png"));
   }
 }
 
