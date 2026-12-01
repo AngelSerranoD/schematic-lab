@@ -30,6 +30,11 @@ import path from "node:path";
 //             las filas de trailers y del Super hero (PromoImage1920x1080) + los MP4 y
 //             PNG. Las demás filas no van, así que textos y capturas no se tocan.
 // --trailers-nuevos  Vuelve a subir los archivos aunque la exportación ya tenga URL.
+// --lote N    Con --trailers: solo sube los N siguientes idiomas sin trailer en la
+//             exportación (la carpeta entera, 636 MB, no la acepta Partner Center; de 1 en 1
+//             funcionó el 2026-12-01). Los ya subidos van con su URL y los demás, vacíos
+//             (no tienen nada que borrar). Tras importar cada tanda: exportar de nuevo y
+//             repetir con esa exportación hasta que diga que no queda ninguno.
 const arg = (nombre, defecto) => {
   const i = process.argv.indexOf(nombre);
   return i < 0 ? null : (process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : defecto);
@@ -37,6 +42,8 @@ const arg = (nombre, defecto) => {
 const CAPTURAS = arg("--capturas", "docs/store/capturas-idiomas");
 const SOLO_TRAILERS = process.argv.includes("--trailers");
 const TRAILERS_NUEVOS = process.argv.includes("--trailers-nuevos");
+const LOTE = Number(arg("--lote", "0")) || 0;
+if (LOTE && !SOLO_TRAILERS) throw new Error("--lote solo vale con --trailers");
 const CARPETA = SOLO_TRAILERS ? "docs/store/listados/importar-trailers" : "docs/store/listados/importar-0.3.0";
 const PNGS = ["01-biblioteca", "02-visor-3d", "03-materiales", "04-modificar"];
 const RENDERS = "promo/renders/store";
@@ -187,7 +194,14 @@ const deExportacion = (campo, col) => {
   return j < 0 ? "" : (original.get(campo)?.[j] ?? "");
 };
 const carpetasRender = fs.existsSync(RENDERS) ? fs.readdirSync(RENDERS) : [];
-let superheroCopiado = false;
+// La carpeta de trailers se rehace en cada ejecución (que no se cuelen archivos de otra tanda).
+if (SOLO_TRAILERS) fs.rmSync(CARPETA, { recursive: true, force: true });
+const pendientes = IDIOMAS.filter(([, col]) => !deExportacion("Trailer1", col) || TRAILERS_NUEVOS).map(([cod]) => cod);
+const tanda = new Set(LOTE ? pendientes.slice(0, LOTE) : pendientes);
+if (SOLO_TRAILERS && tanda.size === 0) {
+  console.log(`Ningún idioma sin trailer en ${ENTRADA}: no hay nada que importar.`);
+  process.exit(0);
+}
 
 for (const [cod, col] of IDIOMAS) {
   const i = cab.indexOf(col);
@@ -207,6 +221,8 @@ for (const [cod, col] of IDIOMAS) {
     poner("Trailer1", url);
     poner("TrailerThumbnail1", deExportacion("TrailerThumbnail1", col));
     poner("TrailerTitle1", deExportacion("TrailerTitle1", col) || titulo);
+  } else if (SOLO_TRAILERS && !tanda.has(cod)) {
+    continue; // pendiente para otra tanda: sin trailer todavía, no hay nada que borrar
   } else if (enCarpeta) {
     const dir = carpetasRender.find((d) => d.startsWith(`${col} - `));
     const mp4 = dir && path.join(RENDERS, dir, `SchematicLab-trailer-${cod}.mp4`);
@@ -226,15 +242,14 @@ for (const [cod, col] of IDIOMAS) {
     errores.push(`${cod}: la exportación no tiene su trailer; usa --trailers o --capturas (carpeta) para subirlo`);
     continue;
   }
-  // Super hero 16:9 (sin él la Store no pone el trailer arriba): el mismo para todos.
+  // Super hero 16:9 (sin él la Store no pone el trailer arriba). Misma imagen para todos,
+  // pero con un archivo por idioma: el mismo archivo en 37 idiomas no lo aceptó.
   const promo = deExportacion("PromoImage1920x1080", col);
   if (promo && !TRAILERS_NUEVOS) poner("PromoImage1920x1080", promo);
   else if (enCarpeta) {
-    if (!superheroCopiado) {
-      fs.copyFileSync(path.join(RENDERS, "SchematicLab-superhero.png"), path.join(CARPETA, "superhero.png"));
-      superheroCopiado = true;
-    }
-    poner("PromoImage1920x1080", enRaiz("superhero.png"));
+    const nombre = `${NOMBRE_ARCHIVO[cod]}-superhero.png`;
+    fs.copyFileSync(path.join(RENDERS, "SchematicLab-superhero.png"), path.join(CARPETA, nombre));
+    poner("PromoImage1920x1080", enRaiz(nombre));
   }
 }
 
@@ -262,3 +277,8 @@ const destino = SOLO_TRAILERS ? path.join(CARPETA, "trailers.csv")
   : CAPTURAS ? path.join(CARPETA, "fichas-0.3.0.csv") : SALIDA;
 fs.writeFileSync(destino, escribirCsv(salidaFilas));
 console.log(`${destino}: ${IDIOMAS.length} idiomas, ${salidaFilas.length - 1} filas, ${ancho} columnas`);
+if (SOLO_TRAILERS) {
+  const quedan = pendientes.filter((c) => !tanda.has(c));
+  console.log(`Esta tanda sube: ${[...tanda].join(", ")}`);
+  console.log(quedan.length ? `Quedan después: ${quedan.length} (${quedan.join(", ")})` : "Es la última tanda.");
+}

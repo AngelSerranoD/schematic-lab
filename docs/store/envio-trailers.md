@@ -22,37 +22,44 @@ export Store listings*). Por eso:
   valor fuese a quedar vacía. Si lo dice, se para y se mira qué pasa; no hay forma de
   saltarse esa comprobación.
 
-## Antes de empezar
+## Por qué por tandas
 
-- La carpeta `docs/store/listados/importar-trailers/` tiene que estar generada (636 MB, no
-  va a git): `trailers.csv`, 37 MP4, 37 miniaturas y `superhero.png`. Para regenerarla
-  (necesita los renders de `promo/renders/store/`, ver `promo/guion.md`):
+El 2026-12-01 la carpeta con los 37 idiomas de una vez (636 MB, con el mismo
+`superhero.png` en todos) dio «El valor proporcionado no es válido» en `Trailer1` y
+`PromoImage1920x1080` de los 37 idiomas. Con un solo idioma (prueba en español) entraron
+bien el trailer y el Super hero. Por eso se sube por tandas, con un Super hero por idioma
+(`<idioma>-superhero.png`), y cada archivo con la carpeta raíz delante
+(`importar-trailers/espanol-trailer.mp4`).
 
-  ```powershell
-  node scripts/fichas-csv.mjs --trailers
-  ```
+## Envío (Partner Center → Apps y juegos → Schematic Lab → actualización en borrador)
 
-- Opcional pero recomendable: exportar ahora las fichas (*Exportar fichas*), guardar el CSV
-  como `docs/store/listados/exportado-0.3.0.csv` y regenerar la carpeta con
-  `--exportado docs/store/listados/exportado-0.3.0.csv`, para que la comprobación compare
-  con el estado real de la Store.
+Paquetes, precios y demás: no se tocan (se queda el paquete de la 0.3.0).
 
-## Envío (Partner Center → Apps y juegos → Schematic Lab → *Iniciar actualización*)
+Repetir hasta que el script diga que no queda ningún idioma:
 
-1. **Paquetes:** no se toca nada (se queda el de la 0.3.0).
-2. **Descripción de Store** → *Importar fichas* → **Importar carpeta** →
-   `docs/store/listados/importar-trailers/`. El CSV solo trae las filas de trailers y
-   `PromoImage1920x1080` (el Super hero 16:9): textos y capturas no cambian.
-3. Revisar con *Ver errores* lo que rechace el importador.
-4. Comprobar dos idiomas (uno de derecha a izquierda, p. ej. español y árabe): aparecen el
-   trailer, su miniatura, el título y el Super hero.
-5. **Opciones de envío → Notas para certificación** (en inglés), añadir:
+1. *Descripciones de Store* → **Exportar descripciones**. Guardar el CSV como
+   `docs/store/listados/exportado-trailers.csv` (sustituyendo el anterior).
+2. Generar la tanda siguiente (6 idiomas, unos 105 MB):
 
-   ```
-   Store listing update only: adds a 32-second trailer and the 16:9 Super hero image in each of the 37 listing languages. No package or functional changes.
+   ```powershell
+   node scripts/fichas-csv.mjs --trailers --lote 6 --exportado docs/store/listados/exportado-trailers.csv
    ```
 
-6. Enviar a certificación.
+   Dice qué idiomas sube y cuántos quedan. Los que ya tienen trailer van con su URL de
+   Partner Center (no se borran ni se vuelven a subir).
+3. **Importar descripciones** → carpeta `docs/store/listados/importar-trailers/`.
+4. Mirar *Ver los errores de la última importación*. Si esta tanda falla, repetirla con
+   `--lote 3`.
+
+Al acabar, comprobar dos idiomas (uno de derecha a izquierda, p. ej. español y árabe): el
+trailer, su miniatura, el título y el Super hero. Después, en **Opciones de envío → Notas
+para certificación** (en inglés), añadir:
+
+```
+Store listing update only: adds a 32-second trailer and the 16:9 Super hero image in each of the 37 listing languages. No package or functional changes.
+```
+
+Y **Enviar para certificación**.
 
 ## Después
 
