@@ -52,8 +52,9 @@ Repetir hasta que el script diga que no queda ningún idioma:
    `--lote 3`.
 
 Al acabar, comprobar dos idiomas (uno de derecha a izquierda, p. ej. español y árabe): el
-trailer, su miniatura, el título y el Super hero. Después, en **Opciones de envío → Notas
-para certificación** (en inglés), añadir:
+trailer, su miniatura, el título y el Super hero. Después, en **Información complementaria →
+Información adicional sobre pruebas** (menú de la izquierda; *Opciones de envío → Notas para la
+certificación* ya solo enlaza ahí), añadir en inglés:
 
 ```
 Store listing update only: adds a 32-second trailer and the 16:9 Super hero image in each of the 37 listing languages. No package or functional changes.

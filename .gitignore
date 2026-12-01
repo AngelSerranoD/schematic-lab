@@ -51,6 +51,7 @@ docs/anuncio/
 docs/store/capturas-idiomas/
 docs/store/listados/importar-0.3.0/
 docs/store/listados/importar-trailers/
+docs/store/listados/importar-por-idioma/
 
 # Trailer promocional (promo/): solo va al repo la fuente; el material se
 # copia con `npm run preparar` y los vídeos se renderizan

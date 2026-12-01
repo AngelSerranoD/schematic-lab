@@ -1,0 +1,1046 @@
+﻿Field,ID,Type (Tipo),default,es-es,en-us,de,zh,ko,fr,it,ja,nl,pl,pt-br,ru,tr,uk,ar-sa,bg,cs,zh-tw,hr,da,sk,sl,et,fi,el,he,hu,id,lv,lt,nb-no,pt-pt,ro,sr-latn,th,vi,sv
+Description,2,Texto,,"Schematic Lab es una aplicación de escritorio para quien guarda construcciones de Minecraft en forma de schematics. Los abres, los miras en 3D y sabes qué materiales hacen falta para levantarlos.
+
+Importa cuatro formatos: .litematic, .schem, .schematic y .nbt. El formato se reconoce por el contenido del archivo y no por su extensión, así que un .nbt que en realidad es un schematic antiguo se abre igual. Cada schematic se copia a una biblioteca local con su miniatura; el archivo original no se toca.
+
+El visor 3D permite girar el modelo, inspeccionar bloques de uno en uno y cortarlo por capas para ver el interior. Si tienes Minecraft Java instalado, usa sus texturas, que lee del jar del juego; si no, pinta cada bloque con su color medio.
+
+La lista de materiales se calcula en tres modos: recuento exacto, en stacks y en shulkers. Puedes restringirla a una región o a un rango de capas, marcar lo que ya has reunido y exportarla a CSV.
+
+El modo Modificar permite cambiar un bloque concreto o sustituir todos los de un tipo por otro parecido, o por toda su familia. Cada cambio se guarda como .litematic sobre la copia de la biblioteca y conserva un historial de 20 versiones para deshacer, rehacer, restaurar y exportar.
+
+La interfaz está disponible en 37 idiomas, incluidos el árabe y el hebreo (de derecha a izquierda). Por defecto sigue el idioma de Windows. Los nombres de los bloques salen en el idioma elegido, leídos de tu propia instalación de Minecraft; si no están, en inglés.
+
+Privacidad: la app no envía datos a ningún sitio, no tiene cuentas ni telemetría y funciona sin conexión. Solo lee los archivos que le indicas, la carpeta .minecraft (para localizar las versiones instaladas y los nombres de los bloques en tu idioma) y el jar de Minecraft (para las texturas). Su biblioteca se guarda en la carpeta de datos que Windows reserva para la app, que se borra al desinstalarla, y eliminar un schematic lo manda a la Papelera de Windows.
+
+Requisitos: Windows 10 (versión 2004 o posterior) o Windows 11, de 64 bits (x64). Las texturas necesitan Minecraft Java instalado; sin él, la app funciona con colores planos.
+
+No es un producto oficial de Minecraft. No está aprobado por Mojang ni Microsoft ni asociado con ellos. Tampoco está afiliado a Litematica ni a su autor.","Schematic Lab is a desktop app for people who keep Minecraft builds as schematics. You open them, look at them in 3D and find out which materials you need to build them.
+
+It imports four formats: .litematic, .schem, .schematic and .nbt. The format is recognised from the contents of the file, not from its extension, so an .nbt that is really an old schematic opens just the same. Each schematic is copied into a local library with a thumbnail; your original file is never touched.
+
+The 3D viewer lets you rotate the model, inspect blocks one by one and cut it by layers to see the inside. If you have Minecraft Java Edition installed, it uses its textures, read from the game's jar; if not, each block is drawn in its average colour.
+
+The materials list is calculated in three modes: exact count, in stacks and in shulker boxes. You can limit it to a region or a range of layers, tick off what you have already gathered and export it to CSV.
+
+Edit mode lets you change a single block, or replace every block of one type with a similar one, or with its whole family. Each change is saved as .litematic over the library copy and keeps a history of 20 versions, so you can undo, redo, restore and export.
+
+The interface is available in 37 languages, including Arabic and Hebrew (right to left). By default it follows the Windows language. Block names are shown in the chosen language, read from your own Minecraft installation; if they are missing, in English.
+
+Privacy: the app sends no data anywhere, has no accounts and no telemetry, and works offline. It only reads the files you point it at, the .minecraft folder (to find the installed versions and the block names in your language) and the Minecraft jar (for textures). Its library is stored in the data folder Windows reserves for the app, which is removed when you uninstall it, and deleting a schematic sends it to the Windows Recycle Bin.
+
+Requirements: Windows 10 (version 2004 or later) or Windows 11, 64-bit (x64). Textures need Minecraft Java Edition installed; without it the app works with flat colours.
+
+Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Not affiliated with Litematica or its author.","Schematic Lab ist eine Desktop-App für alle, die ihre Minecraft-Bauwerke als Schematics aufbewahren. Du öffnest sie, siehst sie dir in 3D an und erfährst, welche Materialien du zum Bauen brauchst.
+
+Vier Formate werden importiert: .litematic, .schem, .schematic und .nbt. Das Format wird am Inhalt der Datei erkannt, nicht an der Endung – eine .nbt-Datei, die eigentlich ein altes Schematic ist, öffnet sich also genauso. Jedes Schematic wird mit Vorschaubild in eine lokale Bibliothek kopiert; deine Originaldatei bleibt unverändert.
+
+Im 3D-Viewer kannst du das Modell drehen, einzelne Blöcke untersuchen und es schichtweise aufschneiden, um ins Innere zu sehen. Ist Minecraft Java Edition installiert, werden dessen Texturen aus der JAR-Datei des Spiels verwendet; sonst wird jeder Block in seiner Durchschnittsfarbe dargestellt.
+
+Die Materialliste wird in drei Modi berechnet: genaue Anzahl, in Stacks und in Shulker-Kisten. Du kannst sie auf einen Bereich oder auf bestimmte Schichten beschränken, abhaken, was du schon gesammelt hast, und sie als CSV exportieren.
+
+Im Bearbeitungsmodus änderst du einzelne Blöcke oder ersetzt alle Blöcke eines Typs durch einen ähnlichen – oder gleich durch die ganze Blockfamilie. Jede Änderung wird als .litematic über der Kopie in der Bibliothek gespeichert und behält einen Verlauf von 20 Versionen: Du kannst rückgängig machen, wiederholen, ältere Versionen wiederherstellen und exportieren.
+
+Die Oberfläche gibt es in 37 Sprachen, darunter Arabisch und Hebräisch (von rechts nach links). Standardmäßig folgt sie der Windows-Sprache. Die Blocknamen erscheinen in der gewählten Sprache und werden aus deiner eigenen Minecraft-Installation gelesen; fehlen sie, auf Englisch.
+
+Datenschutz: Die App sendet keinerlei Daten, hat keine Konten und keine Telemetrie und funktioniert offline. Sie liest nur die Dateien, die du ihr gibst, den Ordner .minecraft (um die installierten Versionen und die Blocknamen in deiner Sprache zu finden) und die Minecraft-JAR (für die Texturen). Die Bibliothek liegt in dem Datenordner, den Windows für die App reserviert und der bei der Deinstallation entfernt wird. Gelöschte Schematics landen im Papierkorb von Windows.
+
+Voraussetzungen: Windows 10 (Version 2004 oder neuer) oder Windows 11, 64 Bit (x64). Für Texturen muss Minecraft Java Edition installiert sein; ohne sie arbeitet die App mit einfarbigen Blöcken.
+
+Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden. Nicht mit Litematica oder dessen Autor verbunden.","Schematic Lab 是一款桌面应用，适合把 Minecraft 建筑保存为投影文件（schematic）的玩家。你可以打开它们、以 3D 方式查看，并了解建造所需的材料。
+
+支持导入四种格式：.litematic、.schem、.schematic 和 .nbt。格式按文件内容而非扩展名识别，因此实际上是旧版 schematic 的 .nbt 文件也能正常打开。每个 schematic 都会连同缩略图复制到本地库中；你的原始文件保持不变。
+
+在 3D 查看器中，你可以旋转模型、检查单个方块，并逐层剖切以查看内部。如果已安装 Minecraft Java 版，将使用游戏 JAR 文件中的纹理；否则每个方块以其平均颜色显示。
+
+材料清单有三种计算模式：精确数量、按组（stack）和按潜影盒（shulker box）。你可以把清单限定在某个区域或某些层，勾选已经收集的材料，并导出为 CSV。
+
+在编辑模式下，你可以修改单个方块，或把某一类型的所有方块替换为相近的方块，甚至替换为整个方块家族。每次修改都会以 .litematic 格式覆盖保存到库中的副本，并保留 20 个版本的历史：可以撤销、重做、恢复旧版本并导出。
+
+界面提供 37 种语言，包括阿拉伯语和希伯来语（从右到左）。默认跟随 Windows 语言。方块名称以所选语言显示，并从你自己的 Minecraft 安装中读取；如果没有，则显示英文。
+
+隐私：应用不发送任何数据，没有账户和遥测，可离线使用。它只读取你提供的文件、.minecraft 文件夹（用于查找已安装的版本和你所用语言的方块名称）以及 Minecraft 的 JAR 文件（用于纹理）。库保存在 Windows 为应用保留的数据文件夹中，卸载时会被删除。删除的 schematic 会进入 Windows 回收站。
+
+系统要求：Windows 10（2004 或更高版本）或 Windows 11，64 位（x64）。使用纹理需要安装 Minecraft Java 版；没有的话，应用以纯色方块工作。
+
+非官方 Minecraft 产品。未获 Mojang 或 Microsoft 批准，也与其无关联。与 Litematica 或其作者无关联。","Schematic Lab은 마인크래프트 건축물을 schematic으로 보관하는 사람들을 위한 데스크톱 앱입니다. 파일을 열어 3D로 살펴보고, 짓는 데 필요한 재료를 확인할 수 있습니다.
+
+네 가지 형식을 가져올 수 있습니다: .litematic, .schem, .schematic, .nbt. 형식은 확장자가 아니라 파일 내용으로 인식하므로, 사실은 오래된 schematic인 .nbt 파일도 문제없이 열립니다. 각 schematic은 미리보기 이미지와 함께 로컬 라이브러리에 복사되며, 원본 파일은 그대로 유지됩니다.
+
+3D 뷰어에서는 모델을 회전하고, 블록을 하나씩 살펴보고, 층별로 잘라 내부를 볼 수 있습니다. 마인크래프트 자바 에디션이 설치되어 있으면 게임의 JAR 파일에서 텍스처를 사용하고, 없으면 각 블록을 평균 색으로 표시합니다.
+
+재료 목록은 세 가지 모드로 계산됩니다: 정확한 수량, 세트(stack) 단위, 셜커 상자 단위. 특정 영역이나 일부 층으로 제한하고, 이미 모은 재료에 체크하고, CSV로 내보낼 수 있습니다.
+
+편집 모드에서는 블록을 하나씩 바꾸거나, 한 종류의 모든 블록을 비슷한 블록 또는 블록 계열 전체로 교체할 수 있습니다. 모든 변경은 라이브러리의 사본 위에 .litematic으로 저장되고 20개 버전의 기록이 유지됩니다. 실행 취소, 다시 실행, 이전 버전 복원 및 내보내기가 가능합니다.
+
+인터페이스는 37개 언어로 제공되며 아랍어와 히브리어(오른쪽에서 왼쪽)도 포함됩니다. 기본적으로 Windows 언어를 따릅니다. 블록 이름은 선택한 언어로 표시되며 사용자의 마인크래프트 설치에서 읽어 옵니다. 없으면 영어로 표시됩니다.
+
+개인정보: 앱은 어떤 데이터도 전송하지 않으며, 계정과 원격 분석이 없고, 오프라인으로 작동합니다. 사용자가 지정한 파일, .minecraft 폴더(설치된 버전과 해당 언어의 블록 이름을 찾기 위해), 마인크래프트 JAR(텍스처용)만 읽습니다. 라이브러리는 Windows가 앱을 위해 따로 마련한 데이터 폴더에 저장되며 제거 시 삭제됩니다. 삭제한 schematic은 Windows 휴지통으로 이동합니다.
+
+요구 사항: Windows 10(버전 2004 이상) 또는 Windows 11, 64비트(x64). 텍스처를 사용하려면 마인크래프트 자바 에디션이 설치되어 있어야 하며, 없으면 단색 블록으로 작동합니다.
+
+마인크래프트 공식 제품이 아닙니다. Mojang 또는 Microsoft의 승인을 받거나 관련이 있지 않습니다. Litematica 또는 그 제작자와 관련이 없습니다.","Schematic Lab est une application de bureau pour ceux qui conservent leurs constructions Minecraft sous forme de schematics. Vous les ouvrez, les regardez en 3D et savez quels matériaux il vous faut pour les construire.
+
+Quatre formats sont pris en charge : .litematic, .schem, .schematic et .nbt. Le format est reconnu d’après le contenu du fichier, pas son extension : un .nbt qui est en réalité un ancien schematic s’ouvre donc tout aussi bien. Chaque schematic est copié dans une bibliothèque locale avec une miniature ; votre fichier d’origine n’est jamais modifié.
+
+La visionneuse 3D permet de faire pivoter le modèle, d’inspecter les blocs un par un et de le découper par couches pour voir l’intérieur. Si Minecraft Java Edition est installé, elle utilise ses textures, lues dans le jar du jeu ; sinon, chaque bloc est dessiné dans sa couleur moyenne.
+
+La liste des matériaux est calculée selon trois modes : quantité exacte, en stacks et en boîtes de Shulker. Vous pouvez la limiter à une zone ou à une plage de couches, cocher ce que vous avez déjà récolté et l’exporter en CSV.
+
+Le mode édition permet de modifier un seul bloc, ou de remplacer tous les blocs d’un type par un bloc similaire, voire par toute sa famille. Chaque modification est enregistrée en .litematic sur la copie de la bibliothèque et conserve un historique de 20 versions : vous pouvez annuler, rétablir, restaurer et exporter.
+
+L’interface est disponible en 37 langues, dont l’arabe et l’hébreu (de droite à gauche). Par défaut, elle suit la langue de Windows. Les noms des blocs s’affichent dans la langue choisie, lus depuis votre propre installation de Minecraft ; s’ils manquent, en anglais.
+
+Confidentialité : l’application n’envoie aucune donnée, n’a ni compte ni télémétrie et fonctionne hors ligne. Elle lit uniquement les fichiers que vous lui indiquez, le dossier .minecraft (pour trouver les versions installées et les noms des blocs dans votre langue) et le jar de Minecraft (pour les textures). Sa bibliothèque est stockée dans le dossier de données que Windows réserve à l’application, supprimé lors de la désinstallation, et supprimer un schematic l’envoie dans la Corbeille de Windows.
+
+Configuration requise : Windows 10 (version 2004 ou ultérieure) ou Windows 11, 64 bits (x64). Les textures nécessitent Minecraft Java Edition ; sans lui, l’application fonctionne avec des couleurs unies.
+
+Ceci n’est pas un produit officiel Minecraft. Non approuvé par Mojang ou Microsoft, ni associé à eux. Sans lien avec Litematica ni avec son auteur.","Schematic Lab è un'app desktop per chi conserva le proprie costruzioni di Minecraft come schematic. Le apri, le guardi in 3D e scopri quali materiali servono per costruirle.
+
+Importa quattro formati: .litematic, .schem, .schematic e .nbt. Il formato viene riconosciuto dal contenuto del file, non dall'estensione: un .nbt che in realtà è un vecchio schematic si apre comunque. Ogni schematic viene copiato in una libreria locale con la sua miniatura; il file originale resta intatto.
+
+Nel visualizzatore 3D puoi ruotare il modello, esaminare i singoli blocchi e tagliarlo a strati per vedere l'interno. Se Minecraft Java Edition è installato, usa le sue texture prese dal JAR del gioco; altrimenti ogni blocco appare con il suo colore medio.
+
+La lista dei materiali si calcola in tre modalità: quantità esatta, in stack e in shulker box. Puoi limitarla a un'area o a certi strati, spuntare ciò che hai già raccolto ed esportarla in CSV.
+
+In modalità modifica cambi singoli blocchi oppure sostituisci tutti i blocchi di un tipo con uno simile, o con tutta la famiglia di blocchi. Ogni modifica viene salvata come .litematic sopra la copia nella libreria e conserva una cronologia di 20 versioni: puoi annullare, ripetere, ripristinare versioni precedenti ed esportarle.
+
+L'interfaccia è disponibile in 37 lingue, tra cui arabo ed ebraico (da destra a sinistra). Per impostazione predefinita segue la lingua di Windows. I nomi dei blocchi appaiono nella lingua scelta e vengono letti dalla tua installazione di Minecraft; se mancano, in inglese.
+
+Privacy: l'app non invia alcun dato, non ha account né telemetria e funziona offline. Legge solo i file che le dai, la cartella .minecraft (per trovare le versioni installate e i nomi dei blocchi nella tua lingua) e il JAR di Minecraft (per le texture). La libreria si trova nella cartella dati che Windows riserva all'app e che viene eliminata alla disinstallazione. Gli schematic eliminati vanno nel Cestino di Windows.
+
+Requisiti: Windows 10 (versione 2004 o successiva) o Windows 11, 64 bit (x64). Per le texture serve Minecraft Java Edition installato; senza, l'app lavora con blocchi di un solo colore.
+
+Non è un prodotto Minecraft ufficiale. Non approvato da Mojang o Microsoft né associato a loro. Non affiliato a Litematica né al suo autore.","Schematic Lab は、Minecraft の建築物をスキマティック（schematic）として保存している人のためのデスクトップアプリです。開いて、3D で眺めて、建てるのに必要な材料を調べられます。
+
+読み込めるのは .litematic、.schem、.schematic、.nbt の 4 つの形式です。形式は拡張子ではなくファイルの中身で判別するため、実際には古いスキマティックである .nbt ファイルもそのまま開けます。各スキマティックはサムネイルとともにローカルライブラリにコピーされ、元のファイルは変更されません。
+
+3D ビューアーでは、モデルを回転させたり、ブロックを 1 つずつ調べたり、層ごとに切って内部を見たりできます。Minecraft Java Edition がインストールされていれば、ゲームの JAR ファイルのテクスチャを使用し、なければ各ブロックを平均色で表示します。
+
+材料リストは 3 つのモードで計算されます。正確な個数、スタック単位、シュルカーボックス単位です。範囲や特定の層に絞り込んだり、集め終わったものにチェックを付けたり、CSV にエクスポートしたりできます。
+
+編集モードでは、ブロックを 1 つずつ変更したり、ある種類のすべてのブロックを似たブロック、またはブロックファミリー全体に置き換えたりできます。変更はライブラリ内のコピーに .litematic として上書き保存され、20 バージョンの履歴が残ります。元に戻す、やり直す、古いバージョンの復元とエクスポートが可能です。
+
+インターフェースは 37 言語で利用できます。アラビア語とヘブライ語（右から左）も含まれます。既定では Windows の言語に従います。ブロック名は選択した言語で表示され、お使いの Minecraft のインストールから読み取られます。ない場合は英語になります。
+
+プライバシー：アプリはデータを一切送信せず、アカウントもテレメトリもなく、オフラインで動作します。読み取るのは、あなたが渡したファイル、.minecraft フォルダー（インストール済みバージョンと各言語のブロック名を探すため）、Minecraft の JAR（テクスチャ用）だけです。ライブラリは Windows がアプリ用に確保したデータフォルダーに保存され、アンインストール時に削除されます。削除したスキマティックは Windows のごみ箱に入ります。
+
+動作環境：Windows 10（バージョン 2004 以降）または Windows 11、64 ビット（x64）。テクスチャを使うには Minecraft Java Edition が必要です。なければ単色のブロックで動作します。
+
+Minecraft の公式製品ではありません。Mojang や Microsoft の承認を受けておらず、関係もありません。Litematica やその作者とも関係ありません。","Schematic Lab is een desktop-app voor iedereen die zijn Minecraft-bouwwerken als schematics bewaart. Je opent ze, bekijkt ze in 3D en ziet welke materialen je nodig hebt om ze te bouwen.
+
+Vier formaten worden geïmporteerd: .litematic, .schem, .schematic en .nbt. Het formaat wordt herkend aan de inhoud van het bestand, niet aan de extensie: een .nbt die eigenlijk een oude schematic is, opent dus gewoon. Elke schematic wordt met een miniatuur naar een lokale bibliotheek gekopieerd; je oorspronkelijke bestand blijft ongewijzigd.
+
+In de 3D-viewer kun je het model draaien, afzonderlijke blokken inspecteren en het laag voor laag doorsnijden om de binnenkant te zien. Als Minecraft Java Edition is geïnstalleerd, gebruikt de app de texturen uit het JAR-bestand van het spel; anders wordt elk blok in zijn gemiddelde kleur getoond.
+
+De materiaallijst wordt in drie modi berekend: exacte aantallen, in stacks en in shulkerkisten. Je kunt hem beperken tot een gebied of bepaalde lagen, afvinken wat je al hebt verzameld en exporteren als CSV.
+
+In de bewerkmodus wijzig je afzonderlijke blokken of vervang je alle blokken van één type door een vergelijkbaar blok, of meteen door de hele blokfamilie. Elke wijziging wordt als .litematic over de kopie in de bibliotheek opgeslagen en houdt een geschiedenis van 20 versies bij: je kunt ongedaan maken, opnieuw uitvoeren, eerdere versies herstellen en exporteren.
+
+De interface is beschikbaar in 37 talen, waaronder Arabisch en Hebreeuws (van rechts naar links). Standaard volgt ze de taal van Windows. De blokkennamen verschijnen in de gekozen taal en worden uit je eigen Minecraft-installatie gelezen; ontbreken ze, dan in het Engels.
+
+Privacy: de app verstuurt geen enkel gegeven, heeft geen accounts en geen telemetrie en werkt offline. Ze leest alleen de bestanden die je haar geeft, de map .minecraft (om de geïnstalleerde versies en de blokkennamen in jouw taal te vinden) en de Minecraft-JAR (voor de texturen). De bibliotheek staat in de gegevensmap die Windows voor de app reserveert en die bij het verwijderen wordt gewist. Verwijderde schematics gaan naar de Prullenbak van Windows.
+
+Vereisten: Windows 10 (versie 2004 of nieuwer) of Windows 11, 64-bits (x64). Voor texturen is Minecraft Java Edition nodig; zonder werkt de app met effen gekleurde blokken.
+
+Geen officieel Minecraft-product. Niet goedgekeurd door of verbonden aan Mojang of Microsoft. Niet verbonden aan Litematica of de maker ervan.","Schematic Lab to aplikacja na komputer dla każdego, kto przechowuje swoje budowle z Minecrafta jako schematy. Otwierasz je, oglądasz w 3D i sprawdzasz, jakich materiałów potrzeba do budowy.
+
+Importuje cztery formaty: .litematic, .schem, .schematic i .nbt. Format jest rozpoznawany po zawartości pliku, a nie po rozszerzeniu, więc plik .nbt, który w rzeczywistości jest starym schematem, otworzy się bez problemu. Każdy schemat trafia z miniaturą do lokalnej biblioteki; Twój oryginalny plik pozostaje nietknięty.
+
+W przeglądarce 3D możesz obracać model, sprawdzać pojedyncze bloki i przecinać go warstwami, aby zajrzeć do środka. Jeśli zainstalowano Minecraft Java Edition, używa tekstur z pliku JAR gry; w przeciwnym razie każdy blok jest pokazany w swoim średnim kolorze.
+
+Lista materiałów liczy się w trzech trybach: dokładna liczba, w stackach i w shulkerach. Możesz ograniczyć ją do obszaru lub wybranych warstw, odhaczać to, co już zebrano, i eksportować ją do CSV.
+
+W trybie edycji zmieniasz pojedyncze bloki albo zastępujesz wszystkie bloki jednego typu podobnym, a nawet całą rodziną bloków. Każda zmiana jest zapisywana jako .litematic nad kopią w bibliotece i zachowuje historię 20 wersji: możesz cofać, ponawiać, przywracać starsze wersje i je eksportować.
+
+Interfejs jest dostępny w 37 językach, w tym po arabsku i hebrajsku (od prawej do lewej). Domyślnie używa języka Windows. Nazwy bloków pojawiają się w wybranym języku i są odczytywane z Twojej instalacji Minecrafta; jeśli ich brakuje, po angielsku.
+
+Prywatność: aplikacja nie wysyła żadnych danych, nie ma kont ani telemetrii i działa offline. Odczytuje tylko pliki, które jej podasz, folder .minecraft (aby znaleźć zainstalowane wersje i nazwy bloków w Twoim języku) oraz plik JAR Minecrafta (dla tekstur). Biblioteka znajduje się w folderze danych, który Windows rezerwuje dla aplikacji i który jest usuwany przy odinstalowaniu. Usunięte schematy trafiają do Kosza Windows.
+
+Wymagania: Windows 10 (wersja 2004 lub nowsza) albo Windows 11, 64-bitowy (x64). Do tekstur potrzebny jest zainstalowany Minecraft Java Edition; bez niego aplikacja pracuje z blokami w jednolitych kolorach.
+
+To nie jest oficjalny produkt Minecraft. Nie jest zatwierdzony przez Mojang ani Microsoft ani z nimi powiązany. Niepowiązany z Litematica ani jej autorem.","Schematic Lab é um app para desktop para quem guarda as construções do Minecraft como schematics. Você abre, vê em 3D e descobre quais materiais precisa para construir.
+
+Ele importa quatro formatos: .litematic, .schem, .schematic e .nbt. O formato é reconhecido pelo conteúdo do arquivo, não pela extensão, então um .nbt que na verdade é um schematic antigo abre do mesmo jeito. Cada schematic é copiado para uma biblioteca local com miniatura; o seu arquivo original nunca é alterado.
+
+O visualizador 3D permite girar o modelo, inspecionar os blocos um a um e cortar por camadas para ver o interior. Se o Minecraft Java Edition estiver instalado, ele usa as texturas do jogo, lidas do jar; se não, cada bloco é desenhado na sua cor média.
+
+A lista de materiais é calculada em três modos: quantidade exata, em packs e em caixas de shulker. Você pode limitar a lista a uma região ou a um intervalo de camadas, marcar o que já coletou e exportar para CSV.
+
+O modo de edição permite trocar um único bloco, ou substituir todos os blocos de um tipo por outro parecido, ou por toda a família dele. Cada alteração é salva como .litematic sobre a cópia da biblioteca e mantém um histórico de 20 versões, para você desfazer, refazer, restaurar e exportar.
+
+A interface está disponível em 37 idiomas, incluindo árabe e hebraico (da direita para a esquerda). Por padrão, segue o idioma do Windows. Os nomes dos blocos aparecem no idioma escolhido, lidos da sua própria instalação do Minecraft; se não estiverem disponíveis, em inglês.
+
+Privacidade: o app não envia nenhum dado, não tem contas nem telemetria e funciona offline. Ele só lê os arquivos que você indicar, a pasta .minecraft (para encontrar as versões instaladas e os nomes dos blocos no seu idioma) e o jar do Minecraft (para as texturas). A biblioteca fica na pasta de dados que o Windows reserva para o app, que é removida ao desinstalar, e excluir um schematic o envia para a Lixeira do Windows.
+
+Requisitos: Windows 10 (versão 2004 ou posterior) ou Windows 11, 64 bits (x64). As texturas precisam do Minecraft Java Edition instalado; sem ele, o app funciona com cores sólidas.
+
+Este não é um produto oficial do Minecraft. Não aprovado pela Mojang ou pela Microsoft nem associado a elas. Sem vínculo com o Litematica nem com o seu autor.","Schematic Lab — настольное приложение для тех, кто хранит свои постройки Minecraft в виде схематик. Открывайте их, рассматривайте в 3D и узнавайте, какие материалы нужны для строительства.
+
+Поддерживаются четыре формата: .litematic, .schem, .schematic и .nbt. Формат определяется по содержимому файла, а не по расширению, поэтому .nbt, который на самом деле является старой схематикой, откроется так же. Каждая схематика копируется в локальную библиотеку с миниатюрой; исходный файл никогда не изменяется.
+
+3D-просмотрщик позволяет вращать модель, осматривать блоки по одному и разрезать её по слоям, чтобы заглянуть внутрь. Если установлена Minecraft Java Edition, используются её текстуры из jar-файла игры; если нет, каждый блок рисуется своим средним цветом.
+
+Список материалов считается в трёх режимах: точное количество, в стаках и в шалкеровых ящиках. Его можно ограничить областью или диапазоном слоёв, отмечать уже собранное и экспортировать в CSV.
+
+В режиме редактирования можно изменить отдельный блок или заменить все блоки одного типа похожим — или сразу всё семейство блоков. Каждое изменение сохраняется в .litematic поверх копии в библиотеке, с историей из 20 версий: можно отменять, повторять, восстанавливать и экспортировать.
+
+Интерфейс доступен на 37 языках, включая арабский и иврит (справа налево). По умолчанию используется язык Windows. Названия блоков отображаются на выбранном языке и берутся из вашей собственной установки Minecraft; если их нет — на английском.
+
+Конфиденциальность: приложение никуда не отправляет данные, не требует учётной записи, не собирает телеметрию и работает без интернета. Оно читает только указанные вами файлы, папку .minecraft (чтобы найти установленные версии и названия блоков на вашем языке) и jar-файл Minecraft (для текстур). Библиотека хранится в папке данных, которую Windows выделяет приложению и удаляет при его удалении, а удалённые схематики попадают в Корзину Windows.
+
+Системные требования: Windows 10 (версия 2004 или новее) или Windows 11, 64-разрядная (x64). Для текстур нужна установленная Minecraft Java Edition; без неё приложение работает со сплошными цветами.
+
+Не является официальным продуктом Minecraft. Не одобрено Mojang или Microsoft и не связано с ними. Не связано с Litematica и её автором.","Schematic Lab, Minecraft yapılarını schematic olarak saklayan herkes için bir masaüstü uygulamasıdır. Onları açar, 3D olarak incelersin ve inşa etmek için hangi malzemelerin gerektiğini görürsün.
+
+Dört biçimi içe aktarır: .litematic, .schem, .schematic ve .nbt. Biçim, uzantıya göre değil dosyanın içeriğine göre tanınır; yani aslında eski bir schematic olan bir .nbt dosyası da sorunsuz açılır. Her schematic, küçük resmiyle birlikte yerel bir kitaplığa kopyalanır; orijinal dosyan değişmeden kalır.
+
+3D görüntüleyicide modeli döndürebilir, tek tek blokları inceleyebilir ve içini görmek için katman katman kesebilirsin. Minecraft Java Edition kuruluysa oyunun JAR dosyasındaki dokular kullanılır; değilse her blok ortalama rengiyle gösterilir.
+
+Malzeme listesi üç kipte hesaplanır: tam sayı, stack olarak ve shulker kutusu olarak. Listeyi bir alanla veya belirli katmanlarla sınırlayabilir, topladıklarını işaretleyebilir ve CSV olarak dışa aktarabilirsin.
+
+Düzenleme kipinde tek tek blokları değiştirir veya bir türün tüm bloklarını benzer bir blokla, hatta tüm blok ailesiyle değiştirirsin. Her değişiklik kitaplıktaki kopyanın üzerine .litematic olarak kaydedilir ve 20 sürümlük bir geçmiş tutar: geri alabilir, yineleyebilir, eski sürümleri geri yükleyebilir ve dışa aktarabilirsin.
+
+Arayüz 37 dilde sunulur; Arapça ve İbranice (sağdan sola) de bunların arasındadır. Varsayılan olarak Windows dilini izler. Blok adları seçtiğin dilde görünür ve kendi Minecraft kurulumundan okunur; yoksa İngilizce gösterilir.
+
+Gizlilik: Uygulama hiçbir veri göndermez, hesabı ve telemetrisi yoktur ve çevrimdışı çalışır. Yalnızca ona verdiğin dosyaları, .minecraft klasörünü (kurulu sürümleri ve kendi dilindeki blok adlarını bulmak için) ve Minecraft JAR dosyasını (dokular için) okur. Kitaplık, Windows'un uygulamaya ayırdığı ve kaldırıldığında silinen veri klasöründe bulunur. Silinen schematic'ler Windows Geri Dönüşüm Kutusu'na gider.
+
+Gereksinimler: Windows 10 (2004 veya üzeri) ya da Windows 11, 64 bit (x64). Dokular için Minecraft Java Edition kurulu olmalıdır; kurulu değilse uygulama düz renkli bloklarla çalışır.
+
+Resmî bir Minecraft ürünü değildir. Mojang veya Microsoft tarafından onaylanmamıştır ve onlarla bağlantılı değildir. Litematica veya yazarıyla bağlantılı değildir.","Schematic Lab — це настільна програма для тих, хто зберігає свої споруди з Minecraft як схеми (schematic). Ви відкриваєте їх, розглядаєте в 3D і дізнаєтеся, які матеріали потрібні для будівництва.
+
+Імпортуються чотири формати: .litematic, .schem, .schematic і .nbt. Формат визначається за вмістом файлу, а не за розширенням, тож файл .nbt, який насправді є старою схемою, відкриється так само. Кожна схема копіюється до локальної бібліотеки з мініатюрою; ваш оригінальний файл залишається без змін.
+
+У 3D-переглядачі можна обертати модель, досліджувати окремі блоки та розрізати її шарами, щоб побачити всередину. Якщо встановлено Minecraft Java Edition, використовуються текстури з JAR-файлу гри; інакше кожен блок показується середнім кольором.
+
+Список матеріалів розраховується в трьох режимах: точна кількість, у стаках і в шалкерах. Його можна обмежити ділянкою або окремими шарами, відмічати вже зібране та експортувати у CSV.
+
+У режимі редагування ви змінюєте окремі блоки або замінюєте всі блоки одного типу схожим, а то й усією родиною блоків. Кожна зміна зберігається як .litematic поверх копії в бібліотеці й зберігає історію з 20 версій: можна скасовувати, повторювати, відновлювати старіші версії та експортувати їх.
+
+Інтерфейс доступний 37 мовами, зокрема арабською та івритом (справа наліво). За замовчуванням використовується мова Windows. Назви блоків відображаються обраною мовою й зчитуються з вашого встановлення Minecraft; якщо їх немає — англійською.
+
+Конфіденційність: програма не надсилає жодних даних, не має облікових записів і телеметрії та працює офлайн. Вона читає лише файли, які ви їй надаєте, теку .minecraft (щоб знайти встановлені версії та назви блоків вашою мовою) і JAR Minecraft (для текстур). Бібліотека зберігається в теці даних, яку Windows резервує для програми й видаляє під час видалення програми. Видалені схеми потрапляють до Кошика Windows.
+
+Вимоги: Windows 10 (версія 2004 або новіша) чи Windows 11, 64-бітна (x64). Для текстур потрібен встановлений Minecraft Java Edition; без нього програма працює з однотонними блоками.
+
+Це не офіційний продукт Minecraft. Не схвалений Mojang чи Microsoft і не пов'язаний із ними. Не пов'язаний із Litematica та її автором.","Schematic Lab تطبيق لسطح المكتب لمن يحتفظون بمبانيهم في Minecraft على هيئة schematic. تفتحها وتشاهدها بثلاثة أبعاد وتعرف المواد التي تحتاجها لبنائها.
+
+يستورد أربع صيغ: .litematic و.schem و.schematic و.nbt. تُعرَّف الصيغة من محتوى الملف لا من امتداده، لذا يُفتح ملف .nbt الذي هو في الحقيقة schematic قديم بالطريقة نفسها. يُنسخ كل schematic إلى مكتبة محلية مع صورة مصغرة؛ ولا يُمسّ ملفك الأصلي أبدًا.
+
+يتيح لك العارض ثلاثي الأبعاد تدوير النموذج وفحص الكتل واحدة تلو الأخرى وقصّه بالطبقات لرؤية داخله. إذا كان Minecraft Java Edition مثبّتًا، فإنه يستخدم خاماته التي تُقرأ من ملف jar الخاص باللعبة؛ وإن لم يكن، تُرسم كل كتلة بلونها المتوسط.
+
+تُحسب قائمة المواد بثلاثة أوضاع: العدد الدقيق، وبالحزم، وبصناديق الشلكر. يمكنك حصرها في منطقة أو نطاق من الطبقات، ووضع علامة على ما جمعته بالفعل، وتصديرها إلى CSV.
+
+يتيح لك وضع التحرير تغيير كتلة واحدة، أو استبدال جميع الكتل من نوع معين بكتلة مشابهة أو بعائلتها كاملة. يُحفظ كل تغيير بصيغة .litematic فوق النسخة الموجودة في المكتبة، ويُحتفظ بسجل من 20 إصدارًا لتتمكن من التراجع والإعادة والاستعادة والتصدير.
+
+الواجهة متاحة بـ 37 لغة، منها العربية والعبرية (من اليمين إلى اليسار). تتبع افتراضيًا لغة Windows. تظهر أسماء الكتل باللغة المختارة، وتُقرأ من تثبيت Minecraft الخاص بك؛ وإن لم تتوفر فبالإنجليزية.
+
+الخصوصية: لا يرسل التطبيق أي بيانات إلى أي مكان، ولا توجد حسابات ولا بيانات تتبّع، ويعمل دون اتصال بالإنترنت. يقرأ فقط الملفات التي تحددها له، ومجلد .minecraft (للعثور على الإصدارات المثبّتة وأسماء الكتل بلغتك)، وملف jar الخاص بـ Minecraft (للخامات). تُحفظ المكتبة في مجلد البيانات الذي يخصصه Windows للتطبيق، ويُحذف عند إلغاء التثبيت؛ وعند حذف schematic ينتقل الملف إلى سلة المحذوفات في Windows.
+
+المتطلبات: Windows 10 (الإصدار 2004 أو أحدث) أو Windows 11، 64 بت (x64). تحتاج الخامات إلى تثبيت Minecraft Java Edition؛ وبدونه يعمل التطبيق بألوان موحدة.
+
+ليس منتجًا رسميًا من Minecraft. غير معتمد من Mojang أو Microsoft وليس مرتبطًا بهما. غير مرتبط بـ Litematica أو بمؤلفه.","Schematic Lab е настолно приложение за хората, които съхраняват своите постройки от Minecraft като schematic файлове. Отваряте ги, разглеждате ги в 3D и разбирате какви материали са ви нужни, за да ги построите.
+
+Импортира четири формата: .litematic, .schem, .schematic и .nbt. Форматът се разпознава по съдържанието на файла, а не по разширението, така че .nbt файл, който всъщност е стар schematic, се отваря по същия начин. Всеки schematic се копира в локална библиотека с миниатюра; оригиналният ви файл никога не се променя.
+
+3D прегледът ви позволява да въртите модела, да разглеждате блоковете един по един и да го срязвате по слоеве, за да видите вътрешността. Ако имате инсталиран Minecraft Java Edition, приложението използва неговите текстури, прочетени от jar файла на играта; ако не, всеки блок се рисува в средния си цвят.
+
+Списъкът с материали се изчислява в три режима: точен брой, в стакове и в шулкърови кутии. Можете да го ограничите до област или до диапазон от слоеве, да отбелязвате вече събраното и да го експортирате в CSV.
+
+Режимът за редактиране ви позволява да смените отделен блок или да замените всички блокове от даден вид с подобен блок, или с цялото му семейство. Всяка промяна се записва като .litematic върху копието в библиотеката и пази история от 20 версии, за да можете да отменяте, да връщате, да възстановявате и да експортирате.
+
+Интерфейсът е наличен на 37 езика, включително арабски и иврит (отдясно наляво). По подразбиране следва езика на Windows. Имената на блоковете се показват на избрания език, прочетени от вашата собствена инсталация на Minecraft; ако липсват, на английски.
+
+Поверителност: приложението не изпраща данни никъде, няма акаунти и телеметрия и работи без интернет. То чете само файловете, които му посочите, папката .minecraft (за да намери инсталираните версии и имената на блоковете на вашия език) и jar файла на Minecraft (за текстурите). Библиотеката се съхранява в папката с данни, която Windows резервира за приложението и която се премахва при деинсталиране; когато изтриете schematic, файлът отива в кошчето на Windows.
+
+Изисквания: Windows 10 (версия 2004 или по-нова) или Windows 11, 64-битов (x64). За текстури е нужен инсталиран Minecraft Java Edition; без него приложението използва еднотонни блокове.
+
+Не е официален продукт на Minecraft. Не е одобрено от Mojang или Microsoft и не е свързано с тях. Не е свързано с Litematica или нейния автор.","Schematic Lab je desktopová aplikace pro ty, kdo si ukládají stavby z Minecraftu jako schematiky. Otevřete je, prohlédnete si je ve 3D a zjistíte, jaké materiály potřebujete k jejich postavení.
+
+Importuje čtyři formáty: .litematic, .schem, .schematic a .nbt. Formát se pozná podle obsahu souboru, ne podle přípony, takže se stejně otevře i soubor .nbt, který je ve skutečnosti starý schematic. Každý schematic se zkopíruje do místní knihovny s miniaturou; původní soubor se nikdy nemění.
+
+3D prohlížeč umožňuje otáčet model, zkoumat bloky jeden po druhém a řezat ho po vrstvách, abyste viděli dovnitř. Pokud máte nainstalovaný Minecraft Java Edition, použije jeho textury, které načte z jar souboru hry; jinak se každý blok vykreslí průměrnou barvou.
+
+Seznam materiálů se počítá ve třech režimech: přesný počet, ve stackách a v shulkerových schránkách. Můžete ho omezit na oblast nebo rozsah vrstev, odškrtnout, co už máte nasbíráno, a exportovat ho do CSV.
+
+Režim úprav umožňuje změnit jeden konkrétní blok nebo nahradit všechny bloky jednoho typu podobným blokem, případně celou jeho rodinou. Každá změna se uloží jako .litematic přes kopii v knihovně a uchovává se historie 20 verzí pro vrácení zpět, opakování, obnovení a export.
+
+Rozhraní je dostupné v 37 jazycích, včetně arabštiny a hebrejštiny (zprava doleva). Ve výchozím nastavení se řídí jazykem Windows. Názvy bloků se zobrazují ve zvoleném jazyce a čtou se z vaší vlastní instalace Minecraftu; pokud chybí, zobrazí se anglicky.
+
+Soukromí: aplikace nikam neposílá žádná data, nemá účty ani telemetrii a funguje offline. Čte jen soubory, na které ji nasměrujete, složku .minecraft (aby našla nainstalované verze a názvy bloků ve vašem jazyce) a jar soubor Minecraftu (kvůli texturám). Knihovna je uložena v datové složce, kterou Windows vyhrazuje aplikaci a která se při odinstalaci odstraní; smazaný schematic skončí v koši Windows.
+
+Požadavky: Windows 10 (verze 2004 nebo novější) nebo Windows 11, 64bitový (x64). Pro textury je potřeba nainstalovaný Minecraft Java Edition; bez něj aplikace použije jednobarevné bloky.
+
+Není oficiálním produktem Minecraftu. Není schváleno společností Mojang ani Microsoft a nemá s nimi nic společného. Není spojeno s Litematicou ani s jejím autorem.","Schematic Lab 是一款桌面應用程式，適合把 Minecraft 建築以 schematic 形式保存的人。你可以開啟它們、以 3D 檢視，並知道建造需要哪些材料。
+
+支援四種格式：.litematic、.schem、.schematic 和 .nbt。格式依檔案內容判斷，而非副檔名，因此實際上是舊版 schematic 的 .nbt 檔案同樣能開啟。每個 schematic 都會連同縮圖複製到本機資料庫；你的原始檔案絕不會被更動。
+
+3D 檢視器可讓你旋轉模型、逐一檢查方塊，並依圖層切開以查看內部。如果你已安裝 Minecraft Java 版，就會使用遊戲的材質（從遊戲的 jar 讀取）；否則每個方塊以平均色彩繪製。
+
+材料清單以三種模式計算：精確數量、以組計算，以及以界伏盒計算。你可以將範圍限制在某個區域或圖層範圍，勾選已經收集好的項目，並匯出為 CSV。
+
+編輯模式可讓你變更單一方塊，或將某一類型的所有方塊替換成相似的方塊，甚至整個方塊系列。每次變更都會以 .litematic 格式儲存在資料庫副本上，並保留 20 個版本的歷程，方便復原、重做、還原與匯出。
+
+介面提供 37 種語言，包括阿拉伯語和希伯來語（從右到左）。預設會跟隨 Windows 語言。方塊名稱會以所選語言顯示，並從你自己的 Minecraft 安裝中讀取；若沒有，則顯示英文。
+
+隱私：本應用程式不會將任何資料傳送到任何地方，沒有帳號、沒有遙測，且可離線使用。它只會讀取你指定的檔案、.minecraft 資料夾（用來尋找已安裝的版本和你所用語言的方塊名稱），以及 Minecraft 的 jar（用於材質）。資料庫儲存在 Windows 為應用程式保留的資料資料夾中，解除安裝時會一併移除；刪除 schematic 時，檔案會移至 Windows 資源回收筒。
+
+系統需求：Windows 10（2004 版或更新版本）或 Windows 11，64 位元（x64）。材質需要安裝 Minecraft Java 版；沒有的話，應用程式會使用純色方塊。
+
+非 Minecraft 官方產品。未經 Mojang 或 Microsoft 核准，亦與其無關。與 Litematica 或其作者無關。","Schematic Lab je desktop aplikacija za one koji svoje Minecraft građevine čuvaju kao schematice. Otvarate ih, gledate u 3D-u i saznajete koji su vam materijali potrebni da ih izgradite.
+
+Uvozi četiri formata: .litematic, .schem, .schematic i .nbt. Format se prepoznaje po sadržaju datoteke, a ne po nastavku, pa se i .nbt koji je zapravo stari schematic otvara jednako dobro. Svaki se schematic kopira u lokalnu biblioteku s minijaturom; vaša izvorna datoteka nikada se ne dira.
+
+3D preglednik omogućuje vam da zakrećete model, pregledavate blokove jedan po jedan i režete ga po slojevima da vidite unutrašnjost. Ako imate instaliran Minecraft Java Edition, koristi njegove teksture, koje čita iz jar datoteke igre; ako nemate, svaki se blok crta svojom prosječnom bojom.
+
+Popis materijala računa se u tri načina: točan broj, u stackovima i u shulker kutijama. Možete ga ograničiti na područje ili raspon slojeva, označiti što ste već prikupili i izvesti ga u CSV.
+
+Način uređivanja omogućuje vam da promijenite jedan blok ili da sve blokove jedne vrste zamijenite sličnim blokom ili cijelom njegovom obitelji. Svaka se promjena sprema kao .litematic preko kopije u biblioteci i čuva povijest od 20 verzija kako biste mogli poništiti, ponoviti, vratiti i izvesti.
+
+Sučelje je dostupno na 37 jezika, uključujući arapski i hebrejski (zdesna nalijevo). Prema zadanim postavkama prati jezik sustava Windows. Nazivi blokova prikazuju se na odabranom jeziku, očitani iz vaše vlastite instalacije Minecrafta; ako nedostaju, na engleskom.
+
+Privatnost: aplikacija nigdje ne šalje podatke, nema račune ni telemetriju i radi bez interneta. Čita samo datoteke na koje joj uputite, mapu .minecraft (da pronađe instalirane verzije i nazive blokova na vašem jeziku) i jar datoteku Minecrafta (za teksture). Biblioteka se sprema u podatkovnu mapu koju Windows rezervira za aplikaciju i koja se uklanja pri deinstalaciji; kad izbrišete schematic, datoteka završava u Windowsovu košu za smeće.
+
+Zahtjevi: Windows 10 (verzija 2004 ili novija) ili Windows 11, 64-bitni (x64). Za teksture je potreban instaliran Minecraft Java Edition; bez njega aplikacija koristi jednobojne blokove.
+
+Nije službeni proizvod Minecrafta. Nije odobreno od strane Mojanga ni Microsofta niti je s njima povezano. Nije povezano s Litematicom ni s njezinim autorom.","Schematic Lab er en skrivebordsapp til dig, der gemmer Minecraft-byggerier som schematics. Du åbner dem, ser dem i 3D og finder ud af, hvilke materialer du skal bruge for at bygge dem.
+
+Den importerer fire formater: .litematic, .schem, .schematic og .nbt. Formatet genkendes på filens indhold og ikke på filendelsen, så en .nbt-fil, der i virkeligheden er en gammel schematic, åbner lige så fint. Hver schematic kopieres til et lokalt bibliotek med et miniaturebillede; din originale fil bliver aldrig rørt.
+
+I 3D-fremviseren kan du dreje modellen, undersøge blokke én ad gangen og skære den igennem lag for lag for at se indersiden. Hvis du har Minecraft Java Edition installeret, bruger den spillets teksturer, som læses fra spillets jar-fil; ellers tegnes hver blok i sin gennemsnitsfarve.
+
+Materialelisten beregnes i tre tilstande: nøjagtigt antal, i stakke og i shulkerbokse. Du kan begrænse den til et område eller et interval af lag, sætte kryds ved det, du allerede har samlet, og eksportere den til CSV.
+
+Redigeringstilstanden lader dig ændre en enkelt blok eller erstatte alle blokke af én type med en lignende blok – eller med hele dens familie. Hver ændring gemmes som .litematic oven på kopien i biblioteket og bevarer en historik på 20 versioner, så du kan fortryde, gentage, gendanne og eksportere.
+
+Brugerfladen findes på 37 sprog, blandt andet arabisk og hebraisk (fra højre mod venstre). Som standard følger den Windows-sproget. Blokkenes navne vises på det valgte sprog og læses fra din egen Minecraft-installation; mangler de, vises de på engelsk.
+
+Privatliv: appen sender ingen data nogen steder hen, har ingen konti og ingen telemetri og virker offline. Den læser kun de filer, du peger på, mappen .minecraft (for at finde de installerede versioner og blokkenes navne på dit sprog) og Minecraft-jar-filen (til teksturerne). Biblioteket ligger i den datamappe, som Windows reserverer til appen, og som fjernes, når du afinstallerer den, og når du sletter en schematic, havner den i Windows’ papirkurv.
+
+Krav: Windows 10 (version 2004 eller nyere) eller Windows 11, 64-bit (x64). Til teksturer kræves Minecraft Java Edition; uden den arbejder appen med ensfarvede blokke.
+
+Ikke et officielt Minecraft-produkt. Ikke godkendt af eller tilknyttet Mojang eller Microsoft. Ikke tilknyttet Litematica eller dets ophavsmand.","Schematic Lab je desktopová aplikácia pre tých, ktorí si ukladajú stavby z Minecraftu ako schematicy. Otvoríte ich, pozriete si ich v 3D a zistíte, aké materiály potrebujete na ich postavenie.
+
+Importuje štyri formáty: .litematic, .schem, .schematic a .nbt. Formát sa spozná podľa obsahu súboru, nie podľa prípony, takže sa rovnako otvorí aj súbor .nbt, ktorý je v skutočnosti starý schematic. Každý schematic sa skopíruje do miestnej knižnice s miniatúrou; pôvodný súbor sa nikdy nemení.
+
+3D prehliadač umožňuje otáčať model, skúmať bloky jeden po druhom a rezať ho po vrstvách, aby ste videli dovnútra. Ak máte nainštalovaný Minecraft Java Edition, použije jeho textúry, ktoré načíta zo súboru jar hry; inak sa každý blok vykreslí priemernou farbou.
+
+Zoznam materiálov sa počíta v troch režimoch: presný počet, v stakoch a v shulker schránkach. Môžete ho obmedziť na oblasť alebo rozsah vrstiev, odškrtnúť, čo už máte nazbierané, a exportovať ho do CSV.
+
+Režim úprav umožňuje zmeniť jeden konkrétny blok alebo nahradiť všetky bloky jedného typu podobným blokom, prípadne celou jeho rodinou. Každá zmena sa uloží ako .litematic cez kópiu v knižnici a uchováva sa história 20 verzií na vrátenie späť, zopakovanie, obnovenie a export.
+
+Rozhranie je dostupné v 37 jazykoch, vrátane arabčiny a hebrejčiny (sprava doľava). Predvolene sa riadi jazykom Windowsu. Názvy blokov sa zobrazujú vo zvolenom jazyku a čítajú sa z vašej vlastnej inštalácie Minecraftu; ak chýbajú, zobrazia sa po anglicky.
+
+Súkromie: aplikácia nikam neposiela žiadne údaje, nemá účty ani telemetriu a funguje offline. Číta len súbory, na ktoré ju nasmerujete, priečinok .minecraft (aby našla nainštalované verzie a názvy blokov vo vašom jazyku) a súbor jar Minecraftu (kvôli textúram). Knižnica je uložená v dátovom priečinku, ktorý Windows vyhradzuje aplikácii a ktorý sa pri odinštalovaní odstráni; vymazaný schematic skončí v koši Windowsu.
+
+Požiadavky: Windows 10 (verzia 2004 alebo novšia) alebo Windows 11, 64-bitový (x64). Na textúry je potrebný nainštalovaný Minecraft Java Edition; bez neho aplikácia použije jednofarebné bloky.
+
+Nie je oficiálnym produktom Minecraftu. Nie je schválené spoločnosťou Mojang ani Microsoft a nemá s nimi nič spoločné. Nie je spojené s Litematicou ani s jej autorom.","Schematic Lab je namizna aplikacija za vse, ki svoje Minecraftove zgradbe hranijo kot schematice. Odprete jih, ogledate si jih v 3D in izveste, katere materiale potrebujete za gradnjo.
+
+Uvozi štiri oblike: .litematic, .schem, .schematic in .nbt. Oblika se prepozna po vsebini datoteke in ne po končnici, zato se tudi datoteka .nbt, ki je pravzaprav star schematic, odpre enako. Vsak schematic se skupaj s sličico skopira v lokalno knjižnico; izvirna datoteka ostane nedotaknjena.
+
+3D-pregledovalnik omogoča vrtenje modela, pregledovanje blokov enega za drugim in rezanje po plasteh, da vidite notranjost. Če imate nameščen Minecraft Java Edition, uporabi njegove teksture, ki jih prebere iz datoteke jar igre; sicer vsak blok nariše v povprečni barvi.
+
+Seznam materialov se izračuna v treh načinih: natančno število, v kupih in v shulkerjih. Omejite ga lahko na območje ali razpon plasti, označite, kar ste že zbrali, in ga izvozite v CSV.
+
+Način urejanja omogoča spremembo posameznega bloka ali zamenjavo vseh blokov določene vrste s podobnim blokom ali z njegovo celotno družino. Vsaka sprememba se shrani kot .litematic čez kopijo v knjižnici in ohrani zgodovino 20 različic, tako da lahko razveljavite, ponovite, obnovite in izvozite.
+
+Vmesnik je na voljo v 37 jezikih, med njimi v arabščini in hebrejščini (z desne proti levi). Privzeto sledi jeziku sistema Windows. Imena blokov se prikažejo v izbranem jeziku, prebrana iz vaše lastne namestitve Minecrafta; če manjkajo, v angleščini.
+
+Zasebnost: aplikacija ne pošilja podatkov nikamor, nima računov ne telemetrije in deluje brez povezave. Bere samo datoteke, na katere jo usmerite, mapo .minecraft (da poišče nameščene različice in imena blokov v vašem jeziku) in datoteko jar Minecrafta (za teksture). Knjižnica je shranjena v podatkovni mapi, ki jo Windows rezervira za aplikacijo in se ob odstranitvi izbriše; ko izbrišete schematic, gre datoteka v koš sistema Windows.
+
+Zahteve: Windows 10 (različica 2004 ali novejša) ali Windows 11, 64-bitni (x64). Za teksture je potreben nameščen Minecraft Java Edition; brez njega aplikacija uporablja enobarvne bloke.
+
+Ni uradni izdelek Minecrafta. Ni odobren s strani Mojanga ali Microsofta in ni povezan z njima. Ni povezan z Litematico ali njenim avtorjem.","Schematic Lab on lauaarvutirakendus neile, kes hoiavad oma Minecrafti ehitisi schematicutena. Avad need, vaatad 3D-s ja saad teada, milliseid materjale on nende ehitamiseks vaja.
+
+See impordib nelja vormingut: .litematic, .schem, .schematic ja .nbt. Vorming tuvastatakse faili sisu, mitte laiendi järgi, nii et .nbt-fail, mis on tegelikult vana schematic, avaneb samamoodi. Iga schematic kopeeritakse pisipildiga kohalikku teeki; sinu algset faili ei puututa kunagi.
+
+3D-vaataja võimaldab mudelit pöörata, plokke ükshaaval uurida ja seda kihtide kaupa lõigata, et näha sisemust. Kui Minecraft Java Edition on installitud, kasutab see mängu tekstuure, mis loetakse mängu jar-failist; kui ei, joonistatakse iga plokk keskmise värviga.
+
+Materjalide loend arvutatakse kolmes režiimis: täpne arv, virnades ja šulkerites. Saad seda piirata piirkonna või kihtide vahemikuga, märkida juba kogutu ja eksportida CSV-vormingusse.
+
+Redigeerimisrežiim võimaldab muuta üksikut plokki või asendada kõik teatud tüüpi plokid sarnasega või kogu selle perekonnaga. Iga muudatus salvestatakse .litematic-failina teegis oleva koopia peale ja säilitab 20 versiooni ajaloo, et saaksid tagasi võtta, uuesti teha, taastada ja eksportida.
+
+Kasutajaliides on saadaval 37 keeles, sealhulgas araabia ja heebrea keeles (paremalt vasakule). Vaikimisi järgib see Windowsi keelt. Plokkide nimed kuvatakse valitud keeles, loetuna sinu enda Minecrafti installist; kui neid pole, inglise keeles.
+
+Privaatsus: rakendus ei saada andmeid kuhugi, tal pole kontosid ega telemeetriat ning ta töötab ilma internetita. See loeb ainult sinu osutatud faile, kausta .minecraft (et leida installitud versioonid ja plokkide nimed sinu keeles) ja Minecrafti jar-faili (tekstuuride jaoks). Teek on salvestatud andmekausta, mille Windows rakenduse jaoks reserveerib ja mis eemaldatakse desinstallimisel; schematicu kustutamisel läheb fail Windowsi prügikasti.
+
+Nõuded: Windows 10 (versioon 2004 või uuem) või Windows 11, 64-bitine (x64). Tekstuuride jaoks on vaja installitud Minecraft Java Editionit; ilma selleta kasutab rakendus ühevärvilisi plokke.
+
+Pole ametlik Minecrafti toode. Mojang ega Microsoft pole seda heaks kiitnud ega ole nendega seotud. Pole seotud Litematica ega selle autoriga.","Schematic Lab on työpöytäsovellus niille, jotka säilyttävät Minecraft-rakennelmiaan schematiceina. Avaat ne, katselet niitä 3D:nä ja saat selville, mitä materiaaleja tarvitset niiden rakentamiseen.
+
+Se tuo neljää tiedostomuotoa: .litematic, .schem, .schematic ja .nbt. Muoto tunnistetaan tiedoston sisällöstä, ei tiedostopäätteestä, joten .nbt-tiedosto, joka on oikeasti vanha schematic, aukeaa aivan yhtä hyvin. Jokainen schematic kopioidaan paikalliseen kirjastoon pikkukuvan kanssa; alkuperäiseen tiedostoosi ei koskaan kosketa.
+
+3D-katselimessa voit kääntää mallia, tarkastella lohkoja yksi kerrallaan ja leikata mallia kerroksittain nähdäksesi sen sisäpuolen. Jos Minecraft Java Edition on asennettu, sovellus käyttää pelin tekstuureja, jotka luetaan pelin jar-tiedostosta; muuten jokainen lohko piirretään keskivärillään.
+
+Materiaaliluettelo lasketaan kolmessa tilassa: tarkka määrä, pinoina ja shulker-laatikkoina. Voit rajata sen alueeseen tai kerrosvälille, merkitä jo keräämäsi ja viedä luettelon CSV-tiedostoon.
+
+Muokkaustilassa voit vaihtaa yksittäisen lohkon tai korvata kaikki tietyn tyyppiset lohkot samankaltaisella lohkolla tai koko sen lohkoperheellä. Jokainen muutos tallennetaan .litematic-tiedostona kirjastossa olevan kopion päälle, ja 20 version historia mahdollistaa kumoamisen, uudelleentekemisen, palauttamisen ja viennin.
+
+Käyttöliittymä on saatavilla 37 kielellä, mukaan lukien arabia ja heprea (oikealta vasemmalle). Oletuksena se seuraa Windowsin kieltä. Lohkojen nimet näytetään valitulla kielellä omasta Minecraft-asennuksestasi luettuina; jos ne puuttuvat, englanniksi.
+
+Yksityisyys: sovellus ei lähetä tietoja minnekään, siinä ei ole tilejä eikä telemetriaa, ja se toimii ilman verkkoyhteyttä. Se lukee vain osoittamasi tiedostot, .minecraft-kansion (löytääkseen asennetut versiot ja lohkojen nimet omalla kielelläsi) ja Minecraftin jar-tiedoston (tekstuureja varten). Kirjasto tallennetaan Windowsin sovellukselle varaamaan datakansioon, joka poistetaan sovellusta poistettaessa, ja schematicin poistaminen siirtää sen Windowsin roskakoriin.
+
+Vaatimukset: Windows 10 (versio 2004 tai uudempi) tai Windows 11, 64-bittinen (x64). Tekstuurit vaativat asennetun Minecraft Java Editionin; ilman sitä sovellus käyttää tasaisia värejä.
+
+Ei ole virallinen Minecraft-tuote. Mojang tai Microsoft ei ole hyväksynyt sitä, eikä sillä ole yhteyttä niihin. Ei ole sidoksissa Litematicaan tai sen tekijään.","Το Schematic Lab είναι μια εφαρμογή για υπολογιστή, για όσους φυλάνε τις κατασκευές τους στο Minecraft ως schematics. Τις ανοίγετε, τις βλέπετε σε 3D και μαθαίνετε ποια υλικά χρειάζεστε για να τις χτίσετε.
+
+Εισάγει τέσσερις μορφές: .litematic, .schem, .schematic και .nbt. Η μορφή αναγνωρίζεται από το περιεχόμενο του αρχείου και όχι από την επέκτασή του, οπότε ένα .nbt που στην πραγματικότητα είναι παλιό schematic ανοίγει κανονικά. Κάθε schematic αντιγράφεται σε μια τοπική βιβλιοθήκη μαζί με μια μικρογραφία· το αρχικό σας αρχείο δεν αγγίζεται ποτέ.
+
+Ο προβολέας 3D σάς επιτρέπει να περιστρέφετε το μοντέλο, να εξετάζετε τα μπλοκ ένα ένα και να το κόβετε ανά στρώματα για να δείτε το εσωτερικό του. Αν έχετε εγκατεστημένο το Minecraft Java Edition, χρησιμοποιεί τις υφές του, που διαβάζονται από το jar του παιχνιδιού· αν όχι, κάθε μπλοκ σχεδιάζεται με τη μέση απόχρωσή του.
+
+Η λίστα υλικών υπολογίζεται σε τρεις λειτουργίες: ακριβής αριθμός, σε στοίβες και σε κιβώτια σάλκερ. Μπορείτε να τη περιορίσετε σε μια περιοχή ή σε εύρος στρωμάτων, να τσεκάρετε όσα έχετε ήδη μαζέψει και να την εξαγάγετε σε CSV.
+
+Η λειτουργία επεξεργασίας σάς επιτρέπει να αλλάξετε ένα μεμονωμένο μπλοκ ή να αντικαταστήσετε όλα τα μπλοκ ενός τύπου με ένα παρόμοιο ή με ολόκληρη την οικογένειά του. Κάθε αλλαγή αποθηκεύεται ως .litematic πάνω στο αντίγραφο της βιβλιοθήκης και διατηρεί ιστορικό 20 εκδόσεων, ώστε να μπορείτε να αναιρείτε, να επαναλαμβάνετε, να επαναφέρετε και να εξάγετε.
+
+Η διεπαφή διατίθεται σε 37 γλώσσες, μεταξύ των οποίων τα αραβικά και τα εβραϊκά (από δεξιά προς τα αριστερά). Από προεπιλογή ακολουθεί τη γλώσσα των Windows. Τα ονόματα των μπλοκ εμφανίζονται στην επιλεγμένη γλώσσα, διαβασμένα από τη δική σας εγκατάσταση του Minecraft· αν λείπουν, στα αγγλικά.
+
+Απόρρητο: η εφαρμογή δεν στέλνει δεδομένα πουθενά, δεν έχει λογαριασμούς ούτε τηλεμετρία και λειτουργεί χωρίς σύνδεση. Διαβάζει μόνο τα αρχεία που της υποδεικνύετε, τον φάκελο .minecraft (για να βρει τις εγκατεστημένες εκδόσεις και τα ονόματα των μπλοκ στη γλώσσα σας) και το jar του Minecraft (για τις υφές). Η βιβλιοθήκη αποθηκεύεται στον φάκελο δεδομένων που τα Windows δεσμεύουν για την εφαρμογή και ο οποίος αφαιρείται κατά την απεγκατάσταση· όταν διαγράφετε ένα schematic, το αρχείο πηγαίνει στον Κάδο Ανακύκλωσης των Windows.
+
+Απαιτήσεις: Windows 10 (έκδοση 2004 ή νεότερη) ή Windows 11, 64 bit (x64). Για τις υφές χρειάζεται εγκατεστημένο το Minecraft Java Edition· χωρίς αυτό, η εφαρμογή χρησιμοποιεί μονόχρωμα μπλοκ.
+
+Δεν είναι επίσημο προϊόν του Minecraft. Δεν έχει εγκριθεί από τη Mojang ή τη Microsoft ούτε σχετίζεται με αυτές. Δεν σχετίζεται με το Litematica ή τον δημιουργό του.","Schematic Lab היא אפליקציית שולחן עבודה למי ששומרים מבנים של Minecraft כסכמטיקות. פותחים אותם, מסתכלים עליהם בתלת־ממד ומגלים אילו חומרים דרושים כדי לבנות אותם.
+
+היא מייבאת ארבעה פורמטים: ‎.litematic, ‎.schem, ‎.schematic ו־‎.nbt. הפורמט מזוהה לפי תוכן הקובץ ולא לפי הסיומת, ולכן קובץ ‎.nbt שהוא בעצם סכמטיקה ישנה נפתח באותה צורה. כל סכמטיקה מועתקת לספרייה מקומית עם תמונה ממוזערת; הקובץ המקורי שלך לא ייגע לעולם.
+
+המציג התלת־ממדי מאפשר לסובב את המודל, לבדוק בלוקים אחד אחד ולחתוך אותו לפי שכבות כדי לראות את הפנים. אם Minecraft Java Edition מותקן, האפליקציה משתמשת במרקמים שלו, הנקראים מקובץ ה־jar של המשחק; אם לא, כל בלוק מצויר בצבע הממוצע שלו.
+
+רשימת החומרים מחושבת בשלושה מצבים: כמות מדויקת, בערימות ובתיבות שולקר. אפשר להגביל אותה לאזור או לטווח שכבות, לסמן מה כבר נאסף ולייצא אותה ל־CSV.
+
+מצב העריכה מאפשר לשנות בלוק בודד, או להחליף את כל הבלוקים מסוג מסוים בבלוק דומה או בכל המשפחה שלו. כל שינוי נשמר כקובץ ‎.litematic מעל העותק שבספרייה, ונשמרת היסטוריה של 20 גרסאות כדי שאפשר יהיה לבטל, לשחזר, לשחזר גרסה קודמת ולייצא.
+
+הממשק זמין ב־37 שפות, כולל ערבית ועברית (מימין לשמאל). כברירת מחדל הוא עוקב אחרי שפת Windows. שמות הבלוקים מוצגים בשפה שנבחרה, ונקראים מהתקנת ה־Minecraft שלך; אם הם חסרים, באנגלית.
+
+פרטיות: האפליקציה לא שולחת נתונים לשום מקום, אין בה חשבונות או טלמטריה והיא עובדת ללא חיבור לאינטרנט. היא קוראת רק את הקבצים שאתה מצביע עליהם, את התיקייה ‎.minecraft (כדי למצוא את הגרסאות המותקנות ואת שמות הבלוקים בשפתך) ואת קובץ ה־jar של Minecraft (בשביל המרקמים). הספרייה נשמרת בתיקיית הנתונים ש־Windows שומר לאפליקציה, והיא נמחקת בעת ההסרה; כשמוחקים סכמטיקה, הקובץ עובר לסל המיחזור של Windows.
+
+דרישות: Windows 10 (גרסה 2004 ומעלה) או Windows 11, ‏64 סיביות (x64). למרקמים צריך Minecraft Java Edition מותקן; בלעדיו האפליקציה משתמשת בצבעים אחידים.
+
+אין זה מוצר רשמי של Minecraft. לא אושר על ידי Mojang או Microsoft ואינו קשור אליהן. אינו קשור ל־Litematica או ליוצרה.","A Schematic Lab asztali alkalmazás mindazoknak, akik a Minecraft-építményeiket schematicként őrzik. Megnyitod őket, 3D-ben megnézed, és megtudod, milyen anyagokra van szükséged az építésükhöz.
+
+Négy formátumot importál: .litematic, .schem, .schematic és .nbt. A formátumot a fájl tartalma alapján ismeri fel, nem a kiterjesztés alapján, így egy valójában régi schematicet tartalmazó .nbt fájl is ugyanúgy megnyílik. Minden schematic bélyegképpel együtt bekerül egy helyi könyvtárba; az eredeti fájlodhoz soha nem nyúl.
+
+A 3D-nézegetőben forgathatod a modellt, egyenként megvizsgálhatod a blokkokat, és rétegenként átvághatod, hogy belelásass. Ha telepítve van a Minecraft Java Edition, a játék textúráit használja, amelyeket a játék jar-fájljából olvas ki; ha nem, minden blokkot az átlagos színével rajzol meg.
+
+Az anyaglista három módban számolódik: pontos darabszám, stackekben és shulkerdobozokban. Korlátozhatod egy területre vagy rétegtartományra, kipipálhatod, amit már összegyűjtöttél, és CSV-be exportálhatod.
+
+A szerkesztő mód lehetővé teszi egyetlen blokk módosítását, vagy egy adott típusú összes blokk lecserélését egy hasonlóra, illetve az egész blokkcsaládra. Minden módosítás .litematic formátumban kerül mentésre a könyvtárbeli másolatra, és 20 verziós előzmény őrzi meg, így visszavonhatsz, újra elvégezhetsz, visszaállíthatsz és exportálhatsz.
+
+A felület 37 nyelven érhető el, köztük arabul és héberül (jobbról balra). Alapértelmezés szerint a Windows nyelvét követi. A blokkok nevei a kiválasztott nyelven jelennek meg, a saját Minecraft-telepítésedből beolvasva; ha hiányoznak, angolul.
+
+Adatvédelem: az alkalmazás sehová nem küld adatot, nincsenek fiókok és telemetria, és internet nélkül is működik. Csak azokat a fájlokat olvassa, amelyekre rámutatsz, a .minecraft mappát (a telepített verziók és a blokkok nyelvednek megfelelő neveinek megkereséséhez) és a Minecraft jar-fájlját (a textúrákhoz). A könyvtár abban az adatmappában van, amelyet a Windows az alkalmazásnak tart fenn, és amelyet eltávolításkor töröl; egy schematic törlésekor a fájl a Windows Lomtárába kerül.
+
+Követelmények: Windows 10 (2004-es vagy újabb verzió) vagy Windows 11, 64 bites (x64). A textúrákhoz telepített Minecraft Java Edition szükséges; nélküle az alkalmazás egyszínű blokkokkal dolgozik.
+
+Nem hivatalos Minecraft-termék. A Mojang vagy a Microsoft nem hagyta jóvá, és nincs kapcsolatban velük. Nem áll kapcsolatban a Litematicával vagy annak szerzőjével.","Schematic Lab adalah aplikasi desktop untuk Anda yang menyimpan bangunan Minecraft dalam bentuk schematic. Anda membukanya, melihatnya dalam 3D, dan mengetahui material apa saja yang dibutuhkan untuk membangunnya.
+
+Aplikasi ini mengimpor empat format: .litematic, .schem, .schematic, dan .nbt. Format dikenali dari isi berkas, bukan dari ekstensinya, sehingga berkas .nbt yang sebenarnya schematic lama tetap bisa dibuka. Setiap schematic disalin ke pustaka lokal beserta gambar mini; berkas asli Anda tidak pernah diubah.
+
+Penampil 3D memungkinkan Anda memutar model, memeriksa blok satu per satu, dan memotongnya per lapisan untuk melihat bagian dalamnya. Jika Minecraft Java Edition terpasang, aplikasi memakai teksturnya yang dibaca dari berkas jar permainan; jika tidak, setiap blok digambar dengan warna rata-ratanya.
+
+Daftar material dihitung dalam tiga mode: jumlah tepat, dalam tumpukan, dan dalam kotak shulker. Anda bisa membatasinya pada suatu wilayah atau rentang lapisan, mencentang apa yang sudah terkumpul, dan mengekspornya ke CSV.
+
+Mode edit memungkinkan Anda mengubah satu blok, atau mengganti semua blok dari satu jenis dengan blok yang mirip, atau dengan seluruh familinya. Setiap perubahan disimpan sebagai .litematic di atas salinan pustaka dan menyimpan riwayat 20 versi sehingga Anda dapat membatalkan, mengulangi, memulihkan, dan mengekspor.
+
+Antarmuka tersedia dalam 37 bahasa, termasuk Arab dan Ibrani (dari kanan ke kiri). Secara bawaan mengikuti bahasa Windows. Nama blok ditampilkan dalam bahasa yang dipilih, dibaca dari instalasi Minecraft Anda sendiri; jika tidak ada, dalam bahasa Inggris.
+
+Privasi: aplikasi tidak mengirim data ke mana pun, tidak memiliki akun maupun telemetri, dan berfungsi tanpa internet. Aplikasi hanya membaca berkas yang Anda tunjuk, folder .minecraft (untuk menemukan versi yang terpasang dan nama blok dalam bahasa Anda), dan berkas jar Minecraft (untuk tekstur). Pustaka disimpan di folder data yang dicadangkan Windows untuk aplikasi dan dihapus saat aplikasi dicopot; saat Anda menghapus schematic, berkasnya masuk ke Recycle Bin Windows.
+
+Persyaratan: Windows 10 (versi 2004 atau lebih baru) atau Windows 11, 64-bit (x64). Tekstur membutuhkan Minecraft Java Edition yang terpasang; tanpanya, aplikasi memakai warna polos.
+
+Bukan produk resmi Minecraft. Tidak disetujui oleh atau berafiliasi dengan Mojang atau Microsoft. Tidak berafiliasi dengan Litematica atau penulisnya.","Schematic Lab ir datora lietotne tiem, kas Minecraft būves glabā kā schematic failus. Jūs tos atverat, aplūkojat 3D un uzzināt, kādi materiāli nepieciešami to uzbūvēšanai.
+
+Tā importē četrus formātus: .litematic, .schem, .schematic un .nbt. Formātu atpazīst pēc faila satura, nevis pēc paplašinājuma, tāpēc .nbt fails, kas patiesībā ir vecs schematic, atveras tāpat. Katrs schematic kopā ar sīktēlu tiek nokopēts vietējā bibliotēkā; jūsu oriģinālais fails netiek aiztikts.
+
+3D skatītājs ļauj griezt modeli, pārbaudīt blokus pa vienam un griezt to pa slāņiem, lai redzētu iekšpusi. Ja ir uzstādīta Minecraft Java Edition, tiek izmantotas tās tekstūras, kas nolasītas no spēles jar faila; ja nav, katrs bloks tiek zīmēts ar vidējo krāsu.
+
+Materiālu saraksts tiek aprēķināts trīs režīmos: precīzs skaits, stekos un šulkeru kastēs. To var ierobežot ar reģionu vai slāņu diapazonu, atzīmēt jau savākto un eksportēt uz CSV.
+
+Rediģēšanas režīms ļauj mainīt atsevišķu bloku vai aizstāt visus noteikta veida blokus ar līdzīgu bloku vai visu tā saimi. Katra izmaiņa tiek saglabāta kā .litematic virs kopijas bibliotēkā, un tiek glabāta 20 versiju vēsture, lai varētu atsaukt, atkārtot, atjaunot un eksportēt.
+
+Saskarne ir pieejama 37 valodās, tostarp arābu un ivritā (no labās uz kreiso pusi). Pēc noklusējuma tā seko Windows valodai. Bloku nosaukumi tiek rādīti izvēlētajā valodā, nolasīti no jūsu pašu Minecraft instalācijas; ja to nav, angliski.
+
+Privātums: lietotne nekur nesūta datus, tai nav kontu un telemetrijas, un tā darbojas bez interneta. Tā lasa tikai jūsu norādītos failus, mapi .minecraft (lai atrastu uzstādītās versijas un bloku nosaukumus jūsu valodā) un Minecraft jar failu (tekstūrām). Bibliotēka tiek glabāta datu mapē, ko Windows rezervē lietotnei un kas tiek noņemta, to atinstalējot; izdzēsts schematic nonāk Windows atkritnē.
+
+Prasības: Windows 10 (versija 2004 vai jaunāka) vai Windows 11, 64 bitu (x64). Tekstūrām nepieciešama uzstādīta Minecraft Java Edition; bez tās lietotne izmanto vienkrāsainus blokus.
+
+Nav oficiāls Minecraft produkts. Mojang vai Microsoft to nav apstiprinājis, un tas ar tiem nav saistīts. Nav saistīts ar Litematica vai tās autoru.","„Schematic Lab“ yra kompiuterio programa tiems, kurie „Minecraft“ statinius saugo kaip schematic failus. Juos atidarote, žiūrite 3D ir sužinote, kokių medžiagų reikia jiems pastatyti.
+
+Importuoja keturis formatus: .litematic, .schem, .schematic ir .nbt. Formatas atpažįstamas pagal failo turinį, o ne pagal plėtinį, todėl .nbt failas, kuris iš tikrųjų yra senas schematic, atsidaro lygiai taip pat. Kiekvienas schematic kartu su miniatiūra nukopijuojamas į vietinę biblioteką; originalus failas niekada neliečiamas.
+
+3D peržiūros priemonė leidžia sukioti modelį, apžiūrėti blokus po vieną ir pjaustyti jį sluoksniais, kad pamatytumėte vidų. Jei įdiegta „Minecraft Java Edition“, naudojamos jos tekstūros, nuskaitomos iš žaidimo jar failo; jei ne, kiekvienas blokas piešiamas vidutine spalva.
+
+Medžiagų sąrašas skaičiuojamas trimis režimais: tikslus kiekis, krūvomis ir šulkerių dėžėmis. Galite jį apriboti sritimi ar sluoksnių intervalu, pažymėti jau surinktus daiktus ir eksportuoti į CSV.
+
+Redagavimo režimas leidžia pakeisti vieną bloką arba visus tam tikro tipo blokus pakeisti panašiu bloku ar visa jo šeima. Kiekvienas pakeitimas įrašomas kaip .litematic ant bibliotekos kopijos ir išsaugoma 20 versijų istorija, todėl galite atšaukti, kartoti, atkurti ir eksportuoti.
+
+Sąsaja pasiekiama 37 kalbomis, įskaitant arabų ir hebrajų (iš dešinės į kairę). Pagal numatytuosius nustatymus ji seka „Windows“ kalbą. Blokų pavadinimai rodomi pasirinkta kalba, nuskaityti iš jūsų pačių „Minecraft“ diegimo; jei jų nėra, – angliškai.
+
+Privatumas: programa niekur nesiunčia duomenų, neturi paskyrų ir telemetrijos bei veikia be interneto. Ji skaito tik jūsų nurodytus failus, aplanką .minecraft (kad rastų įdiegtas versijas ir blokų pavadinimus jūsų kalba) ir „Minecraft“ jar failą (tekstūroms). Biblioteka saugoma duomenų aplanke, kurį „Windows“ skiria programai ir kuris pašalinamas ją pašalinus; ištrintas schematic patenka į „Windows“ šiukšlinę.
+
+Reikalavimai: „Windows 10“ (2004 ar naujesnė versija) arba „Windows 11“, 64 bitų (x64). Tekstūroms reikia įdiegtos „Minecraft Java Edition“; be jos programa naudoja vienspalvius blokus.
+
+Nėra oficialus „Minecraft“ produktas. „Mojang“ ar „Microsoft“ jo nepatvirtino ir nėra su jais susijęs. Nesusijęs su „Litematica“ ar jos autoriumi.","Schematic Lab er en skrivebordsapp for deg som lagrer Minecraft-bygg som schematics. Du åpner dem, ser på dem i 3D og finner ut hvilke materialer du trenger for å bygge dem.
+
+Den importerer fire formater: .litematic, .schem, .schematic og .nbt. Formatet gjenkjennes ut fra innholdet i filen, ikke filtypen, så en .nbt som egentlig er en gammel schematic, åpnes like godt. Hver schematic kopieres til et lokalt bibliotek med et miniatyrbilde; originalfilen din blir aldri rørt.
+
+I 3D-visningen kan du rotere modellen, undersøke blokker én og én og skjære gjennom den lag for lag for å se innsiden. Hvis du har Minecraft Java Edition installert, bruker den spillets teksturer, som leses fra spillets jar-fil; ellers tegnes hver blokk i gjennomsnittsfargen sin.
+
+Materiallisten beregnes i tre moduser: nøyaktig antall, i stabler og i shulkerbokser. Du kan begrense den til en region eller et område av lag, krysse av for det du allerede har samlet, og eksportere den til CSV.
+
+Redigeringsmodus lar deg endre én enkelt blokk, eller erstatte alle blokker av én type med en lignende blokk – eller med hele familien. Hver endring lagres som .litematic oppå kopien i biblioteket og beholder en historikk på 20 versjoner, slik at du kan angre, gjøre om, gjenopprette og eksportere.
+
+Grensesnittet finnes på 37 språk, blant annet arabisk og hebraisk (fra høyre til venstre). Som standard følger det Windows-språket. Blokknavnene vises på det valgte språket og leses fra din egen Minecraft-installasjon; mangler de, vises de på engelsk.
+
+Personvern: appen sender ingen data noe sted, har ingen kontoer og ingen telemetri og fungerer uten nettilkobling. Den leser bare filene du peker på, mappen .minecraft (for å finne de installerte versjonene og blokknavnene på ditt språk) og Minecraft-jar-filen (til teksturene). Biblioteket ligger i datamappen som Windows reserverer for appen, og som fjernes når du avinstallerer den, og når du sletter en schematic, havner den i papirkurven i Windows.
+
+Krav: Windows 10 (versjon 2004 eller nyere) eller Windows 11, 64-bit (x64). For teksturer kreves Minecraft Java Edition; uten den bruker appen ensfargede blokker.
+
+Ikke et offisielt Minecraft-produkt. Ikke godkjent av eller tilknyttet Mojang eller Microsoft. Ikke tilknyttet Litematica eller opphavspersonen.","O Schematic Lab é uma aplicação de secretária para quem guarda construções do Minecraft como schematics. Abre-os, vê-os em 3D e descobre os materiais de que precisa para os construir.
+
+Importa quatro formatos: .litematic, .schem, .schematic e .nbt. O formato é reconhecido pelo conteúdo do ficheiro e não pela extensão, pelo que um .nbt que na verdade é um schematic antigo abre da mesma forma. Cada schematic é copiado para uma biblioteca local com uma miniatura; o seu ficheiro original nunca é alterado.
+
+O visualizador 3D permite rodar o modelo, inspecionar os blocos um a um e cortá-lo por camadas para ver o interior. Se tiver o Minecraft Java Edition instalado, usa as suas texturas, lidas do jar do jogo; se não, cada bloco é desenhado com a sua cor média.
+
+A lista de materiais é calculada em três modos: contagem exata, em stacks e em shulkers. Pode limitá-la a uma região ou a um intervalo de camadas, assinalar o que já reuniu e exportá-la para CSV.
+
+O modo de edição permite alterar um único bloco ou substituir todos os blocos de um tipo por um semelhante, ou por toda a sua família. Cada alteração é guardada como .litematic sobre a cópia da biblioteca e mantém um histórico de 20 versões para anular, refazer, restaurar e exportar.
+
+A interface está disponível em 37 idiomas, incluindo árabe e hebraico (da direita para a esquerda). Por predefinição, segue o idioma do Windows. Os nomes dos blocos aparecem no idioma escolhido, lidos da sua própria instalação do Minecraft; se não existirem, em inglês.
+
+Privacidade: a aplicação não envia dados para lado nenhum, não tem contas nem telemetria e funciona sem ligação à internet. Apenas lê os ficheiros que indicar, a pasta .minecraft (para encontrar as versões instaladas e os nomes dos blocos no seu idioma) e o jar do Minecraft (para as texturas). A biblioteca fica guardada na pasta de dados que o Windows reserva para a aplicação, que é removida quando a desinstala; ao eliminar um schematic, o ficheiro vai para a Reciclagem do Windows.
+
+Requisitos: Windows 10 (versão 2004 ou posterior) ou Windows 11, 64 bits (x64). Para as texturas é necessário o Minecraft Java Edition instalado; sem ele, a aplicação usa cores lisas.
+
+Não é um produto oficial do Minecraft. Não é aprovado pela Mojang nem pela Microsoft, nem está associado a elas. Não está associado ao Litematica nem ao seu autor.","Schematic Lab este o aplicație desktop pentru cei care își păstrează construcțiile Minecraft sub formă de schematicuri. Le deschizi, le privești în 3D și afli ce materiale îți trebuie ca să le construiești.
+
+Importă patru formate: .litematic, .schem, .schematic și .nbt. Formatul se recunoaște după conținutul fișierului, nu după extensie, așa că un .nbt care este de fapt un schematic vechi se deschide la fel. Fiecare schematic este copiat într-o bibliotecă locală, împreună cu o miniatură; fișierul tău original nu este atins niciodată.
+
+Vizualizatorul 3D îți permite să rotești modelul, să inspectezi blocurile unul câte unul și să-l tai pe straturi ca să vezi în interior. Dacă ai Minecraft Java Edition instalat, folosește texturile acestuia, citite din jar-ul jocului; dacă nu, fiecare bloc este desenat în culoarea sa medie.
+
+Lista de materiale se calculează în trei moduri: număr exact, în stack-uri și în cutii de shulker. O poți limita la o regiune sau la un interval de straturi, poți bifa ce ai strâns deja și o poți exporta în CSV.
+
+Modul de editare îți permite să schimbi un singur bloc sau să înlocuiești toate blocurile de un anumit tip cu unul asemănător ori cu întreaga lui familie. Fiecare modificare se salvează ca .litematic peste copia din bibliotecă și păstrează un istoric de 20 de versiuni, ca să poți anula, reface, restaura și exporta.
+
+Interfața este disponibilă în 37 de limbi, inclusiv araba și ebraica (de la dreapta la stânga). Implicit urmează limba Windows. Numele blocurilor apar în limba aleasă, citite din propria ta instalare de Minecraft; dacă lipsesc, în engleză.
+
+Confidențialitate: aplicația nu trimite date nicăieri, nu are conturi și nici telemetrie și funcționează offline. Citește doar fișierele pe care i le indici, folderul .minecraft (ca să găsească versiunile instalate și numele blocurilor în limba ta) și jar-ul Minecraft (pentru texturi). Biblioteca este stocată în folderul de date pe care Windows îl rezervă aplicației și care este șters la dezinstalare; când ștergi un schematic, fișierul ajunge în Coșul de reciclare Windows.
+
+Cerințe: Windows 10 (versiunea 2004 sau mai nouă) sau Windows 11, pe 64 de biți (x64). Pentru texturi este necesar Minecraft Java Edition instalat; fără el, aplicația folosește culori uniforme.
+
+Nu este un produs oficial Minecraft. Neaprobat de Mojang sau Microsoft și fără legătură cu acestea. Fără legătură cu Litematica sau cu autorul ei.","Schematic Lab je desktop aplikacija za one koji svoje Minecraft građevine čuvaju kao schematice. Otvarate ih, gledate u 3D-u i saznajete koji su vam materijali potrebni da ih izgradite.
+
+Uvozi četiri formata: .litematic, .schem, .schematic i .nbt. Format se prepoznaje po sadržaju datoteke, a ne po nastavku, pa se i .nbt koji je zapravo stari schematic otvara podjednako dobro. Svaki schematic se kopira u lokalnu biblioteku sa minijaturom; vaša originalna datoteka se nikada ne dira.
+
+3D preglednik vam omogućava da rotirate model, pregledate blokove jedan po jedan i sečete ga po slojevima da biste videli unutrašnjost. Ako imate instaliran Minecraft Java Edition, koristi njegove teksture, koje čita iz jar datoteke igre; ako nemate, svaki blok se crta svojom prosečnom bojom.
+
+Spisak materijala se računa u tri režima: tačan broj, u stackovima i u shulker kutijama. Možete ga ograničiti na oblast ili raspon slojeva, označiti šta ste već prikupili i izvesti ga u CSV.
+
+Režim uređivanja vam omogućava da promenite jedan blok ili da sve blokove jedne vrste zamenite sličnim blokom ili celom njegovom porodicom. Svaka promena se čuva kao .litematic preko kopije u biblioteci i čuva istoriju od 20 verzija kako biste mogli da poništite, ponovite, vratite i izvezete.
+
+Interfejs je dostupan na 37 jezika, uključujući arapski i hebrejski (zdesna nalevo). Podrazumevano prati jezik sistema Windows. Nazivi blokova se prikazuju na izabranom jeziku, očitani iz vaše sopstvene instalacije Minecrafta; ako nedostaju, na engleskom.
+
+Privatnost: aplikacija nigde ne šalje podatke, nema naloge ni telemetriju i radi bez interneta. Čita samo datoteke na koje joj ukažete, fasciklu .minecraft (da pronađe instalirane verzije i nazive blokova na vašem jeziku) i jar datoteku Minecrafta (za teksture). Biblioteka se čuva u fascikli sa podacima koju Windows rezerviše za aplikaciju i koja se uklanja prilikom deinstalacije; kada obrišete schematic, datoteka završava u korpi za otpatke sistema Windows.
+
+Zahtevi: Windows 10 (verzija 2004 ili novija) ili Windows 11, 64-bitni (x64). Za teksture je potreban instaliran Minecraft Java Edition; bez njega aplikacija koristi jednobojne blokove.
+
+Nije zvaničan proizvod Minecrafta. Nije odobreno od strane Mojanga ni Microsofta niti je sa njima povezano. Nije povezano sa Litematicom ni sa njenim autorom.","Schematic Lab เป็นแอปบนเดสก์ท็อปสำหรับคนที่เก็บสิ่งก่อสร้างใน Minecraft เป็นไฟล์ schematic คุณเปิดดูแบบ 3D และรู้ว่าต้องใช้วัสดุอะไรบ้างในการสร้าง
+
+รองรับสี่รูปแบบ: .litematic, .schem, .schematic และ .nbt โดยตรวจจากเนื้อหาของไฟล์ ไม่ใช่จากนามสกุล ดังนั้นไฟล์ .nbt ที่จริงแล้วเป็น schematic รุ่นเก่าก็เปิดได้เช่นกัน แต่ละ schematic จะถูกคัดลอกไปยังคลังในเครื่องพร้อมภาพขนาดย่อ ไฟล์ต้นฉบับของคุณจะไม่ถูกแตะต้อง
+
+ตัวดู 3D ให้คุณหมุนโมเดล ตรวจดูบล็อกทีละบล็อก และตัดเป็นชั้นเพื่อดูภายใน หากติดตั้ง Minecraft Java Edition ไว้ จะใช้เท็กซ์เจอร์ของเกมที่อ่านจากไฟล์ jar ของเกม หากไม่มี แต่ละบล็อกจะแสดงด้วยสีเฉลี่ย
+
+รายการวัสดุคำนวณได้สามโหมด: จำนวนที่แน่นอน เป็นสแต็ก และเป็นกล่องชัลเกอร์ คุณจำกัดให้เฉพาะบางพื้นที่หรือช่วงของชั้นได้ ติ๊กสิ่งที่รวบรวมไว้แล้ว และส่งออกเป็น CSV
+
+โหมดแก้ไขช่วยให้คุณเปลี่ยนบล็อกเดี่ยว หรือแทนที่บล็อกทุกอันของชนิดหนึ่งด้วยบล็อกที่คล้ายกัน หรือด้วยบล็อกทั้งตระกูล ทุกการเปลี่ยนแปลงจะถูกบันทึกเป็น .litematic ทับสำเนาในคลัง และเก็บประวัติ 20 เวอร์ชันไว้ เพื่อให้เลิกทำ ทำซ้ำ กู้คืน และส่งออกได้
+
+อินเทอร์เฟซมีให้ใช้ใน 37 ภาษา รวมถึงภาษาอาหรับและภาษาฮีบรู (จากขวาไปซ้าย) โดยค่าเริ่มต้นจะใช้ภาษาของ Windows ชื่อบล็อกจะแสดงเป็นภาษาที่เลือก อ่านจากการติดตั้ง Minecraft ของคุณเอง หากไม่มีจะแสดงเป็นภาษาอังกฤษ
+
+ความเป็นส่วนตัว: แอปไม่ส่งข้อมูลไปที่ใด ไม่มีบัญชี ไม่มีการเก็บข้อมูลการใช้งาน และใช้งานได้แบบออฟไลน์ แอปอ่านเฉพาะไฟล์ที่คุณชี้ให้ โฟลเดอร์ .minecraft (เพื่อหาเวอร์ชันที่ติดตั้งและชื่อบล็อกในภาษาของคุณ) และไฟล์ jar ของ Minecraft (สำหรับเท็กซ์เจอร์) คลังถูกเก็บไว้ในโฟลเดอร์ข้อมูลที่ Windows จัดสรรให้แอป ซึ่งจะถูกลบเมื่อถอนการติดตั้ง และเมื่อลบ schematic ไฟล์จะไปอยู่ในถังขยะของ Windows
+
+ความต้องการของระบบ: Windows 10 (เวอร์ชัน 2004 ขึ้นไป) หรือ Windows 11 แบบ 64 บิต (x64) เท็กซ์เจอร์ต้องติดตั้ง Minecraft Java Edition ไว้ หากไม่มี แอปจะใช้สีล้วน
+
+ไม่ใช่ผลิตภัณฑ์อย่างเป็นทางการของ Minecraft ไม่ได้รับการรับรองจาก Mojang หรือ Microsoft และไม่เกี่ยวข้องกับทั้งสองบริษัท ไม่เกี่ยวข้องกับ Litematica หรือผู้พัฒนา","Schematic Lab là ứng dụng máy tính dành cho những ai lưu các công trình Minecraft dưới dạng schematic. Bạn mở chúng, xem bằng 3D và biết cần những vật liệu nào để xây.
+
+Ứng dụng nhập bốn định dạng: .litematic, .schem, .schematic và .nbt. Định dạng được nhận biết từ nội dung tệp chứ không dựa vào phần mở rộng, nên một tệp .nbt thực chất là schematic cũ vẫn mở bình thường. Mỗi schematic được sao chép vào thư viện cục bộ kèm ảnh thu nhỏ; tệp gốc của bạn không bao giờ bị động đến.
+
+Trình xem 3D cho phép xoay mô hình, kiểm tra từng khối và cắt theo lớp để nhìn vào bên trong. Nếu bạn đã cài Minecraft Java Edition, ứng dụng dùng texture của trò chơi, đọc từ tệp jar; nếu không, mỗi khối được vẽ bằng màu trung bình.
+
+Danh sách vật liệu được tính theo ba chế độ: số lượng chính xác, theo chồng (stack) và theo hộp shulker. Bạn có thể giới hạn trong một vùng hoặc một khoảng lớp, đánh dấu những gì đã gom đủ và xuất ra CSV.
+
+Chế độ chỉnh sửa cho phép đổi một khối riêng lẻ, hoặc thay mọi khối cùng loại bằng một khối tương tự, hay bằng cả họ khối đó. Mỗi thay đổi được lưu dưới dạng .litematic đè lên bản sao trong thư viện và giữ lịch sử 20 phiên bản để hoàn tác, làm lại, khôi phục và xuất.
+
+Giao diện có 37 ngôn ngữ, gồm cả tiếng Ả Rập và tiếng Do Thái (từ phải sang trái). Mặc định theo ngôn ngữ của Windows. Tên khối hiển thị bằng ngôn ngữ đã chọn, đọc từ bản cài Minecraft của chính bạn; nếu không có thì dùng tiếng Anh.
+
+Quyền riêng tư: ứng dụng không gửi dữ liệu đi đâu, không có tài khoản, không có telemetry và hoạt động ngoại tuyến. Nó chỉ đọc các tệp bạn chỉ định, thư mục .minecraft (để tìm các phiên bản đã cài và tên khối bằng ngôn ngữ của bạn) và tệp jar của Minecraft (để lấy texture). Thư viện nằm trong thư mục dữ liệu mà Windows dành riêng cho ứng dụng và sẽ bị xóa khi gỡ cài đặt; khi xóa một schematic, tệp được chuyển vào Thùng rác của Windows.
+
+Yêu cầu: Windows 10 (phiên bản 2004 trở lên) hoặc Windows 11, 64 bit (x64). Để có texture cần cài Minecraft Java Edition; nếu không, ứng dụng dùng màu đơn sắc.
+
+Không phải sản phẩm chính thức của Minecraft. Không được Mojang hay Microsoft phê duyệt và không liên kết với họ. Không liên kết với Litematica hoặc tác giả của nó.","Schematic Lab är en skrivbordsapp för dig som sparar Minecraft-byggen som schematics. Du öppnar dem, tittar på dem i 3D och tar reda på vilka material du behöver för att bygga dem.
+
+Den importerar fyra format: .litematic, .schem, .schematic och .nbt. Formatet känns igen på filens innehåll, inte på filändelsen, så en .nbt som egentligen är en gammal schematic öppnas precis lika bra. Varje schematic kopieras till ett lokalt bibliotek med en miniatyrbild; din originalfil rörs aldrig.
+
+I 3D-visaren kan du rotera modellen, granska block ett i taget och skära igenom den lager för lager för att se insidan. Om du har Minecraft Java Edition installerat används spelets texturer, som läses från spelets jar-fil; annars ritas varje block i sin genomsnittsfärg.
+
+Materiallistan räknas ut i tre lägen: exakt antal, i staplar och i shulkerlådor. Du kan begränsa den till en region eller ett intervall av lager, bocka av det du redan har samlat ihop och exportera den till CSV.
+
+Med redigeringsläget kan du ändra ett enskilt block, eller ersätta alla block av en typ med ett liknande – eller med hela dess familj. Varje ändring sparas som .litematic ovanpå kopian i biblioteket och sparar en historik på 20 versioner, så att du kan ångra, göra om, återställa och exportera.
+
+Gränssnittet finns på 37 språk, bland annat arabiska och hebreiska (från höger till vänster). Som standard följer det Windows-språket. Blocknamnen visas på det valda språket och läses från din egen Minecraft-installation; saknas de visas de på engelska.
+
+Integritet: appen skickar inga data någonstans, har inga konton och ingen telemetri och fungerar offline. Den läser bara filerna du pekar ut, mappen .minecraft (för att hitta de installerade versionerna och blocknamnen på ditt språk) och Minecraft-jar-filen (för texturerna). Biblioteket sparas i den datamapp som Windows reserverar för appen och som tas bort när du avinstallerar den, och när du tar bort en schematic hamnar den i Windows papperskorg.
+
+Krav: Windows 10 (version 2004 eller senare) eller Windows 11, 64-bitars (x64). För texturer krävs Minecraft Java Edition; utan det arbetar appen med enfärgade block.
+
+Ingen officiell Minecraft-produkt. Inte godkänd av eller associerad med Mojang eller Microsoft. Inte knuten till Litematica eller dess upphovsman."
+ReleaseNotes,3,Texto,,"Schematic Lab ya habla 37 idiomas, incluidos el árabe y el hebreo con la interfaz de derecha a izquierda. Sigue automáticamente el idioma de Windows y los nombres de los bloques también aparecen en tu idioma.","Schematic Lab now speaks 37 languages, including Arabic and Hebrew with a right-to-left layout. It follows your Windows language automatically, and block names also appear in your language.","Schematic Lab spricht jetzt 37 Sprachen, darunter Arabisch und Hebräisch mit einem Layout von rechts nach links. Die App folgt automatisch deiner Windows-Sprache, und auch die Blocknamen erscheinen in deiner Sprache.",Schematic Lab 现已支持 37 种语言，包括采用从右到左布局的阿拉伯语和希伯来语。它会自动跟随 Windows 语言，方块名称也会以你的语言显示。,Schematic Lab이 이제 37개 언어를 지원합니다. 오른쪽에서 왼쪽으로 표시되는 아랍어와 히브리어도 포함됩니다. Windows 언어를 자동으로 따르며 블록 이름도 사용자의 언어로 표시됩니다.,"Schematic Lab parle désormais 37 langues, dont l’arabe et l’hébreu avec une interface de droite à gauche. Il suit automatiquement la langue de Windows, et les noms des blocs s’affichent aussi dans votre langue.","Schematic Lab ora parla 37 lingue, tra cui arabo ed ebraico con un'interfaccia da destra a sinistra. Segue automaticamente la lingua di Windows e anche i nomi dei blocchi appaiono nella tua lingua.",Schematic Lab が 37 言語に対応しました。右から左へのレイアウトのアラビア語とヘブライ語も含まれます。Windows の言語に自動で従い、ブロック名もお使いの言語で表示されます。,"Schematic Lab spreekt nu 37 talen, waaronder Arabisch en Hebreeuws met een indeling van rechts naar links. De app volgt automatisch de taal van Windows en ook de blokkennamen verschijnen in je eigen taal.","Schematic Lab mówi teraz w 37 językach, w tym po arabsku i hebrajsku, z układem od prawej do lewej. Aplikacja automatycznie używa języka Windows, a nazwy bloków również pojawiają się w Twoim języku.","O Schematic Lab agora fala 37 idiomas, incluindo árabe e hebraico com layout da direita para a esquerda. Ele segue automaticamente o idioma do Windows, e os nomes dos blocos também aparecem no seu idioma.","Schematic Lab теперь поддерживает 37 языков, включая арабский и иврит с расположением интерфейса справа налево. Приложение автоматически использует язык Windows, а названия блоков тоже отображаются на вашем языке.",Schematic Lab artık 37 dil konuşuyor; sağdan sola düzenle Arapça ve İbranice de bunların arasında. Windows dilini otomatik olarak izler ve blok adları da kendi dilinde görünür.,"Schematic Lab тепер підтримує 37 мов, зокрема арабську та іврит з розташуванням інтерфейсу справа наліво. Застосунок автоматично використовує мову Windows, а назви блоків також відображаються вашою мовою.",يتحدث Schematic Lab الآن 37 لغة، منها العربية والعبرية بتخطيط من اليمين إلى اليسار. يتبع لغة Windows تلقائيًا، وتظهر أسماء الكتل أيضًا بلغتك.,"Schematic Lab вече говори 37 езика, включително арабски и иврит с оформление отдясно наляво. Следва автоматично езика на Windows, а имената на блоковете също се показват на вашия език.","Schematic Lab nyní mluví 37 jazyky, včetně arabštiny a hebrejštiny s rozložením zprava doleva. Automaticky se řídí jazykem Windows a názvy bloků se zobrazují také ve vašem jazyce.",Schematic Lab 現在支援 37 種語言，包括採用從右到左版面配置的阿拉伯語和希伯來語。它會自動跟隨你的 Windows 語言，方塊名稱也會以你的語言顯示。,"Schematic Lab sada govori 37 jezika, uključujući arapski i hebrejski s rasporedom zdesna nalijevo. Automatski prati jezik sustava Windows, a nazivi blokova prikazuju se i na vašem jeziku.","Schematic Lab taler nu 37 sprog, blandt andet arabisk og hebraisk med layout fra højre mod venstre. Den følger automatisk dit Windows-sprog, og blokkenes navne vises også på dit sprog.","Schematic Lab teraz hovorí 37 jazykmi, vrátane arabčiny a hebrejčiny s rozložením sprava doľava. Automaticky sa riadi jazykom Windowsu a názvy blokov sa zobrazujú aj vo vašom jazyku.","Schematic Lab zdaj govori 37 jezikov, med njimi arabščino in hebrejščino z razporeditvijo z desne proti levi. Samodejno sledi jeziku sistema Windows, imena blokov pa so prikazana tudi v vašem jeziku.","Schematic Lab kõneleb nüüd 37 keelt, sealhulgas araabia ja heebrea keelt paremalt vasakule paigutusega. See järgib automaatselt sinu Windowsi keelt ning plokkide nimed kuvatakse samuti sinu keeles.","Schematic Lab puhuu nyt 37 kieltä, mukaan lukien arabia ja heprea oikealta vasemmalle -asettelulla. Se seuraa automaattisesti Windowsin kieltä, ja lohkojen nimet näkyvät myös omalla kielelläsi.","Το Schematic Lab μιλά πλέον 37 γλώσσες, μεταξύ των οποίων αραβικά και εβραϊκά με διάταξη από δεξιά προς τα αριστερά. Ακολουθεί αυτόματα τη γλώσσα των Windows και τα ονόματα των μπλοκ εμφανίζονται επίσης στη γλώσσα σας.","Schematic Lab מדברת עכשיו ב־37 שפות, כולל ערבית ועברית עם פריסה מימין לשמאל. היא עוקבת אוטומטית אחרי שפת Windows שלך, ושמות הבלוקים מופיעים גם הם בשפתך.","A Schematic Lab mostantól 37 nyelven beszél, köztük arabul és héberül jobbról balra irányú elrendezéssel. Automatikusan követi a Windows nyelvét, és a blokkok nevei is a te nyelveden jelennek meg.","Schematic Lab kini berbicara dalam 37 bahasa, termasuk Arab dan Ibrani dengan tata letak kanan ke kiri. Aplikasi otomatis mengikuti bahasa Windows Anda, dan nama blok juga muncul dalam bahasa Anda.","Schematic Lab tagad runā 37 valodās, tostarp arābu un ivritā ar izkārtojumu no labās uz kreiso pusi. Tā automātiski seko jūsu Windows valodai, un bloku nosaukumi arī tiek rādīti jūsu valodā.","„Schematic Lab“ dabar kalba 37 kalbomis, įskaitant arabų ir hebrajų su išdėstymu iš dešinės į kairę. Ji automatiškai seka jūsų „Windows“ kalbą, o blokų pavadinimai taip pat rodomi jūsų kalba.","Schematic Lab snakker nå 37 språk, blant annet arabisk og hebraisk med oppsett fra høyre til venstre. Appen følger automatisk Windows-språket ditt, og blokknavnene vises også på ditt språk.","O Schematic Lab fala agora 37 idiomas, incluindo árabe e hebraico com disposição da direita para a esquerda. Segue automaticamente o idioma do Windows e os nomes dos blocos também aparecem no seu idioma.","Schematic Lab vorbește acum 37 de limbi, inclusiv araba și ebraica, cu aspect de la dreapta la stânga. Urmează automat limba Windows, iar numele blocurilor apar și ele în limba ta.","Schematic Lab sada govori 37 jezika, uključujući arapski i hebrejski sa rasporedom zdesna nalevo. Automatski prati jezik sistema Windows, a nazivi blokova se prikazuju i na vašem jeziku.",ตอนนี้ Schematic Lab รองรับ 37 ภาษา รวมถึงภาษาอาหรับและภาษาฮีบรูที่จัดเลย์เอาต์จากขวาไปซ้าย แอปจะใช้ภาษาของ Windows โดยอัตโนมัติ และชื่อบล็อกก็แสดงเป็นภาษาของคุณด้วย,"Schematic Lab giờ đã có 37 ngôn ngữ, gồm cả tiếng Ả Rập và tiếng Do Thái với bố cục từ phải sang trái. Ứng dụng tự động theo ngôn ngữ Windows của bạn, và tên khối cũng hiển thị bằng ngôn ngữ của bạn.","Schematic Lab talar nu 37 språk, bland annat arabiska och hebreiska med layout från höger till vänster. Appen följer automatiskt ditt Windows-språk, och blocknamnen visas också på ditt språk."
+Title,4,Texto,,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab,Schematic Lab
+ShortTitle,5,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SortTitle,6,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+VoiceTitle,7,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+ShortDescription,8,Texto,,"Visor 3D y editor de schematics de Minecraft para Windows. Importa .litematic, .schem, .schematic y .nbt, los guarda en una biblioteca local, los muestra en 3D y calcula los materiales que hacen falta para construirlos. Funciona sin conexión.","3D viewer and editor for Minecraft schematics on Windows. It imports .litematic, .schem, .schematic and .nbt files, keeps them in a local library, shows them in 3D and works out the materials needed to build them. Works offline.","3D-Viewer und Editor für Minecraft-Schematics unter Windows. Importiert .litematic-, .schem-, .schematic- und .nbt-Dateien, verwaltet sie in einer lokalen Bibliothek, zeigt sie in 3D und berechnet die Materialien, die du zum Bauen brauchst. Funktioniert offline.",适用于 Windows 的 Minecraft 投影文件（schematic）3D 查看器与编辑器。可导入 .litematic、.schem、.schematic 和 .nbt 文件，在本地库中管理，以 3D 方式查看，并计算建造所需的材料。可离线使用。,"Windows용 마인크래프트 schematic 3D 뷰어 및 편집기. .litematic, .schem, .schematic, .nbt 파일을 가져와 로컬 라이브러리에서 관리하고, 3D로 보여 주며, 건축에 필요한 재료를 계산합니다. 오프라인으로 작동합니다.","Visionneuse 3D et éditeur de schematics Minecraft pour Windows. Importe les fichiers .litematic, .schem, .schematic et .nbt, les range dans une bibliothèque locale, les affiche en 3D et calcule les matériaux nécessaires pour les construire. Fonctionne hors ligne.","Visualizzatore 3D ed editor di schematic di Minecraft per Windows. Importa file .litematic, .schem, .schematic e .nbt, li gestisce in una libreria locale, li mostra in 3D e calcola i materiali necessari per costruirli. Funziona offline.",Windows 用の Minecraft スキマティック 3D ビューアー兼エディター。.litematic、.schem、.schematic、.nbt ファイルを読み込み、ローカルライブラリで管理し、3D で表示して、建築に必要な材料を計算します。オフラインで動作します。,"3D-viewer en editor voor Minecraft-schematics op Windows. Importeert .litematic-, .schem-, .schematic- en .nbt-bestanden, beheert ze in een lokale bibliotheek, toont ze in 3D en berekent de materialen die je nodig hebt om te bouwen. Werkt offline.","Przeglądarka 3D i edytor schematów Minecrafta dla Windows. Importuje pliki .litematic, .schem, .schematic i .nbt, zarządza nimi w lokalnej bibliotece, pokazuje je w 3D i oblicza materiały potrzebne do budowy. Działa offline.","Visualizador 3D e editor de schematics do Minecraft para Windows. Importa arquivos .litematic, .schem, .schematic e .nbt, guarda tudo em uma biblioteca local, mostra em 3D e calcula os materiais necessários para construir. Funciona offline.","3D-просмотрщик и редактор схематик Minecraft для Windows. Импортирует файлы .litematic, .schem, .schematic и .nbt, хранит их в локальной библиотеке, показывает в 3D и считает, сколько материалов нужно для постройки. Работает без интернета.","Windows için Minecraft schematic 3D görüntüleyici ve düzenleyici. .litematic, .schem, .schematic ve .nbt dosyalarını içe aktarır, yerel bir kitaplıkta yönetir, 3D olarak gösterir ve inşa etmek için gereken malzemeleri hesaplar. Çevrimdışı çalışır.","3D-переглядач і редактор схем Minecraft для Windows. Імпортує файли .litematic, .schem, .schematic і .nbt, керує ними в локальній бібліотеці, показує їх у 3D і розраховує матеріали для будівництва. Працює офлайн.",عارض ثلاثي الأبعاد ومحرر لمخططات Minecraft على نظام Windows. يستورد ملفات .litematic و.schem و.schematic و.nbt، ويحفظها في مكتبة محلية، ويعرضها بثلاثة أبعاد، ويحسب المواد اللازمة لبنائها. يعمل دون اتصال بالإنترنت.,"3D преглед и редактор на schematic файлове за Minecraft под Windows. Импортира файлове .litematic, .schem, .schematic и .nbt, пази ги в локална библиотека, показва ги в 3D и изчислява материалите, нужни за построяването им. Работи без интернет.","3D prohlížeč a editor schematicí pro Minecraft ve Windows. Importuje soubory .litematic, .schem, .schematic a .nbt, uchovává je v místní knihovně, zobrazuje je ve 3D a vypočítá materiály potřebné k jejich postavení. Funguje offline.",適用於 Windows 的 Minecraft schematic 3D 檢視器與編輯器。可匯入 .litematic、.schem、.schematic 和 .nbt 檔案，存放在本機資料庫中，以 3D 顯示，並計算建造所需的材料。可離線使用。,"3D preglednik i uređivač Minecraft schematica za Windows. Uvozi datoteke .litematic, .schem, .schematic i .nbt, sprema ih u lokalnu biblioteku, prikazuje ih u 3D-u i izračunava materijale potrebne za njihovu izgradnju. Radi bez interneta.","3D-fremviser og editor til Minecraft-schematics på Windows. Den importerer .litematic-, .schem-, .schematic- og .nbt-filer, gemmer dem i et lokalt bibliotek, viser dem i 3D og beregner de materialer, der skal bruges for at bygge dem. Virker offline.","3D prehliadač a editor schematicov pre Minecraft vo Windowse. Importuje súbory .litematic, .schem, .schematic a .nbt, uchováva ich v miestnej knižnici, zobrazuje ich v 3D a vypočíta materiály potrebné na ich postavenie. Funguje offline.","3D-pregledovalnik in urejevalnik schematicov za Minecraft v sistemu Windows. Uvozi datoteke .litematic, .schem, .schematic in .nbt, jih hrani v lokalni knjižnici, jih prikaže v 3D in izračuna materiale, potrebne za gradnjo. Deluje brez povezave.","Minecrafti schematicute 3D-vaataja ja redaktor Windowsile. Impordib .litematic-, .schem-, .schematic- ja .nbt-faile, hoiab neid kohalikus teegis, näitab neid 3D-s ja arvutab välja nende ehitamiseks vajalikud materjalid. Töötab ilma internetita.","3D-katselin ja muokkain Minecraft-schematicseille Windowsissa. Se tuo .litematic-, .schem-, .schematic- ja .nbt-tiedostoja, säilyttää ne paikallisessa kirjastossa, näyttää ne 3D:nä ja laskee rakentamiseen tarvittavat materiaalit. Toimii ilman verkkoyhteyttä.","Πρόγραμμα προβολής 3D και επεξεργασίας για schematics του Minecraft στα Windows. Εισάγει αρχεία .litematic, .schem, .schematic και .nbt, τα κρατά σε τοπική βιβλιοθήκη, τα εμφανίζει σε 3D και υπολογίζει τα υλικά που χρειάζονται για να τα χτίσετε. Λειτουργεί χωρίς σύνδεση.","מציג ועורך תלת־ממדי לסכמטיקות של Minecraft ב־Windows. מייבא קובצי ‎.litematic, ‎.schem, ‎.schematic ו־‎.nbt, שומר אותם בספרייה מקומית, מציג אותם בתלת־ממד ומחשב את החומרים הדרושים לבנייתם. עובד ללא חיבור לאינטרנט.","3D-nézegető és szerkesztő Minecraft-schematicokhoz Windowson. Importálja a .litematic, .schem, .schematic és .nbt fájlokat, helyi könyvtárban tárolja őket, 3D-ben megjeleníti, és kiszámolja az építésükhöz szükséges anyagokat. Internet nélkül is működik.","Penampil 3D dan editor schematic Minecraft untuk Windows. Mengimpor berkas .litematic, .schem, .schematic, dan .nbt, menyimpannya di pustaka lokal, menampilkannya dalam 3D, dan menghitung material yang dibutuhkan untuk membangunnya. Berfungsi tanpa internet.","3D skatītājs un redaktors Minecraft schematic failiem sistēmā Windows. Importē .litematic, .schem, .schematic un .nbt failus, glabā tos vietējā bibliotēkā, rāda 3D un aprēķina to uzbūvēšanai nepieciešamos materiālus. Darbojas bez interneta.","3D peržiūros ir redagavimo programa „Minecraft“ schematic failams sistemoje „Windows“. Importuoja .litematic, .schem, .schematic ir .nbt failus, saugo juos vietinėje bibliotekoje, rodo 3D ir apskaičiuoja statybai reikalingas medžiagas. Veikia be interneto.","3D-visning og redigering av Minecraft-schematics på Windows. Den importerer .litematic-, .schem-, .schematic- og .nbt-filer, lagrer dem i et lokalt bibliotek, viser dem i 3D og regner ut materialene som trengs for å bygge dem. Fungerer uten nettilkobling.","Visualizador 3D e editor de schematics do Minecraft para Windows. Importa ficheiros .litematic, .schem, .schematic e .nbt, guarda-os numa biblioteca local, mostra-os em 3D e calcula os materiais necessários para os construir. Funciona sem ligação à internet.","Vizualizator 3D și editor pentru schematicurile Minecraft pe Windows. Importă fișiere .litematic, .schem, .schematic și .nbt, le păstrează într-o bibliotecă locală, le afișează în 3D și calculează materialele necesare pentru a le construi. Funcționează offline.","3D preglednik i uređivač Minecraft schematica za Windows. Uvozi datoteke .litematic, .schem, .schematic i .nbt, čuva ih u lokalnoj biblioteci, prikazuje ih u 3D-u i izračunava materijale potrebne za njihovu izgradnju. Radi bez interneta.","โปรแกรมดูและแก้ไข schematic ของ Minecraft แบบ 3D บน Windows นำเข้าไฟล์ .litematic, .schem, .schematic และ .nbt เก็บไว้ในคลังในเครื่อง แสดงผลเป็น 3D และคำนวณวัสดุที่ต้องใช้สร้าง ใช้งานได้โดยไม่ต้องออนไลน์","Trình xem 3D và trình chỉnh sửa schematic Minecraft trên Windows. Ứng dụng nhập tệp .litematic, .schem, .schematic và .nbt, lưu chúng trong thư viện cục bộ, hiển thị bằng 3D và tính ra vật liệu cần để xây. Hoạt động ngoại tuyến.","3D-visare och redigerare för Minecraft-schematics i Windows. Den importerar filer i formaten .litematic, .schem, .schematic och .nbt, sparar dem i ett lokalt bibliotek, visar dem i 3D och räknar ut vilka material som behövs för att bygga dem. Fungerar offline."
+DevStudio,9,Texto,,Ángel Serrano Domínguez,,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez,Ángel Serrano Domínguez
+CopyrightTrademarkInformation,12,Texto,,© 2026 Ángel Serrano Domínguez. Todos los derechos reservados.,© 2026 Ángel Serrano Domínguez. All rights reserved.,© 2026 Ángel Serrano Domínguez. Alle Rechte vorbehalten.,© 2026 Ángel Serrano Domínguez。保留所有权利。,© 2026 Ángel Serrano Domínguez. 모든 권리 보유.,© 2026 Ángel Serrano Domínguez. Tous droits réservés.,© 2026 Ángel Serrano Domínguez. Tutti i diritti riservati.,© 2026 Ángel Serrano Domínguez. All rights reserved.,© 2026 Ángel Serrano Domínguez. Alle rechten voorbehouden.,© 2026 Ángel Serrano Domínguez. Wszelkie prawa zastrzeżone.,© 2026 Ángel Serrano Domínguez. Todos os direitos reservados.,© 2026 Ángel Serrano Domínguez. Все права защищены.,© 2026 Ángel Serrano Domínguez. Tüm hakları saklıdır.,© 2026 Ángel Serrano Domínguez. Усі права захищено.,© 2026 Ángel Serrano Domínguez. جميع الحقوق محفوظة.,© 2026 Ángel Serrano Domínguez. Всички права запазени.,© 2026 Ángel Serrano Domínguez. Všechna práva vyhrazena.,© 2026 Ángel Serrano Domínguez. 保留一切權利。,© 2026 Ángel Serrano Domínguez. Sva prava pridržana.,© 2026 Ángel Serrano Domínguez. Alle rettigheder forbeholdes.,© 2026 Ángel Serrano Domínguez. Všetky práva vyhradené.,© 2026 Ángel Serrano Domínguez. Vse pravice pridržane.,© 2026 Ángel Serrano Domínguez. Kõik õigused kaitstud.,© 2026 Ángel Serrano Domínguez. Kaikki oikeudet pidätetään.,© 2026 Ángel Serrano Domínguez. Με την επιφύλαξη παντός δικαιώματος.,© 2026 Ángel Serrano Domínguez. כל הזכויות שמורות.,© 2026 Ángel Serrano Domínguez. Minden jog fenntartva.,© 2026 Ángel Serrano Domínguez. Semua hak dilindungi.,© 2026 Ángel Serrano Domínguez. Visas tiesības aizsargātas.,© 2026 Ángel Serrano Domínguez. Visos teisės saugomos.,© 2026 Ángel Serrano Domínguez. Med enerett.,© 2026 Ángel Serrano Domínguez. Todos os direitos reservados.,© 2026 Ángel Serrano Domínguez. Toate drepturile rezervate.,© 2026 Ángel Serrano Domínguez. Sva prava zadržana.,© 2026 Ángel Serrano Domínguez. สงวนลิขสิทธิ์,© 2026 Ángel Serrano Domínguez. Bảo lưu mọi quyền.,© 2026 Ángel Serrano Domínguez. Alla rättigheter förbehållna.
+AdditionalLicenseTerms,13,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot1,100,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700028395143/listingassets/3023773796242361941,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700028396156/listingassets/3013764673247165690,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936370/listingassets/3031937083433801790,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936372/listingassets/3011190285520451683,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936398/listingassets/3030712344560829684,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936396/listingassets/3004625480548796104,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936394/listingassets/3023842321113053520,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936392/listingassets/3068399958236346404,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936390/listingassets/3059607712561617406,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936388/listingassets/3039506254200057160,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936386/listingassets/3045114528133732480,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936375/listingassets/3016968968176173093,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936377/listingassets/3016741325125539875,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936379/listingassets/3057142728888910245,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980229/listingassets/3071738196488564549,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980201/listingassets/3053323927457074811,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980203/listingassets/3032973976613376826,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980205/listingassets/3070993318673116026,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980207/listingassets/3050869082050386755,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980209/listingassets/3051993430089016953,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980211/listingassets/3002180863513479121,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980213/listingassets/3031746812559852711,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980227/listingassets/3039622000640708892,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980225/listingassets/3065792104200300745,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980215/listingassets/3065158140114881951,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980223/listingassets/3015685735040782625,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980217/listingassets/3021208432285766838,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980219/listingassets/3066121184269652432,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980221/listingassets/3005382744728933031,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980259/listingassets/3061007477733045725,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980257/listingassets/3004981790130432475,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980231/listingassets/3013227965528729619,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980232/listingassets/3061180865458800961,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980234/listingassets/3049240296387235126,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980238/listingassets/3001427450994936868,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980240/listingassets/3031830970125121664,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030981740/listingassets/3008070141527587797
+DesktopScreenshot2,101,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700028395143/listingassets/3011879630129354993,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700028396156/listingassets/3006097617213310947,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936370/listingassets/3003834874876350233,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936372/listingassets/3016954034911436780,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936398/listingassets/3030070504735913509,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936396/listingassets/3031553503014327062,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936394/listingassets/3005894369273661395,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936392/listingassets/3013031700058544486,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936390/listingassets/3071324514092404741,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936388/listingassets/3006296465660115726,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936386/listingassets/3031687933742180623,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936375/listingassets/3021007462193887697,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936377/listingassets/3059857973442414795,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936379/listingassets/3062473103687548380,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980229/listingassets/3022768577035680490,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980201/listingassets/3013284327334975010,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980203/listingassets/3008700314035692988,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980205/listingassets/3058537247955096623,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980207/listingassets/3061826051571076453,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980209/listingassets/3006268873274358275,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980211/listingassets/3055102256045555632,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980213/listingassets/3009036008265832665,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980227/listingassets/3047191160736806153,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980225/listingassets/3006486340237428496,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980215/listingassets/3006963551555547925,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980223/listingassets/3059241229155673565,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980217/listingassets/3055634859641930887,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980219/listingassets/3000674262305284321,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980221/listingassets/3071818543996931010,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980259/listingassets/3063817961792074781,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980257/listingassets/3046422961223500661,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980231/listingassets/3047435896144450909,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980232/listingassets/3063933429644516555,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980234/listingassets/3042786773665739830,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980238/listingassets/3040682830601334910,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980240/listingassets/3014988492467699359,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030981740/listingassets/3036978568929013592
+DesktopScreenshot3,102,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700028395143/listingassets/3022165721995529763,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700028396156/listingassets/3031258964850526193,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936370/listingassets/3058126094441219175,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936372/listingassets/3004851602465772263,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936398/listingassets/3062863880478379286,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936396/listingassets/3060574150885121369,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936394/listingassets/3055904516222339034,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936392/listingassets/3039002505479964749,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936390/listingassets/3009158441739415793,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936388/listingassets/3009494231411577526,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936386/listingassets/3053082961470220773,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936375/listingassets/3046032606212783570,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936377/listingassets/3029440357456025851,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936379/listingassets/3071478084827035649,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980229/listingassets/3015479464190633114,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980201/listingassets/3011830032362317369,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980203/listingassets/3063477462577375386,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980205/listingassets/3040839194130211983,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980207/listingassets/3025553624965649015,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980209/listingassets/3047389055396516193,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980211/listingassets/3012673649022848838,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980213/listingassets/3029690559045488179,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980227/listingassets/3010843402951529663,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980225/listingassets/3061721347496082734,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980215/listingassets/3064237376242901748,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980223/listingassets/3055370477673538762,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980217/listingassets/3046729299468311670,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980219/listingassets/3061852329443483298,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980221/listingassets/3024757193186043036,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980259/listingassets/3041650247482040675,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980257/listingassets/3039995905186498862,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980231/listingassets/3016007342278962683,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980232/listingassets/3012454485797705534,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980234/listingassets/3018544824187758455,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980238/listingassets/3057629999743340386,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980240/listingassets/3013629646728295045,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030981740/listingassets/3035462848523509640
+DesktopScreenshot4,103,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700028395143/listingassets/3035431351334276998,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700028396156/listingassets/3026979364140539755,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936370/listingassets/3048427804226818223,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936372/listingassets/3004376629822128427,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936398/listingassets/3017623524827729407,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936396/listingassets/3039566918797405109,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936394/listingassets/3071968173652191283,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936392/listingassets/3025464183485547260,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936390/listingassets/3063834005353716853,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936388/listingassets/3013204601550059613,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936386/listingassets/3023567062195964307,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936375/listingassets/3023737134614072645,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936377/listingassets/3063524074814873361,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936379/listingassets/3007375156599824298,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980229/listingassets/3069480278743631544,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980201/listingassets/3051986680017776841,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980203/listingassets/3062787301261282835,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980205/listingassets/3051826859064199848,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980207/listingassets/3012788579907269095,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980209/listingassets/3014753404683578148,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980211/listingassets/3062656390268667052,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980213/listingassets/3005775633070311915,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980227/listingassets/3044370329942575906,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980225/listingassets/3012183150301820486,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980215/listingassets/3003030734120493682,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980223/listingassets/3032819045350151169,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980217/listingassets/3035913718720423200,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980219/listingassets/3027461377707138684,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980221/listingassets/3031911855541251066,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980259/listingassets/3019914433769144746,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980257/listingassets/3046764855395771492,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980231/listingassets/3028372281321803588,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980232/listingassets/3069815967835896103,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980234/listingassets/3052584426164463557,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980238/listingassets/3025936547842692073,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980240/listingassets/3068009309893086029,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030981740/listingassets/3032771452958099486
+DesktopScreenshot5,104,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot6,105,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot7,106,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot8,107,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot9,108,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot10,109,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot11,110,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot12,111,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot13,112,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot14,113,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot15,114,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot16,115,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot17,116,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot18,117,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot19,118,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot20,119,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot21,120,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot22,121,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot23,122,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot24,123,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot25,124,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot26,125,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot27,126,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot28,127,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot29,128,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshot30,129,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption1,150,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption2,151,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption3,152,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption4,153,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption5,154,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption6,155,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption7,156,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption8,157,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption9,158,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption10,159,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption11,160,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption12,161,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption13,162,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption14,163,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption15,164,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption16,165,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption17,166,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption18,167,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption19,168,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption20,169,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption21,170,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption22,171,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption23,172,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption24,173,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption25,174,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption26,175,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption27,176,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption28,177,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption29,178,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+DesktopScreenshotCaption30,179,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot1,200,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot2,201,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot3,202,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot4,203,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot5,204,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot6,205,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot7,206,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot8,207,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot9,208,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot10,209,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot11,210,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot12,211,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot13,212,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot14,213,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot15,214,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot16,215,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot17,216,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot18,217,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot19,218,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot20,219,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot21,220,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot22,221,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot23,222,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot24,223,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot25,224,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot26,225,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot27,226,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot28,227,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot29,228,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshot30,229,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption1,250,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption2,251,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption3,252,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption4,253,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption5,254,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption6,255,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption7,256,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption8,257,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption9,258,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption10,259,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption11,260,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption12,261,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption13,262,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption14,263,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption15,264,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption16,265,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption17,266,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption18,267,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption19,268,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption20,269,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption21,270,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption22,271,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption23,272,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption24,273,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption25,274,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption26,275,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption27,276,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption28,277,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption29,278,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MobileScreenshotCaption30,279,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot1,300,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot2,301,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot3,302,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot4,303,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot5,304,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot6,305,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot7,306,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot8,307,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot9,308,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot10,309,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot11,310,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot12,311,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot13,312,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot14,313,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot15,314,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot16,315,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot17,316,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot18,317,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot19,318,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot20,319,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot21,320,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot22,321,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot23,322,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot24,323,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot25,324,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot26,325,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot27,326,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot28,327,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot29,328,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshot30,329,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption1,350,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption2,351,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption3,352,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption4,353,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption5,354,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption6,355,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption7,356,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption8,357,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption9,358,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption10,359,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption11,360,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption12,361,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption13,362,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption14,363,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption15,364,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption16,365,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption17,366,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption18,367,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption19,368,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption20,369,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption21,370,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption22,371,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption23,372,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption24,373,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption25,374,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption26,375,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption27,376,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption28,377,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption29,378,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxScreenshotCaption30,379,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot1,400,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot2,401,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot3,402,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot4,403,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot5,404,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot6,405,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot7,406,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot8,407,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot9,408,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot10,409,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot11,410,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot12,411,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot13,412,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot14,413,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot15,414,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot16,415,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot17,416,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot18,417,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot19,418,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot20,419,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot21,420,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot22,421,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot23,422,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot24,423,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot25,424,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot26,425,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot27,426,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot28,427,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot29,428,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshot30,429,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption1,450,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption2,451,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption3,452,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption4,453,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption5,454,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption6,455,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption7,456,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption8,457,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption9,458,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption10,459,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption11,460,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption12,461,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption13,462,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption14,463,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption15,464,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption16,465,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption17,466,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption18,467,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption19,468,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption20,469,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption21,470,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption22,471,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption23,472,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption24,473,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption25,474,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption26,475,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption27,476,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption28,477,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption29,478,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+HolographicScreenshotCaption30,479,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot11,510,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot12,511,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot13,512,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot14,513,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot15,514,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot16,515,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot17,516,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot18,517,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot19,518,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot20,519,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot21,520,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot22,521,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot23,522,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot24,523,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot25,524,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot26,525,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot27,526,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot28,527,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot29,528,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshot30,529,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption11,560,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption12,561,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption13,562,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption14,563,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption15,564,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption16,565,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption17,566,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption18,567,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption19,568,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption20,569,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption21,570,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption22,571,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption23,572,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption24,573,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption25,574,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption26,575,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption27,576,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption28,577,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption29,578,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SurfaceHubScreenshotCaption30,579,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+StoreLogo720x1080,600,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+StoreLogo1080x1080,601,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+StoreLogo300x300,602,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OverrideLogosForWin10,603,True/False,,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False,False
+StoreLogoOverride150x150,604,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+StoreLogoOverride71x71,605,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+PromoImage1920x1080,606,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700028395143/listingassets/3070702996188926085,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700028396156/listingassets/3065881338138110345,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936370/listingassets/3068040039548992506,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936372/listingassets/3028611076870478332,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936398/listingassets/3015133292931091257,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936396/listingassets/3047120563838635842,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936394/listingassets/3001095470413518700,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936392/listingassets/3028250631948183014,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936390/listingassets/3052093283903695191,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936388/listingassets/3022624476281345744,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936386/listingassets/3000764008804288543,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936375/listingassets/3059501438693688964,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936377/listingassets/3038506678834435366,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030936379/listingassets/3040033159215542440,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980229/listingassets/3038323111539393050,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980201/listingassets/3011447968442536386,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980203/listingassets/3028360670301987772,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980205/listingassets/3034845666369554328,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980207/listingassets/3001802104064442600,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980209/listingassets/3007355879283091688,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980211/listingassets/3025396107109904057,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980213/listingassets/3063991321996202926,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980227/listingassets/3024694788198548861,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980225/listingassets/3052906903796768942,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980215/listingassets/3057304763612795368,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980223/listingassets/3069774061449268856,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980217/listingassets/3018082934340994184,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980219/listingassets/3038719651869088394,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980221/listingassets/3030186939423184656,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980259/listingassets/3011658005133764072,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980257/listingassets/3072026661799228615,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980231/listingassets/3034415559973017586,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980232/listingassets/3032146523671568231,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980234/listingassets/3046874871751133446,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980238/listingassets/3042289609937540731,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030980240/listingassets/3042976139813117116,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/listings/1152922700030981740/listingassets/3045772613941994977
+PromoImage2400x1200,607,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxBrandedKeyArt584x800,608,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxTitledHero1920x1080,609,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+XboxFeaturedPromo1080x1080,610,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OptionalPromo358x358,611,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OptionalPromo1000x800,612,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+OptionalPromo414x180,613,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature1,700,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature2,701,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature3,702,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature4,703,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature5,704,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature6,705,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature7,706,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature8,707,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature9,708,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature10,709,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature11,710,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature12,711,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature13,712,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature14,713,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature15,714,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature16,715,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature17,716,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature18,717,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature19,718,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Feature20,719,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MinimumHardwareReq1,800,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MinimumHardwareReq2,801,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MinimumHardwareReq3,802,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MinimumHardwareReq4,803,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MinimumHardwareReq5,804,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MinimumHardwareReq6,805,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MinimumHardwareReq7,806,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MinimumHardwareReq8,807,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MinimumHardwareReq9,808,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MinimumHardwareReq10,809,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+MinimumHardwareReq11,810,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+RecommendedHardwareReq1,850,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+RecommendedHardwareReq2,851,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+RecommendedHardwareReq3,852,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+RecommendedHardwareReq4,853,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+RecommendedHardwareReq5,854,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+RecommendedHardwareReq6,855,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+RecommendedHardwareReq7,856,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+RecommendedHardwareReq8,857,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+RecommendedHardwareReq9,858,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+RecommendedHardwareReq10,859,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+RecommendedHardwareReq11,860,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SearchTerm1,900,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SearchTerm2,901,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SearchTerm3,902,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SearchTerm4,903,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SearchTerm5,904,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SearchTerm6,905,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+SearchTerm7,906,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerToPlayAtTopOfListing,999,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Trailer1,1000,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3011916477658192810,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3061443852429862395,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3034722929409475173,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3070960961198750010,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3035076715145434082,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3006088174362513662,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3016949889004517871,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3003509425741804584,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3058160741162980395,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3037495090313669847,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3058073023020198165,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3028836347599868450,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3056024939937714466,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3048442921339724150,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3068731932332225722,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3047778391087693161,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3039840773108722064,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3036721647313102936,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3054841904056334023,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3020640478258995736,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3050163372103646435,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3041893039403125066,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3012327368540813488,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3039876620233546476,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3046626485908425970,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3035515784530874465,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3052131270851910124,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3057075323387213770,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3059219663381176111,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3020290242101133061,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3034336209400348811,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3052835994374954803,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3056763679648682793,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3003273158566674014,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3008293970573499615,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3049881662821445140,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/3042997091744131468
+Trailer2,1001,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Trailer3,1002,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Trailer4,1003,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Trailer5,1004,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Trailer6,1005,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Trailer7,1006,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Trailer8,1007,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Trailer9,1008,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Trailer10,1009,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Trailer11,1010,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Trailer12,1011,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Trailer13,1012,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Trailer14,1013,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Trailer15,1014,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerTitle1,1020,Texto,,Schematic Lab — tráiler,Schematic Lab — trailer,Schematic Lab – Trailer,Schematic Lab — 预告片,Schematic Lab — 트레일러,Schematic Lab — bande-annonce,Schematic Lab — trailer,Schematic Lab — トレーラー,Schematic Lab — trailer,Schematic Lab — zwiastun,Schematic Lab — trailer,Schematic Lab — трейлер,Schematic Lab — fragman,Schematic Lab — трейлер,Schematic Lab — مقطع دعائي,Schematic Lab — трейлър,Schematic Lab – trailer,Schematic Lab — 預告片,Schematic Lab – trailer,Schematic Lab – trailer,Schematic Lab – trailer,Schematic Lab – napovednik,Schematic Lab – treiler,Schematic Lab – traileri,Schematic Lab — τρέιλερ,Schematic Lab — טריילר,Schematic Lab – előzetes,Schematic Lab — trailer,Schematic Lab — treileris,Schematic Lab – anonsas,Schematic Lab – trailer,Schematic Lab — trailer,Schematic Lab – trailer,Schematic Lab – trejler,Schematic Lab — ตัวอย่าง,Schematic Lab — trailer,Schematic Lab – trailer
+TrailerTitle2,1021,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerTitle3,1022,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerTitle4,1023,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerTitle5,1024,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerTitle6,1025,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerTitle7,1026,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerTitle8,1027,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerTitle9,1028,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerTitle10,1029,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerTitle11,1030,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerTitle12,1031,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerTitle13,1032,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerTitle14,1033,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerTitle15,1034,Texto,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerThumbnail1,1040,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031028189/assets/3052986735275581004,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031027117/assets/3015948043369480656,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031028129/assets/3009313835426094955,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031033375/assets/3013819811944079951,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031034379/assets/3011696741039200702,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031024742/assets/3059392546864440437,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031028411/assets/3040174964063487786,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031033353/assets/3046473648980234391,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031026246/assets/3071426576826671401,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031032647/assets/3056218241886967031,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031024744/assets/3054185047602004947,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031032802/assets/3066677545432227951,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031033604/assets/3031065015760773615,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031032830/assets/3039292151130569590,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031048487/assets/3006089216832716035,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060219/assets/3027701980855342053,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060318/assets/3029797256011474972,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031034414/assets/3023802793320506778,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060322/assets/3008546978032779268,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031056484/assets/3006308481282776769,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060377/assets/3009196315997581905,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060382/assets/3054925100234306304,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060452/assets/3050188022884175766,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060480/assets/3000348745956816699,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060468/assets/3063144854478602678,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031059399/assets/3060821992840514174,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060475/assets/3068818285132360528,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060515/assets/3063847196760964417,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060488/assets/3060532328702269870,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060527/assets/3011310756660969183,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060078/assets/3070231580036409733,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060496/assets/3023240201573543730,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060632/assets/3017432120604896458,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060757/assets/3031665254871709645,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031060761/assets/3030259391225629454,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031034442/assets/3018506062248410047,https://developer.microsoft.com/en-us/dashboard/apps/9P3WWV65DTR6/submissions/1152921505702560151/trailers/1152922700031034444/assets/3013098373644196247
+TrailerThumbnail2,1041,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerThumbnail3,1042,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerThumbnail4,1043,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerThumbnail5,1044,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerThumbnail6,1045,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerThumbnail7,1046,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerThumbnail8,1047,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerThumbnail9,1048,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerThumbnail10,1049,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerThumbnail11,1050,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerThumbnail12,1051,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerThumbnail13,1052,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerThumbnail14,1053,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerThumbnail15,1054,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerClosedCaption1,1055,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerClosedCaption2,1056,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerClosedCaption3,1057,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerClosedCaption4,1058,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerClosedCaption5,1059,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerClosedCaption6,1060,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerClosedCaption7,1061,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerClosedCaption8,1062,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerClosedCaption9,1063,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerClosedCaption10,1064,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerClosedCaption11,1065,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerClosedCaption12,1066,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerClosedCaption13,1067,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerClosedCaption14,1068,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerClosedCaption15,1069,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerAudioDescription1,1070,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerAudioDescription2,1071,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerAudioDescription3,1072,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerAudioDescription4,1073,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerAudioDescription5,1074,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerAudioDescription6,1075,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerAudioDescription7,1076,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerAudioDescription8,1077,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerAudioDescription9,1078,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerAudioDescription10,1079,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerAudioDescription11,1080,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerAudioDescription12,1081,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerAudioDescription13,1082,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerAudioDescription14,1083,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+TrailerAudioDescription15,1084,Ruta de acceso relativa (o URL del archivo en el Centro de partners),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
