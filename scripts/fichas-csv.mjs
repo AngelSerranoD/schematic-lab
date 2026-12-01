@@ -1,7 +1,8 @@
 // Schematic Lab — © 2026 Ángel Serrano Domínguez. Todos los derechos reservados.
 // Genera el CSV de fichas de la Store (importación de Partner Center) con los 37 idiomas.
 //
-// Uso (desde la raíz del repo):  node scripts/fichas-csv.mjs [--capturas [carpeta]]
+// Uso (desde la raíz del repo):
+//   node scripts/fichas-csv.mjs [--exportado <csv>] [--capturas [carpeta] | --trailers] [--trailers-nuevos]
 // Lee   docs/store/listados/exportado-0.2.1.csv  (exportación de Partner Center, sin tocar)
 //       docs/store/ficha.<codigo>.md             (una por idioma)
 // Escribe docs/store/listados/fichas-0.3.0.csv   (UTF-8 con BOM, CRLF, todo entre comillas)
@@ -14,27 +15,64 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const iCap = process.argv.indexOf("--capturas");
-const CAPTURAS = iCap < 0 ? null : (process.argv[iCap + 1] ?? "docs/store/capturas-idiomas");
-const CARPETA = "docs/store/listados/importar-0.3.0";
+//
+// TRAILERS (regla que no se puede romper): en una importación, una celda de trailer
+// vacía o una fila de trailer quitada BORRA ese trailer en Partner Center (doc. de
+// Microsoft «Import and export Store listings»). Por eso, en todos los modos:
+//   - cada idioma lleva siempre Trailer1, TrailerThumbnail1 y TrailerTitle1: la URL que
+//     ya tenga en la exportación o, en los modos de carpeta, el archivo de
+//     promo/renders/store/<columna> - <nombre>/ (tarea 33);
+//   - el script se niega a escribir vacía ninguna celda de trailer que en la exportación
+//     de partida tenga valor, y nunca quita filas de trailer.
+// Partir siempre de la ÚLTIMA exportación de Partner Center: --exportado <csv>.
+//
+// --trailers  Carpeta docs/store/listados/importar-trailers/ con un CSV que solo trae
+//             las filas de trailers y del Super hero (PromoImage1920x1080) + los MP4 y
+//             PNG. Las demás filas no van, así que textos y capturas no se tocan.
+// --trailers-nuevos  Vuelve a subir los archivos aunque la exportación ya tenga URL.
+const arg = (nombre, defecto) => {
+  const i = process.argv.indexOf(nombre);
+  return i < 0 ? null : (process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : defecto);
+};
+const CAPTURAS = arg("--capturas", "docs/store/capturas-idiomas");
+const SOLO_TRAILERS = process.argv.includes("--trailers");
+const TRAILERS_NUEVOS = process.argv.includes("--trailers-nuevos");
+const CARPETA = SOLO_TRAILERS ? "docs/store/listados/importar-trailers" : "docs/store/listados/importar-0.3.0";
 const PNGS = ["01-biblioteca", "02-visor-3d", "03-materiales", "04-modificar"];
+const RENDERS = "promo/renders/store";
 
-const ENTRADA = "docs/store/listados/exportado-0.2.1.csv";
+const ENTRADA = arg("--exportado", "docs/store/listados/exportado-0.2.1.csv") ?? "docs/store/listados/exportado-0.2.1.csv";
 const SALIDA = "docs/store/listados/fichas-0.3.0.csv";
 
 // codigo de la app, cabecera de columna. Los 14 primeros ya tienen columna en la
-// exportación (se reutiliza tal cual); los 23 nuevos usan el código de la Store en
-// minúsculas.
+// exportación (se reutiliza tal cual); los 23 nuevos, el que usa Partner Center
+// (ver la nota de la lista).
 const IDIOMAS = [
   ["es", "es-es"], ["en", "en-us"], ["fr", "fr"], ["de", "de"], ["it", "it"],
   ["pt-BR", "pt-br"], ["nl", "nl"], ["pl", "pl"], ["ru", "ru"], ["uk", "uk"],
   ["tr", "tr"], ["zh-CN", "zh"], ["ja", "ja"], ["ko", "ko"],
-  ["vi", "vi-vn"], ["zh-TW", "zh-tw"], ["sv", "sv-se"], ["fi", "fi-fi"], ["da", "da-dk"],
-  ["nb", "nb-no"], ["cs", "cs-cz"], ["sk", "sk-sk"], ["hu", "hu-hu"], ["ro", "ro-ro"],
-  ["el", "el-gr"], ["bg", "bg-bg"], ["hr", "hr-hr"], ["sr-Latn", "sr-latn-rs"], ["sl", "sl-si"],
-  ["lt", "lt-lt"], ["lv", "lv-lv"], ["et", "et-ee"], ["pt-PT", "pt-pt"], ["th", "th-th"],
-  ["id", "id-id"], ["ar", "ar-sa"], ["he", "he-il"],
+  // Códigos tal como los exporta Partner Center (comprobado en la exportación del
+  // 30-11-2026): casi todos sin país. Con otro código el importador no rellena la
+  // ficha existente, sino que crea una ficha duplicada.
+  ["vi", "vi"], ["zh-TW", "zh-tw"], ["sv", "sv"], ["fi", "fi"], ["da", "da"],
+  ["nb", "nb-no"], ["cs", "cs"], ["sk", "sk"], ["hu", "hu"], ["ro", "ro"],
+  ["el", "el"], ["bg", "bg"], ["hr", "hr"], ["sr-Latn", "sr-latn"], ["sl", "sl"],
+  ["lt", "lt"], ["lv", "lv"], ["et", "et"], ["pt-PT", "pt-pt"], ["th", "th"],
+  ["id", "id"], ["ar", "ar-sa"], ["he", "he"],
 ];
+
+// Nombre del idioma para los PNG de la carpeta de importación, como lo muestra
+// Partner Center pero sin tildes ni espacios (por si el importador se atraganta).
+const NOMBRE_ARCHIVO = {
+  es: "espanol", en: "ingles", fr: "frances", de: "aleman", it: "italiano",
+  "pt-BR": "portugues-brasil", nl: "neerlandes", pl: "polaco", ru: "ruso", uk: "ucraniano",
+  tr: "turco", "zh-CN": "chino", ja: "japones", ko: "coreano",
+  vi: "vietnamita", "zh-TW": "chino-taiwan", sv: "sueco", fi: "fines", da: "danes",
+  nb: "noruego-bokmal", cs: "checo", sk: "eslovaco", hu: "hungaro", ro: "rumano",
+  el: "griego", bg: "bulgaro", hr: "croata", "sr-Latn": "serbio-latino", sl: "esloveno",
+  lt: "lituano", lv: "leton", et: "estonio", "pt-PT": "portugues-portugal", th: "tailandes",
+  id: "indonesio", ar: "arabe", he: "hebreo",
+};
 
 const LIMITES = { Title: 100, Description: 10000, ShortDescription: 1000, ReleaseNotes: 1500, Feature: 200, SearchTerm: 40, Copyright: 200 };
 
@@ -127,7 +165,7 @@ for (const [cod, col] of IDIOMAS) {
     PNGS.forEach((n, k) => {
       const origen = path.join(CAPTURAS, cod, n + ".png");
       if (!fs.existsSync(origen)) { errores.push(`${cod}: falta ${origen}`); return; }
-      const nombre = `${cod}-${n}.png`;
+      const nombre = `${NOMBRE_ARCHIVO[cod]}-${n}.png`;
       fs.mkdirSync(CARPETA, { recursive: true });
       fs.copyFileSync(origen, path.join(CARPETA, nombre));
       poner(`DesktopScreenshot${k + 1}`, nombre);
@@ -135,9 +173,88 @@ for (const [cod, col] of IDIOMAS) {
   }
 }
 
+// ---- Trailers y Super hero (ver la regla de la cabecera) ----
+const esTrailer = (campo) => /^Trailer/.test(campo);
+const enCarpeta = SOLO_TRAILERS || Boolean(CAPTURAS);
+const original = new Map(leerCsv(fs.readFileSync(ENTRADA, "utf8")).slice(1).map((f) => [f[0], f]));
+const cabOriginal = leerCsv(fs.readFileSync(ENTRADA, "utf8"))[0];
+const deExportacion = (campo, col) => {
+  const j = cabOriginal.indexOf(col);
+  return j < 0 ? "" : (original.get(campo)?.[j] ?? "");
+};
+const carpetasRender = fs.existsSync(RENDERS) ? fs.readdirSync(RENDERS) : [];
+let superheroCopiado = false;
+
+for (const [cod, col] of IDIOMAS) {
+  const i = cab.indexOf(col);
+  const poner = (campo, valor) => {
+    const f = porCampo.get(campo);
+    if (!f) { errores.push(`${cod}: el CSV no tiene la fila ${campo}`); return; }
+    f[i] = valor;
+  };
+  const titulo = (() => {
+    const dir = carpetasRender.find((d) => d.startsWith(`${col} - `));
+    return dir && fs.existsSync(path.join(RENDERS, dir, "titulo.txt"))
+      ? fs.readFileSync(path.join(RENDERS, dir, "titulo.txt"), "utf8").trim() : "";
+  })();
+  const url = deExportacion("Trailer1", col);
+  if (url && !TRAILERS_NUEVOS) {
+    // Ya está en Partner Center: se conserva tal cual (no se vuelve a subir).
+    poner("Trailer1", url);
+    poner("TrailerThumbnail1", deExportacion("TrailerThumbnail1", col));
+    poner("TrailerTitle1", deExportacion("TrailerTitle1", col) || titulo);
+  } else if (enCarpeta) {
+    const dir = carpetasRender.find((d) => d.startsWith(`${col} - `));
+    const mp4 = dir && path.join(RENDERS, dir, `SchematicLab-trailer-${cod}.mp4`);
+    const png = dir && path.join(RENDERS, dir, `SchematicLab-miniatura-${cod}.png`);
+    if (!dir || !fs.existsSync(mp4) || !fs.existsSync(png) || !titulo) {
+      errores.push(`${cod}: falta su trailer en ${RENDERS}/${col} - …/ (node scripts/idiomas.mjs --render ${cod} en promo/)`);
+      continue;
+    }
+    fs.mkdirSync(CARPETA, { recursive: true });
+    const nombre = NOMBRE_ARCHIVO[cod];
+    fs.copyFileSync(mp4, path.join(CARPETA, `${nombre}-trailer.mp4`));
+    fs.copyFileSync(png, path.join(CARPETA, `${nombre}-miniatura.png`));
+    poner("Trailer1", `${nombre}-trailer.mp4`);
+    poner("TrailerThumbnail1", `${nombre}-miniatura.png`);
+    poner("TrailerTitle1", titulo);
+  } else {
+    errores.push(`${cod}: la exportación no tiene su trailer; usa --trailers o --capturas (carpeta) para subirlo`);
+    continue;
+  }
+  // Super hero 16:9 (sin él la Store no pone el trailer arriba): el mismo para todos.
+  const promo = deExportacion("PromoImage1920x1080", col);
+  if (promo && !TRAILERS_NUEVOS) poner("PromoImage1920x1080", promo);
+  else if (enCarpeta) {
+    if (!superheroCopiado) {
+      fs.copyFileSync(path.join(RENDERS, "SchematicLab-superhero.png"), path.join(CARPETA, "superhero.png"));
+      superheroCopiado = true;
+    }
+    poner("PromoImage1920x1080", "superhero.png");
+  }
+}
+
+// Ninguna celda de trailer que tenga valor en la exportación puede quedar vacía.
+for (const [campo, f] of original) {
+  if (!esTrailer(campo)) continue;
+  cabOriginal.forEach((col, j) => {
+    if (j < 3 || !f[j]) return;
+    const salida = porCampo.get(campo)?.[cab.indexOf(col)] ?? "";
+    if (!salida) errores.push(`BORRARÍA un trailer: ${campo} de «${col}» tiene valor en ${ENTRADA} y saldría vacío`);
+  });
+}
+
 if (errores.length) {
   console.error("Errores:\n" + errores.map((e) => "  " + e).join("\n"));
   process.exit(1);
 }
-fs.writeFileSync(CAPTURAS ? path.join(CARPETA, "fichas-0.3.0.csv") : SALIDA, escribirCsv(filas));
-console.log(`${CAPTURAS ? CARPETA : SALIDA}: ${IDIOMAS.length} idiomas, ${filas.length - 1} filas, ${ancho} columnas`);
+
+// En --trailers solo van las filas de trailers y el Super hero (todas las de trailer,
+// aunque estén vacías: quitar una fila de trailer la borraría).
+const salidaFilas = SOLO_TRAILERS
+  ? [cab, ...filas.slice(1).filter((f) => esTrailer(f[0]) || f[0] === "PromoImage1920x1080")]
+  : filas;
+const destino = SOLO_TRAILERS ? path.join(CARPETA, "trailers.csv")
+  : CAPTURAS ? path.join(CARPETA, "fichas-0.3.0.csv") : SALIDA;
+fs.writeFileSync(destino, escribirCsv(salidaFilas));
+console.log(`${destino}: ${IDIOMAS.length} idiomas, ${salidaFilas.length - 1} filas, ${ancho} columnas`);

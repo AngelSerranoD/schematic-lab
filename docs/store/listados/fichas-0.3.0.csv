@@ -1,4 +1,4 @@
-﻿"Field","ID","Type (Tipo)","default","es-es","en-us","de","zh","ko","fr","it","ja","nl","pl","pt-br","ru","tr","uk","vi-vn","zh-tw","sv-se","fi-fi","da-dk","nb-no","cs-cz","sk-sk","hu-hu","ro-ro","el-gr","bg-bg","hr-hr","sr-latn-rs","sl-si","lt-lt","lv-lv","et-ee","pt-pt","th-th","id-id","ar-sa","he-il"
+﻿"Field","ID","Type (Tipo)","default","es-es","en-us","de","zh","ko","fr","it","ja","nl","pl","pt-br","ru","tr","uk","vi","zh-tw","sv","fi","da","nb-no","cs","sk","hu","ro","el","bg","hr","sr-latn","sl","lt","lv","et","pt-pt","th","id","ar-sa","he"
 "Description","2","Texto","","Schematic Lab es una aplicación de escritorio para quien guarda construcciones de Minecraft en forma de schematics. Los abres, los miras en 3D y sabes qué materiales hacen falta para levantarlos.
 
 Importa cuatro formatos: .litematic, .schem, .schematic y .nbt. El formato se reconoce por el contenido del archivo y no por su extensión, así que un .nbt que en realidad es un schematic antiguo se abre igual. Cada schematic se copia a una biblioteca local con su miniatura; el archivo original no se toca.

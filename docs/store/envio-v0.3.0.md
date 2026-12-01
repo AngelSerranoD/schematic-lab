@@ -30,7 +30,7 @@ el equivalente.
 3. **Capturas y carpeta de importación:** las 4 capturas de los 37 idiomas están en
    `docs/store/capturas-idiomas/` (se regeneran con `scripts/capturas-store.mjs`) y la
    carpeta lista para *Importar carpeta* es `docs/store/listados/importar-0.3.0/`
-   (`fichas-0.3.0.csv` + 148 PNG, nombres `<codigo>-0N-….png`). Ninguna va a git. Para
+   (`fichas-0.3.0.csv` + 148 PNG, nombres `<idioma>-0N-….png`, p. ej. `esloveno-01-biblioteca.png`). Ninguna va a git. Para
    regenerarla:
 
    ```powershell
@@ -53,18 +53,47 @@ el equivalente.
   caracteres, columnas de idioma desconocidas…). Si no reconoce una cabecera de
   idioma, dar de alta ese idioma antes en *Administrar idiomas adicionales* y
   volver a importar.
+- Las cabeceras de idioma tienen que ser **las que exporta Partner Center** (casi
+  todas sin país: `bg`, `cs`, `sk`, `sl`, `sv`…). Con otro código (`bg-bg`) el
+  importador no rellena la ficha, sino que crea una duplicada. Ante la duda,
+  exportar las fichas y comparar la fila de cabecera con `IDIOMAS` de
+  `scripts/fichas-csv.mjs`.
+- Al subir el .msix, Partner Center crea una ficha vacía con país por cada idioma
+  del manifiesto (`de-DE`, `fr-FR`…), que queda «Incompleto» junto a la ficha sin
+  país importada. Quitar esas fichas con país incompletas (en la 0.3.0 fueron 30);
+  la ficha sin país sirve a todo el idioma. Se quedan con país solo las que el CSV
+  importa así: `es-es`, `en-us`, `pt-br`, `pt-pt`, `zh-tw`, `nb-no` y `ar-sa`.
 - Comprobar al azar tres fichas (una de derecha a izquierda, p. ej. árabe):
   título «Schematic Lab», descripción completa, 10 características, términos de
   búsqueda y novedades. La lista de textos de cada idioma está en
   [fichas-idiomas.md](fichas-idiomas.md).
 - Comprobar que cada idioma muestra sus 4 capturas (también en árabe y hebreo).
 
+### 2 bis. Trailers y Super hero (importación aparte, tarea 33)
+
+- *Importar fichas* → **Importar carpeta** → `docs/store/listados/importar-trailers/`
+  (636 MB: `trailers.csv`, 37 MP4, 37 miniaturas y `superhero.png`). El CSV solo trae
+  las filas de trailers y `PromoImage1920x1080` (el Super hero 16:9): textos y
+  capturas no se tocan. Se regenera con `node scripts/fichas-csv.mjs --trailers`
+  (necesita los renders de `promo/renders/store/`).
+- Comprobar en dos idiomas (uno de derecha a izquierda) que aparecen el trailer, su
+  miniatura, el título y el Super hero.
+- Después, **exportar las fichas** y guardar el CSV como la nueva exportación de partida
+  (los trailers vendrán como URL de Partner Center).
+
+> **Regla de los trailers (no romper):** en cualquier importación, una celda de trailer
+> vacía o una fila de trailer quitada **borra ese trailer** en Partner Center. Partir
+> siempre de la última exportación (`--exportado <csv>`) y no borrar a mano celdas ni
+> filas `Trailer…`. `fichas-csv.mjs` rellena los trailers de los 37 idiomas en todos los
+> modos, conserva las URL que ya traiga la exportación y aborta («BORRARÍA un trailer»)
+> si alguna celda de trailer con valor fuese a quedar vacía.
+
 ### 3. Opciones de envío → Notas para certificación (en inglés)
 
 Añadir al final de las notas que ya hay:
 
 ```
-Version 0.3.0 adds 23 UI languages (37 in total), including right-to-left layout for Arabic and Hebrew. No other functional changes; the app still sends no data and needs no internet connection.
+Version 0.3.0 adds 23 UI languages (37 in total), including right-to-left layout for Arabic and Hebrew. It also adds an optional "Buy me a coffee (Ko-fi)" button in Settings that opens https://ko-fi.com/angelserranodominguez in the browser. Per policy 10.8.2, these are voluntary donations: they do not unlock any feature or content, and the app shows this next to the button. No other functional changes; the app still sends no data and needs no internet connection.
 ```
 
 ### 4. Enviar a la Store
