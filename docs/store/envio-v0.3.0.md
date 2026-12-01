@@ -69,24 +69,9 @@ el equivalente.
   [fichas-idiomas.md](fichas-idiomas.md).
 - Comprobar que cada idioma muestra sus 4 capturas (también en árabe y hebreo).
 
-### 2 bis. Trailers y Super hero (importación aparte, tarea 33)
-
-- *Importar fichas* → **Importar carpeta** → `docs/store/listados/importar-trailers/`
-  (636 MB: `trailers.csv`, 37 MP4, 37 miniaturas y `superhero.png`). El CSV solo trae
-  las filas de trailers y `PromoImage1920x1080` (el Super hero 16:9): textos y
-  capturas no se tocan. Se regenera con `node scripts/fichas-csv.mjs --trailers`
-  (necesita los renders de `promo/renders/store/`).
-- Comprobar en dos idiomas (uno de derecha a izquierda) que aparecen el trailer, su
-  miniatura, el título y el Super hero.
-- Después, **exportar las fichas** y guardar el CSV como la nueva exportación de partida
-  (los trailers vendrán como URL de Partner Center).
-
-> **Regla de los trailers (no romper):** en cualquier importación, una celda de trailer
-> vacía o una fila de trailer quitada **borra ese trailer** en Partner Center. Partir
-> siempre de la última exportación (`--exportado <csv>`) y no borrar a mano celdas ni
-> filas `Trailer…`. `fichas-csv.mjs` rellena los trailers de los 37 idiomas en todos los
-> modos, conserva las URL que ya traiga la exportación y aborta («BORRARÍA un trailer»)
-> si alguna celda de trailer con valor fuese a quedar vacía.
+> **Trailers y Super hero:** no van en este envío (la 0.3.0 ya está publicada); tienen su
+> propia actualización de fichas en [envio-trailers.md](envio-trailers.md), con la regla de
+> los trailers para cualquier importación futura.
 
 ### 3. Opciones de envío → Notas para certificación (en inglés)
 
